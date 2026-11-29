@@ -1,8 +1,8 @@
 /* Bộ nhớ đệm ngoại tuyến cho LophocHuyhero-Anpretty.
    Khi cập nhật hoc-lieu.js hoặc index.html, hãy tăng số phiên bản bên dưới
    để máy học sinh tải bản mới. */
-const PHIEN_BAN = 'lophoc-v13';
-const TEP = ['./', './index.html', './hoc-lieu.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const PHIEN_BAN = 'lophoc-v14';
+const TEP = ['./', './index.html', './hoc-lieu.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './nen-trang-chu.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(PHIEN_BAN).then(c => c.addAll(TEP)).then(() => self.skipWaiting()));

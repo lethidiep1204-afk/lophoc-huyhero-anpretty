@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.9.1 — 29/11/2026 (đã rà soát kiến thức lớp 6, 7) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
+Phiên bản học liệu: 1.9.2 — 29/11/2026 (đã rà soát kiến thức lớp 6, 7; có băng hình nền trang chủ) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -112,6 +112,11 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
 - Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).
 
+
+## Bản 1.9.2 — 29/11/2026: băng hình nền trang chủ
+
+Đầu trang chủ có băng tranh Má chọn (khủng long, cờ vua bên trái; vẹt, đan len, bánh bên phải), lời chào nằm giữa. Trên điện thoại, tranh hiện đủ ở trên, lời chào nằm ngay dưới.
+Đổi tranh: thay tệp nen-trang-chu.webp (giữ đúng tên, tỉ lệ khoảng 5 : 2, phần giữa nên trống).
 
 ## Bản 1.9.1 — 29/11/2026 tối: rà soát kiến thức lớp 6 và lớp 7
 

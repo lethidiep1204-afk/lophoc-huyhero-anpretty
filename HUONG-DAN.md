@@ -198,4 +198,5 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Gia sư AI Gemini đã chạy** trên trang thật (xem mục 6).
 - **Má mở sổ tay của con không cần mật khẩu:** Má đăng nhập Google ở Góc Má, bấm "📒 Mở sổ tay của Huyhero/Anpretty" (hoặc bấm tên con ở màn hình chọn người học). Thanh vàng trên đầu trang báo Má đang xem; kết quả của con tự cập nhật khi con làm bài.
 - Má bấm làm thử bài trong sổ tay con thì **không ghi vào kết quả của con** (không lưu trên máy, không gửi lên mạng).
+- Nút **📘 Bài cũ** trong phần Luyện của mỗi bài: chỉ hiện các câu có từ trước, không lẫn Thang leo.
 - Mọi bài cũ giữ nguyên, chỉ thêm: Toán 66 → 93 câu, KHTN 150 → 225 câu, Tiếng Anh 138 → 207 câu, không mất câu nào. Bài con đã làm và chưa làm vẫn lưu đủ (mã câu không đổi).

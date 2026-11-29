@@ -989,13 +989,13 @@ function learnHTML(t) {
 }
 
 /* ---------- hiển thị một câu ---------- */
-function curList(t) { const f = S.loc[t.id] || 'all'; return t.cauHoi.map((q, i) => ({ q, i })).filter(x => f === 'all' || x.q.muc === f); }
+function curList(t) { const f = S.loc[t.id] || 'all'; return t.cauHoi.map((q, i) => ({ q, i })).filter(x => f === 'all' || (f === 'cu' ? x.q.muc !== 'thang' : x.q.muc === f)); }
 function renderQ(t, i, tt) {
   const goc = t.cauHoi[i] || t.cauHoi[0]; i = t.cauHoi.indexOf(goc);
   const q = tt && goc.tuongTu ? goc.tuongTu : goc; tt = q !== goc;
   V.q = q; V.goc = goc; V.i = i; V.tt = tt;
   setLast(t.id, i, tt);
-  if ((S.loc[t.id] || 'all') !== 'all' && S.loc[t.id] !== goc.muc) S.loc[t.id] = 'all';
+  if ((S.loc[t.id] || 'all') !== 'all' && S.loc[t.id] !== goc.muc && !(S.loc[t.id] === 'cu' && goc.muc !== 'thang')) S.loc[t.id] = 'all';
   if (biKhoa(t, goc)) { const p = bacTruoc(t, goc), pi = t.cauHoi.indexOf(p);
     $('#pane').innerHTML = `<div class="lv" role="group" aria-label="Chọn mức"><button data-lv="thang" aria-pressed="true">🪜 Thang leo</button><button data-lv="all" aria-pressed="false">Học lần lượt</button></div>
     <div class="card ruled khoa-bac"><p class="big" aria-hidden="true">🔒</p><h3>Bậc ${goc.bac} — ${BAC_TEN[goc.bac] || ''} đang khoá</h3><p>Con làm đúng <b>bậc ${p.bac} (${BAC_TEN[p.bac] || ''})</b> trước nhé, rồi bậc này sẽ tự mở. Leo từng bậc là chắc chân nhất! ${stkOf(ROOT.current)[1]}</p><button class="btn pri" data-go="${pi}">Đến bậc ${p.bac}</button></div>`;
@@ -1006,7 +1006,7 @@ function renderQ(t, i, tt) {
   const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
   const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
-  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt'], ['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['cu', '📘 Bài cũ']] : [], [['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']], t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
   <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}${x.muc === 'thang' && biKhoa(t, x) ? ', đang khoá' : ''}">${x.muc === 'thang' && biKhoa(t, x) ? '🔒' : k + 1}</button>`).join('')}</div>
   <article class="q${tt ? ' tt' : ''}" id="qcard" aria-labelledby="qn">
     <div class="qh"><span class="n" id="qn">${tt ? 'Câu luyện lại' : `Câu ${f === 'all' ? i + 1 : posInList + 1}/${f === 'all' ? t.cauHoi.length : list.length}`}</span>

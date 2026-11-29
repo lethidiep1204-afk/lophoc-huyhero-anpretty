@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.10 — 29/11/2026 (thang leo nâng cao Toán 6, 7; huy hiệu mới; sẵn chỗ gắn Gia sư AI Gemini) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
+Phiên bản học liệu: 1.11 — 29/11/2026 (thang leo nâng cao Toán và KHTN lớp 6, 7; huy hiệu mới; sẵn chỗ gắn Gia sư AI Gemini) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -112,6 +112,21 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
 - Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).
 
+
+## Bản 1.11 — 29/11/2026: Thang leo đợt 2 — KHTN 6, 7
+
+Thêm thang leo 3 bậc cho cả 25 chủ đề KHTN lớp 6, 7. Tổng cộng 75 bài mới, mỗi bài kèm một câu tương tự.
+
+Các tình huống trong bài:
+- Huyhero: sân bóng, tia chớp khi đá bóng, nam châm, khủng long đồ chơi.
+- Anpretty: cân bột làm bánh, gương soi, vẹt học nói, giàn bí, khăn len.
+- Chung: bình gas, ruộng muối, an toàn giao thông.
+
+Số bài, số trang ghi theo mục lục đã đối chiếu:
+- Lớp 6: SGV KHTN 6.
+- Lớp 7: SGK KHTN 7.
+
+Đợt sau: Tiếng Anh 6, 7.
 
 ## Bản 1.10 — 29/11/2026: Thang leo nâng cao (đợt 1: Toán 6, 7), huy hiệu mới
 

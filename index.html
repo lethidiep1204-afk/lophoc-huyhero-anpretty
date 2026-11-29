@@ -394,6 +394,7 @@ body[data-con=anpretty] .q::before{background:repeating-linear-gradient(90deg,li
 .bang-nen .washi{color:#3d3026}
 @media(max-width:700px){.bang-nen{display:block;aspect-ratio:auto;max-height:none;background:linear-gradient(to bottom,transparent 0,transparent calc(40vw - 34px),#f4e0c2 calc(40vw - 14px)),url("nen-trang-chu.webp") top center/100% auto no-repeat,#f4e0c2;padding:0 0 12px}.bang-nen::before{content:"";display:block;padding-top:39.99%}.bang-nen .bn-chu{max-width:none;margin:-10px auto 0;position:relative}.bang-nen h1{font-size:22px}.bang-nen .washi{font-size:18px;padding:2px 12px;margin-bottom:6px}}
 .khoa-bac{text-align:center;padding:26px 18px}.khoa-bac .big{font-size:44px;margin:0}
+.ma-xem-bar{background:#fff4d6;border-bottom:1px dashed #d9b45a;color:#5b4314;font-size:14px;padding:8px 14px;text-align:center}.ma-xem-bar a{font-weight:700;margin-left:6px}
 </style>
 </head>
 <body>
@@ -416,7 +417,7 @@ body[data-con=anpretty] .q::before{background:repeating-linear-gradient(90deg,li
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=300d3c84"></script>
+<script src="hoc-lieu.js?v=cd073a82"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -457,8 +458,11 @@ const fixS = x => { x.att ??= {}; x.draft ??= {}; x.pos ??= {}; x.tab ??= {}; x.
 let S = ROOT.current && MEMBERS.includes(ROOT.current) ? fixS(ROOT.members[ROOT.current] ??= blank()) : blank();
 let canSave = true;
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(ROOT)); } catch (e) { canSave = false; } };
-const save = () => { if (ROOT.current && MEMBERS.includes(ROOT.current)) { S.capNhat = Date.now(); ROOT.members[ROOT.current] = S; } saveLocal(); henGui(); };
-function useMember(n) { ROOT.current = n; S = fixS(ROOT.members[n] ??= blank()); V = {}; save(); }
+const save = () => { if (CLOUD.maXem) return; // Má đang xem sổ tay của con: không ghi đè tiến độ của con
+  if (ROOT.current && MEMBERS.includes(ROOT.current)) { S.capNhat = Date.now(); ROOT.members[ROOT.current] = S; } saveLocal(); henGui(); };
+function useMember(n) { CLOUD.maXem = null; ROOT.current = n; S = fixS(ROOT.members[n] ??= blank()); V = {}; save(); }
+// Má mở sổ tay của con không cần mật khẩu: xem bản sao kết quả mới nhất trên mạng; Má làm thử không tính vào kết quả của con.
+function maMoSo(n) { const goc = ROOT.members[n] || blank(); S = fixS(JSON.parse(JSON.stringify(Object.assign({}, goc, { att: memberAtt(n) })))); ROOT.current = n; CLOUD.maXem = n; V = {}; if (location.hash === '#trang-chu') route(); else location.hash = '#trang-chu'; }
 
 /* ---------- NHẬN DIỆN TỪNG CON + LỜI NHẮN CỦA MÁ ---------- */
 const CON = {
@@ -511,7 +515,7 @@ function sapOn(att, now = Date.now()) { return Object.entries(att || {}).filter(
 const daThuoc = att => Object.entries(att || {}).filter(([id, r]) => ALLQ[id] && r.on && r.on.xong).length;
 const ngayVN = t => new Date(t).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
 
-const hasMember = () => !!(ROOT.current && MEMBERS.includes(ROOT.current)) && (CLOUD.tt !== 'san-sang' || (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current));
+const hasMember = () => !!(ROOT.current && MEMBERS.includes(ROOT.current)) && (CLOUD.tt !== 'san-sang' || (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) || (CLOUD.vaiTro === 'me' && CLOUD.maXem === ROOT.current));
 function memberAtt(n) {
   const loc = (ROOT.members[n] && ROOT.members[n].att) || {}, imp = (ROOT.nhap[n] && ROOT.nhap[n].att) || {};
   const out = Object.assign({}, imp);
@@ -577,7 +581,7 @@ async function cloudInit() {
 }
 function khiDoiNguoi(u) {
   CLOUD.huy.forEach(f => { try { f(); } catch (e) {} }); CLOUD.huy = [];
-  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, guiLoi: '', choGui: false, giao: [], anh: {}, qua: [], doiQua: [] }); dungTopicMa();
+  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, maXem: null, guiLoi: '', choGui: false, giao: [], anh: {}, qua: [], doiQua: [] }); dungTopicMa();
   if (u) {
     const em = String(u.email || '').toLowerCase(), n = MEMBERS.find(m => emailCon(m) === em);
     if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); ngheQua(); }
@@ -612,7 +616,7 @@ function ngheKetQua() { // Má: nhận kết quả của từng con ngay khi con
   MEMBERS.forEach(n => {
     const ai = CLOUD.user;
     const un = F.onSnapshot(F.doc(db, 'tienDo', n.toLowerCase()), sn => { if (CLOUD.user !== ai) return;
-      if (!sn.exists()) { CLOUD.capNhat[n] = 0; } else { const c = docSo(sn); if (c) { ROOT.nhap[n] = { att: c.att || {}, xuat: sn.data().capNhat || c.capNhat || Date.now(), mang: true }; saveLocal(); } CLOUD.capNhat[n] = sn.data().capNhat || 0; }
+      if (!sn.exists()) { CLOUD.capNhat[n] = 0; } else { const c = docSo(sn); if (c) { ROOT.nhap[n] = { att: c.att || {}, xuat: sn.data().capNhat || c.capNhat || Date.now(), mang: true }; saveLocal(); if (CLOUD.maXem === n) S.att = gopAtt(S.att, c.att || {}); } CLOUD.capNhat[n] = sn.data().capNhat || 0; }
       if (location.hash === '#giao-vien') { if (maXem === n && $('#maStats')) $('#maStats').innerHTML = statsHTML(n); const p = $('#acct'); if (p) p.outerHTML = acctHTML(); }
     }, err => { CLOUD.loi = 'Không đọc được kết quả trên mạng (' + (err.code || err.message) + ').'; const p = $('#acct'); if (p) p.outerHTML = acctHTML(); });
     CLOUD.huy.push(un);
@@ -784,6 +788,9 @@ function setLast(tid, i, tt) { S.last = { tid, i, tt }; S.pos[tid] = { i, tt }; 
 let V = {}; // trạng thái màn hình hiện tại (không lưu)
 function route() {
   const h = location.hash.slice(1);
+  { let bar = $('#maXemBar'); const can = CLOUD.vaiTro === 'me' && CLOUD.maXem && h !== 'giao-vien' && h !== 'chon-nguoi-hoc';
+    if (can && !bar) { bar = document.createElement('div'); bar.id = 'maXemBar'; bar.className = 'ma-xem-bar'; app.before(bar); }
+    if (bar) { bar.hidden = !can; if (can) bar.innerHTML = `👀 Má đang xem sổ tay của <b>${esc(CLOUD.maXem)}</b> — không cần mật khẩu. Má làm thử sẽ không tính vào kết quả của con. <a href="#giao-vien">Về Góc Má</a>`; } }
   $$('.nav a').forEach(a => a.removeAttribute('aria-current'));
   const wn = $('#whoName'); if (wn) wn.textContent = hasMember() ? ROOT.current : 'Chọn người học';
   document.body.dataset.con = hasMember() && CON[ROOT.current] ? CON[ROOT.current].mau : '';
@@ -805,7 +812,7 @@ function viewPicker() {
   app.innerHTML = `<div class="wrap"><section class="pick-hero">
     <p class="washi">📒 Sổ tay của hai bạn nhỏ</p>
     <h1>Hôm nay ai mở sổ tay nào? ✨</h1>
-    <p class="lead" style="margin:0 auto">${sanSang ? 'Chọn tên của em rồi nhập mật khẩu. Em học ở máy nào thì kết quả cũng được lưu lại và gửi cho Má.' : CLOUD.tt === 'dang-tai' ? 'Đang kết nối tài khoản…' : 'Máy chưa kết nối mạng. Em vẫn học được: kết quả lưu trên máy này và tự gửi cho Má khi em đăng nhập lúc có mạng.'}</p>
+    <p class="lead" style="margin:0 auto">${sanSang && CLOUD.vaiTro === 'me' ? 'Má đã đăng nhập: Má bấm vào tên con để mở sổ tay của con, không cần mật khẩu.' : sanSang ? 'Chọn tên của em rồi nhập mật khẩu. Em học ở máy nào thì kết quả cũng được lưu lại và gửi cho Má.' : CLOUD.tt === 'dang-tai' ? 'Đang kết nối tài khoản…' : 'Máy chưa kết nối mạng. Em vẫn học được: kết quả lưu trên máy này và tự gửi cho Má khi em đăng nhập lúc có mạng.'}</p>
     <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 2}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="stk-row nho" aria-hidden="true">${stkOf(n).slice(0, 3).map(e => `<span>${e}</span>`).join('')}</span><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
     ${dn ? `<form class="card login" id="dnForm" autocomplete="on"><input type="text" name="username" value="${esc(emailCon(dn))}" autocomplete="username" hidden><label for="dnPass"><b class="tay" style="font-size:20px">${avaOf(dn)} Mật khẩu của ${esc(dn)}</b></label><input type="password" id="dnPass" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu Má đã đưa cho em"><div class="row"><button class="btn pri" type="submit">Vào học</button><button class="btn ghost" type="button" data-cl="huyDn">Chọn lại</button></div><p id="dnFb" class="small" role="status"></p></form>` : ''}
     ${dangLa ? `<p style="margin-top:14px"><button class="btn sm ghost" data-cl="xuat">Đăng xuất ${esc(dangLa)}</button></p>` : ''}
@@ -881,6 +888,7 @@ function exportCode() { return 'LHA1:' + b64e(JSON.stringify({ ten: ROOT.current
 /* ---------- TRANG CHỦ ---------- */
 
 function syncText() {
+  if (CLOUD.maXem) return '👀 Má đang xem sổ tay của ' + CLOUD.maXem + ' (kết quả mới nhất trên mạng). Má làm thử bài sẽ không tính vào kết quả của con.';
   if (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) return CLOUD.choGui || CLOUD.guiLoi ? '☁… Kết quả đang chờ có mạng để gửi cho Má.' : CLOUD.daGui ? `☁✓ Đã lưu lên mạng lúc ${fmtTime(CLOUD.daGui)} — Má xem được ngay.` : '☁✓ Đã đăng nhập: làm bài là kết quả tự gửi cho Má.';
   if (CLOUD.tt === 'khong-ket-noi') return '📴 Chưa có mạng: kết quả lưu trên máy này, có mạng sẽ tự gửi.';
   return '';
@@ -1189,7 +1197,7 @@ function renderTutor() {
   const c = ctxText(), log = (V.logs[c.q.id] ??= []);
   const keep = $('#tutIn')?.value || '';
   tu.innerHTML = `<div class="tut-h"><span aria-hidden="true">🧑‍🏫</span><b>Gia sư</b><button class="btn sm ghost" data-tut="close" aria-label="Đóng gia sư">✕</button></div>
-   <div class="modes" role="group" aria-label="Chế độ gia sư"><button data-tut="bai" aria-pressed="${V.mode === 'bai'}">Trợ giúp theo bài học</button><button data-tut="ai" aria-pressed="${V.mode === 'ai'}">Hỏi AI tự do${!window.claude && !D.caiDat?.aiEndpoint ? ' (chưa bật)' : ''}</button></div>
+   <div class="modes" role="group" aria-label="Chế độ gia sư"><button data-tut="bai" aria-pressed="${V.mode === 'bai'}">Trợ giúp theo bài học</button><button data-tut="ai" aria-pressed="${V.mode === 'ai'}">Hỏi AI tự do${!aiBat() ? ' (chưa bật)' : ''}</button></div>
    <div class="ctx"><b>Gia sư đang xem:</b> ${esc(c.line)}<br><span class="small">Đề: ${esc(strip(c.q.de).slice(0, 140))}${strip(c.q.de).length > 140 ? '…' : ''}</span>${V.mode === 'ai' ? '<br><span class="small">Chế độ AI: câu trả lời do AI tạo, có thể sai — em hãy kiểm tra lại. Học liệu chưa đối chiếu SGK.</span>' : '<br><span class="small">Miễn phí: dùng kho gợi ý, lời giải và lỗi thường gặp đã soạn cho câu này.</span>'}</div>
    <div class="log" id="tutLog">${log.length ? log.map(m => msgHTML(m)).join('') : '<div class="msg bot"><span class="who">Gia sư</span>Chào em! Em chọn một nút bên dưới hoặc gõ câu hỏi nhé.</div>'}</div>
    <div class="chips">${[['step1', 'Gợi ý bước đầu'], ['why', 'Vì sao em sai?'], ['other', 'Giải thích cách khác'], ['write', 'Giúp em viết'], ['sim', 'Cho em bài tương tự']].map(([k, l]) => `<button data-tut="${k}">${l}</button>`).join('')}</div>
@@ -1215,7 +1223,7 @@ function lessonAnswer(kind, text) {
     if (/(dap an|ket qua la|cho em dap an)/.test(n)) return 'Cô sẽ không đưa ngay đáp án để em tự làm được nhé. Em xin gợi ý trước; nếu vẫn bí, em bấm “Xem lời giải đầy đủ” trong phần phản hồi.';
     const hit = (t.bai.hoiDap || []).find(f => f.tu.some(k => n.includes(normVN(k))));
     if (hit) return hit.tl + ' <span class="small muted">(Theo bài giảng của trang — chờ đối chiếu SGK.)</span>';
-    return 'Ở chế độ “Trợ giúp theo bài học”, cô chỉ trả lời được từ học liệu của bài này. Em thử các nút gợi ý bên trên' + (window.claude || D.caiDat?.aiEndpoint ? ', hoặc chuyển sang “Hỏi AI tự do”.' : ', hoặc hỏi thầy cô của em nhé.');
+    return 'Ở chế độ “Trợ giúp theo bài học”, cô chỉ trả lời được từ học liệu của bài này. Em thử các nút gợi ý bên trên' + (aiBat() ? ', hoặc chuyển sang “Hỏi AI tự do”.' : ', hoặc hỏi thầy cô của em nhé.');
   }
   return '';
 }
@@ -1229,10 +1237,47 @@ function anDapSo(q, s) {
   dang.forEach(d => { const e = d.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&'); out = out.replace(new RegExp('(^|[^0-9,./])' + e + '(?![0-9]|[.,][0-9])', 'g'), '$1▢'); });
   return out === s ? s : out + '\n(Gia sư đã che đáp số ▢ để em tự tính nhé.)';
 }
+// ===== Gia sư AI Gemini qua Firebase AI Logic (không có khoá bí mật trong mã; App Check chặn trang lạ) =====
+const AI_CFG = { sdk: '13.2.0', model: 'gemini-4-hydrogen', duPhong: 'gemini-flash-latest', recaptcha: '6LeBozguAAAAAGvWTsWmX9mjLDM5OOY-Lnwd9Xr_', moiNgay: 40 };
+const coGemini = () => /(^|\.)lethidiep1204-afk\.github\.io$/.test(location.hostname) || !!window.__LH_AI_MOCK;
+const aiBat = () => !!(window.claude || D.caiDat?.aiEndpoint || coGemini());
+let aiP = null;
+function napGemini() {
+  if (window.__LH_AI_MOCK) return Promise.resolve(window.__LH_AI_MOCK);
+  return aiP ??= (async () => {
+    const B = `https://www.gstatic.com/firebasejs/${AI_CFG.sdk}/`;
+    const [A, C, I] = await Promise.all(['firebase-app.js', 'firebase-app-check.js', 'firebase-ai.js'].map(f => import(B + f)));
+    const app = A.initializeApp(FB_CFG, 'gia-su-ai');
+    C.initializeAppCheck(app, { provider: new C.ReCaptchaEnterpriseProvider(AI_CFG.recaptcha), isTokenAutoRefreshEnabled: true });
+    const ai = I.getAI(app, { backend: new I.GoogleAIBackend() });
+    return (model, sys) => I.getGenerativeModel(ai, { model, systemInstruction: sys, generationConfig: { maxOutputTokens: 700, temperature: 0.4 } });
+  })().catch(e => { aiP = null; throw e; });
+}
+function demLuotAI() { // giới hạn số câu hỏi AI mỗi ngày trên một máy
+  const k = 'lophoc-ai-' + new Date().toISOString().slice(0, 10); let n = 0;
+  try { n = +localStorage.getItem(k) || 0; if (n >= AI_CFG.moiNgay) return false; localStorage.setItem(k, n + 1); } catch {}
+  return true;
+}
+async function goiGemini(sys, msgs, onText) {
+  if (!demLuotAI()) throw { code: 'rate_limited' };
+  const mk = await napGemini();
+  const contents = msgs.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.content }] }));
+  let loi;
+  for (const ten of [AI_CFG.model, AI_CFG.duPhong]) {
+    try {
+      const r = await mk(ten, sys).generateContentStream({ contents });
+      let all = ''; for await (const ch of r.stream) { const t = ch.text(); if (t) { all += t; onText(all); } }
+      if (all.trim()) return all;
+      loi = { code: 'empty' };
+    } catch (e) { loi = e; if (/429|quota|RESOURCE_EXHAUSTED/i.test(String(e?.message))) throw { code: 'rate_limited' }; }
+  }
+  throw loi || { code: 'empty' };
+}
 async function askAI(text) {
   const c = ctxText(), q = c.q, t = c.t;
   const pre = `Bạn là gia sư thân thiện của website học tập "${D.tenWeb}" cho học sinh THCS Việt Nam.
 Quy tắc: trả lời bằng tiếng Việt, ngắn gọn (tối đa khoảng 120 từ), giọng gần gũi với học sinh lớp ${t.lop}. Ưu tiên gợi ý từng bước, KHÔNG đưa ngay đáp án cuối trừ khi học sinh đã thử và xin lời giải. Tự kiểm tra lại mọi phép tính trước khi trả lời. Nếu câu hỏi thiếu dữ kiện, hãy hỏi lại. Với bài viết tiếng Anh: có thể gợi ý từ, lập ý, viết mẫu hoặc sửa bản nháp kèm giải thích, nhưng giữ ý riêng của học sinh. Học liệu của web CHƯA được đối chiếu với SGK; không bịa tên tài liệu, số bài, số trang; nếu nói về SGK hãy nói rõ là chưa xác minh.
+TUYỆT ĐỐI không nói ra đáp số, đáp án đúng hay phương án đúng của câu đang làm khi học sinh chưa làm đúng — kể cả khi học sinh xin; thay vào đó gợi ý bước tiếp theo, hỏi lại để học sinh tự nghĩ, hoặc chỉ ra chỗ sai trong bài làm. Giải thích chính xác, đúng chương trình GDPT 2018. Nếu không chắc, nói rõ là không chắc. Chỉ trả lời về bài học; câu hỏi ngoài học tập thì nhẹ nhàng đưa em quay lại bài.
 Bối cảnh: Lớp ${t.lop}, môn ${D.mon[t.mon].ten} (${t.phanMon}), chủ đề "${t.ten}". Mức độ: ${MUC[q.muc]}.
 Đề bài: ${strip(q.de)}${q.bang ? ' | Bảng: ' + q.bang.tieuDe.join(' / ') + ' :: ' + q.bang.dong.map(r => r.map(strip).join(' / ')).join(' ; ') : ''}${q.phuongAn ? ' | Phương án: ' + q.phuongAn.map((o, k) => 'ABCDE'[k] + '. ' + strip(o.t)).join('  ') : ''}
 Đáp án và lời giải (chỉ để bạn kiểm tra, không đọc ra ngay): ${strip(q.loiGiai || q.baiThamKhao || '')}
@@ -1247,6 +1292,7 @@ Bài làm gần nhất của học sinh: ${c.last ? '"' + ansText(q, c.last.a) +
   try {
     const sample = await Promise.race([getSample(), sleep(10500).then(() => null)]);
     if (sample) { const r = await sample(msgs, { cache: false, modelTier: 'quick', onText: ({ text }) => setB(text) }); setB(r.text || '(Không có nội dung)'); return; }
+    if (coGemini()) { const msgsG = msgs.map((m, k) => k === 0 ? { role: 'user', content: m.content.slice(pre.length + 2) } : m); setB(await goiGemini(pre, msgsG, setB)); return; }
     const ep = D.caiDat?.aiEndpoint;
     if (ep) { const res = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: msgs }) }); if (!res.ok) throw { code: 'http_' + res.status }; const j = await res.json(); if (!j.text) throw { code: 'empty' }; setB(j.text); return; }
     throw { code: 'not_configured' };
@@ -1606,6 +1652,7 @@ function viewTeacher() {
   <p class="lead">Theo dõi bài tập từng con đã làm và những vấn đề nên ôn luyện thêm.</p>
   ${acctHTML()}
   <div class="mtabs" role="group" aria-label="Chọn con">${MEMBERS.map(n => `<button data-maxem="${esc(n)}" aria-pressed="${n === maXem}">${avaHTML(n)} ${esc(n)}</button>`).join('')}</div>
+  <p class="row" style="gap:8px;margin:8px 0 4px">${MEMBERS.map(n => `<button class="btn sm soft" data-member="${esc(n)}">📒 Mở sổ tay của ${esc(n)}</button>`).join('')}</p>
   <section id="maStats">${statsHTML(maXem)}</section>
   ${quaMaHTML()}
   ${giaoMaHTML()}
@@ -1651,7 +1698,7 @@ function viewTeacher() {
   <ol><li><b>Netlify Drop</b> hoặc <b>Cloudflare Pages</b>: kéo thả cả thư mục <code>LophocHuyhero-Anpretty</code> lên trang tải lên của dịch vụ → nhận liên kết công khai.</li><li><b>GitHub Pages</b>: tạo kho (repository) công khai, tải mọi tệp trong thư mục lên, bật Pages trong Settings → Pages.</li><li>Mỗi lần sửa <code>hoc-lieu.js</code> trên web, tăng số phiên bản trong <code>sw.js</code> (ví dụ <code>lophoc-v2</code>) để máy học sinh nhận bản mới.</li><li>Gửi liên kết cho học sinh. Học sinh không cần tài khoản.</li></ol>
   <p class="small muted">Điều khoản gói miễn phí của từng dịch vụ có thể thay đổi; hãy kiểm tra trước khi dùng.</p>
   <h3>6. Kết nối “Hỏi AI tự do” (tùy chọn)</h3>
-  <ul><li>Khi mở trang trên Claude, “Hỏi AI tự do” dùng AI của Claude qua tài khoản người xem (sẽ hỏi quyền ở lần đầu).</li><li>Khi tự triển khai: tạo máy chủ trung gian giữ khóa API (ví dụ Cloudflare Worker gói miễn phí, mã bên dưới), rồi ghi địa chỉ vào <code>caiDat.aiEndpoint</code> trong <code>hoc-lieu.js</code>. Không bao giờ ghi khóa API vào <code>index.html</code> hay <code>hoc-lieu.js</code>.</li><li>Hết hạn mức hoặc mất kết nối: trang tự chuyển về “Trợ giúp theo bài học”, bài làm giữ nguyên.</li></ul>
+  <ul><li><b>Đã bật:</b> trên trang GitHub của Má, “Hỏi AI tự do” dùng Gemini qua Firebase AI Logic (gói miễn phí, không có khoá bí mật trong mã, App Check chỉ cho trang của Má dùng). Mỗi máy hỏi tối đa 40 câu/ngày; gia sư chỉ gợi ý, không đưa đáp số khi con chưa làm đúng.</li><li>Khi mở trang trên Claude, “Hỏi AI tự do” dùng AI của Claude qua tài khoản người xem (sẽ hỏi quyền ở lần đầu).</li><li>Khi tự triển khai: tạo máy chủ trung gian giữ khóa API (ví dụ Cloudflare Worker gói miễn phí, mã bên dưới), rồi ghi địa chỉ vào <code>caiDat.aiEndpoint</code> trong <code>hoc-lieu.js</code>. Không bao giờ ghi khóa API vào <code>index.html</code> hay <code>hoc-lieu.js</code>.</li><li>Hết hạn mức hoặc mất kết nối: trang tự chuyển về “Trợ giúp theo bài học”, bài làm giữ nguyên.</li></ul>
   <div class="row"><button class="btn sm" data-copy="wk">Sao chép mã máy chủ AI</button></div><pre id="wk">${esc(WORKER)}</pre>
   <h3>7. Xóa tiến độ trên máy này</h3>
   <div class="row"><button class="btn" data-act2="reset">Xóa tiến độ của mọi thành viên…</button><span id="rs"></span></div>
@@ -1670,6 +1717,7 @@ app.addEventListener('click', async e => {
 app.addEventListener('click', e => {
   const m = e.target.closest('[data-member]'); if (m) { const n = m.dataset.member;
     if (CLOUD.tt === 'dang-tai') { toast('Đang kết nối tài khoản, em đợi vài giây nhé.'); return; }
+    if (CLOUD.tt === 'san-sang' && CLOUD.vaiTro === 'me') { maMoSo(n); return; }
     if (CLOUD.tt === 'san-sang' && !(CLOUD.vaiTro === 'con' && CLOUD.ten === n)) { V.dn = n; viewPicker(); return; }
     if (CLOUD.tt !== 'san-sang') toast('Chưa có mạng: kết quả lưu trên máy này, sẽ gửi cho Má khi em đăng nhập.');
     useMember(n); if (location.hash === '#trang-chu') route(); else location.hash = '#trang-chu'; return; }

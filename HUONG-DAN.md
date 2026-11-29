@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.12 — 29/11/2026 (thang leo nâng cao đủ Toán, KHTN, Tiếng Anh lớp 6, 7; huy hiệu mới; sẵn chỗ gắn Gia sư AI Gemini) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
+Phiên bản học liệu: 1.13 — 30/11/2026 (Gia sư AI Gemini đã bật; Má mở sổ tay của con không cần mật khẩu; thang leo nâng cao đủ Toán, KHTN, Tiếng Anh lớp 6, 7; huy hiệu mới) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -77,15 +77,14 @@ Hiện có **60/120 câu đã đối chiếu SGK**: 36 câu KHTN 7 (Bài 2, 8, 2
 2. Đổi `kiemTra.doiChieuNguon` thành `'da-doi-chieu'` và `giaoVienDuyet` thành `true`.
 3. Câu tự chuyển sang "Ngân hàng đã xác minh" trong bảng kiểm kê.
 
-## 6. Bật "Hỏi AI tự do" (tùy chọn)
+## 6. Gia sư AI "Hỏi AI tự do" (đã bật từ 29/11/2026)
 
-Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp theo bài học**.
-
-1. Chọn một dịch vụ AI có hạn mức miễn phí và có kiểu API "chat completions" giống OpenAI; lấy khóa API.
-2. Tạo Cloudflare Worker (gói miễn phí), dán nội dung `may-chu-ai/worker.js`, đặt các biến `API_URL`, `API_KEY` (Secret), `MODEL`, `ALLOW_ORIGIN`.
-3. Chép địa chỉ worker vào `caiDat.aiEndpoint` trong `hoc-lieu.js`.
-
-**Không bao giờ ghi khóa API vào `index.html` hay `hoc-lieu.js`.** Khi hết hạn mức hoặc mất kết nối, trang tự chuyển về Trợ giúp theo bài học và giữ nguyên bài làm.
+- Trên trang GitHub của Má, nút **Hỏi AI tự do** dùng Gemini qua **Firebase AI Logic** trong dự án Firebase `lophoc-huyhero-anpretty` (gói miễn phí Spark). Không có khoá bí mật nào trong mã.
+- **App Check** (reCAPTCHA / Fraud Defense, khoá trang web `lophoc-web-appcheck`) chỉ cho trang `lethidiep1204-afk.github.io` gọi AI, người lạ không dùng chùa được.
+- Mỗi máy hỏi tối đa **40 câu/ngày**. Gia sư chỉ gợi ý từng bước, **không đưa đáp số** khi con chưa làm đúng; nếu AI lỡ nói đáp số, trang tự che bằng ▢.
+- Đổi mô hình hoặc số câu/ngày: sửa `AI_CFG` trong `index.html` (`model`, `duPhong`, `moiNgay`).
+- Khi hết hạn mức hoặc mất mạng, trang tự chuyển về **Trợ giúp theo bài học** và giữ nguyên bài làm.
+- Xem lượt dùng: Console Firebase → AI Logic. Tắt AI: Console Firebase → AI Logic → tắt API.
 
 ## 7. Lưu ý trước khi giao cho học sinh
 
@@ -193,3 +192,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Trang trí theo sở thích**: Huyhero 🦖 khủng long · ♟️ cờ vua · ⚽ bóng đá; Anpretty 🦜 vẹt · 🧁 làm bánh · 🧶 đan len.
 - **Con tự học, Má không giao bài.** Má chỉ theo dõi và dùng mục "🔁 Nhắc con ôn lỗi": chọn câu con từng làm sai → "Nhắc con ôn". Con thấy ở trang chủ và trang Ôn lỗi; ôn đúng thì Má thấy ngay.
 - Quy tắc Firebase thêm: `qua` (chỉ Má ghi), `doiQua` (con chỉ tạo đơn xin của mình; chỉ Má duyệt).
+
+## Bản 1.13 — 30/11/2026: Gia sư AI và sổ tay cho Má
+
+- **Gia sư AI Gemini đã chạy** trên trang thật (xem mục 6).
+- **Má mở sổ tay của con không cần mật khẩu:** Má đăng nhập Google ở Góc Má, bấm "📒 Mở sổ tay của Huyhero/Anpretty" (hoặc bấm tên con ở màn hình chọn người học). Thanh vàng trên đầu trang báo Má đang xem; kết quả của con tự cập nhật khi con làm bài.
+- Má bấm làm thử bài trong sổ tay con thì **không ghi vào kết quả của con** (không lưu trên máy, không gửi lên mạng).
+- Mọi bài cũ giữ nguyên, chỉ thêm: Toán 66 → 93 câu, KHTN 150 → 225 câu, Tiếng Anh 138 → 207 câu, không mất câu nào. Bài con đã làm và chưa làm vẫn lưu đủ (mã câu không đổi).

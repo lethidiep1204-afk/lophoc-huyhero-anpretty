@@ -14,7 +14,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Itim&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: sổ tay khám phá — thân thiện với lớp 6, đủ chững chạc cho lớp 9; câu chữ ngắn, động viên.
@@ -290,6 +290,82 @@ details.soan{margin-top:30px;padding:0 16px}details.soan>summary{font-size:18px}
  table.dt{font-size:14px}
  table.stack thead{display:none}table.stack,table.stack tbody{display:block}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start!important}table.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--muted);font-size:13px;font-weight:700}
 }
+
+/* ================== GIAO DIỆN "SỔ TAY GIẤY KẺ" (phương án B, 29/11/2026) ==================
+   Giấy kem có dòng kẻ, lề đỏ, băng washi, chữ viết tay Itim cho tiêu đề/nút; chữ bài học giữ Be Vietnam Pro cho dễ đọc.
+   Màu riêng: Huyhero xanh lá, Anpretty cam đào (đặt qua body[data-con]). */
+:root{
+--bg:light-dark(#fbf5e6,#1d1a24);--paper:light-dark(#fffdf6,#262230);--ink:light-dark(#3d3026,#f3ead9);--muted:light-dark(#7a6a58,#bdb0c8);
+--line:light-dark(#e6d9bd,#3d3749);--rule:light-dark(#efe5cf,#302b3b);--margin:light-dark(#f3a58f,#8a4a52);--grid:transparent;
+--blue:light-dark(#2b7a8c,#7fd0de);--on-blue:light-dark(#fff,#132126);--blue-soft:light-dark(#dff0f2,#1f3338);
+--khtn:light-dark(#2f8a5f,#7fd9a8);--khtn-soft:light-dark(#dcf2e5,#1d3429);
+--toan:light-dark(#c2477a,#f59bc0);--toan-soft:light-dark(#fbe3ee,#3a2230);
+--anh:light-dark(#6a55c8,#b7a8ff);--anh-soft:light-dark(#ece8fb,#2a2545);
+--ok:light-dark(#2f7d3a,#86dc93);--ok-soft:light-dark(#e3f4dc,#1d3321);
+--bad:light-dark(#c0392b,#ff9a8c);--bad-soft:light-dark(#fde8e4,#3d1f1d);
+--warn:light-dark(#9a6200,#ffc76b);--warn-soft:light-dark(#fff1cf,#3a2d10);
+--r:18px;--sh:0 2px 0 var(--line),0 10px 24px light-dark(rgba(90,60,20,.08),rgba(0,0,0,.35));
+--tay:"Itim","Be Vietnam Pro",system-ui,sans-serif}
+body[data-con=huyhero]{--blue:light-dark(#3d8b37,#9ad98f);--on-blue:light-dark(#fff,#142312);--blue-soft:light-dark(#e2f2d6,#20331c)}
+body[data-con=anpretty]{--blue:light-dark(#d2693c,#ffab85);--on-blue:light-dark(#fff,#2e170c);--blue-soft:light-dark(#fde6da,#3a2219)}
+body{background:var(--bg) radial-gradient(light-dark(rgba(122,106,88,.13),rgba(255,255,255,.05)) 1px,transparent 1.4px) 0 0/22px 22px}
+h1,h2,h3,.logo,.nav a,.btn,.badge,.member b,.kpi b,.qh .n,.fb .h,summary,.grade,.subj b,.lv button,.tabs button,.mtabs button,.washi,.tay{font-family:var(--tay);font-weight:400;letter-spacing:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:20px}
+.top{background:color-mix(in srgb,var(--paper) 90%,transparent);border-bottom:2px dashed var(--line)}
+.logo{font-size:20px}.logo .stk{font-size:26px;line-height:1}
+.nav a{font-size:17px;border:2px solid transparent}
+.nav a[aria-current=page]{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.btn{border-radius:14px;border:2px solid var(--line);font-size:17px;box-shadow:0 3px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.pri{box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 65%,#000)}
+.btn.soft{box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 25%,var(--line))}
+.btn.ghost{box-shadow:none}.btn.sm{font-size:15px}
+.badge{font-size:14px;border-radius:6px;white-space:normal;max-width:100%;line-height:1.3}
+.who{max-width:100%}
+.card,.q,.side,.tutor,.topic,.kpi,.acct,details,.member{border-radius:var(--r);border-width:1.5px}
+.paper,.ruled{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 34px,var(--margin) 34px,var(--margin) 36px,transparent 36px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-size:auto}
+.paper{padding-left:clamp(44px,6vw,56px)!important}
+.ruled{padding-left:50px!important}
+.q{position:relative;border-top-width:1.5px;border-top-style:solid;margin-top:14px}
+.q::before{content:"";position:absolute;top:-11px;left:50%;width:110px;height:22px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--m) 40%,var(--paper)) 0 7px,color-mix(in srgb,var(--m) 25%,var(--paper)) 7px 14px);opacity:.9;border-radius:2px}
+.washi{display:inline-block;padding:4px 16px;font-size:clamp(20px,3vw,26px);color:var(--ink);transform:rotate(-2deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--blue) 30%,var(--paper)) 0 9px,color-mix(in srgb,var(--blue) 18%,var(--paper)) 9px 18px);border-radius:3px;margin:0 0 10px}
+.thu-ma{position:relative;margin:14px 0 4px;padding:14px 16px 14px 18px;border-radius:6px;background:light-dark(#fffaf0,#2b2634);border:1.5px solid var(--line);transform:rotate(-.8deg);box-shadow:var(--sh);font-family:var(--tay);font-size:19px;line-height:1.5;color:light-dark(#7a3b25,#ffd2bf);max-width:560px}
+.thu-ma::before{content:"";position:absolute;top:-10px;right:26px;width:70px;height:20px;transform:rotate(6deg);background:color-mix(in srgb,var(--toan) 35%,var(--paper));opacity:.85}
+.thu-ma small{display:block;font-family:"Be Vietnam Pro",sans-serif;font-size:13px;color:var(--muted);margin-top:4px}
+.thu-ma .them{display:block;font-size:16px;margin-top:6px;color:var(--ink)}
+.hn{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0 4px}
+.hn .card{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hn .card h3{margin:0;font-size:20px;display:flex;gap:8px;align-items:center}
+.hn .big{font-family:var(--tay);font-size:34px;line-height:1;color:var(--blue)}
+.giao-li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line);text-decoration:none;color:var(--ink)}
+.giao-li:first-of-type{border-top:0}
+.syncline{font-size:14px;color:var(--muted);margin-top:6px}
+.member{min-height:220px}.member .ava{font-size:52px;background:var(--blue-soft)!important;border:3px dashed var(--line)}
+.member.m0 .ava{background:light-dark(#e2f2d6,#20331c)!important}.member.m1 .ava{background:light-dark(#fde6da,#3a2219)!important}
+.member.m0:hover,.member.m0[aria-pressed=true]{border-color:light-dark(#3d8b37,#9ad98f)}.member.m1:hover,.member.m1[aria-pressed=true]{border-color:light-dark(#d2693c,#ffab85)}
+.member b{font-size:28px}
+.subj{border-radius:22px;border:2px dashed color-mix(in srgb,var(--m) 35%,transparent)}
+.subj .stk{font-size:30px}
+.topic{background:var(--paper)}.topic b{font-family:var(--tay);font-size:19px;font-weight:400}
+.grade{border-radius:16px;font-size:24px}
+.fb{border-radius:16px}.fb .h{font-size:21px}
+.dots button{font-family:var(--tay);font-size:17px}
+.polaroid{display:block;width:min(260px,70vw);margin:10px auto;padding:12px 12px 10px;background:#fff;border-radius:4px;box-shadow:0 10px 24px rgba(60,40,20,.18);transform:rotate(2.5deg);position:relative;text-align:center;color:#3d3026}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;transform:translateX(-50%) rotate(-4deg);background:color-mix(in srgb,var(--blue) 40%,#fff);opacity:.85}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px}
+.polaroid span{display:block;font-family:var(--tay);font-size:21px;margin-top:6px}
+.anh-tron{width:1.6em;height:1.6em;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px;border:2px solid var(--paper)}
+.member .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.lock{max-width:560px;margin:20px auto;text-align:center;padding:26px 22px}
+.lock .big{font-size:60px;line-height:1}
+.on-due{border-left:6px solid var(--blue)!important}
+.lich{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.lich span{font-size:13px;padding:2px 8px;border-radius:99px;border:1px dashed var(--line)}.lich span.da{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.loading{max-width:520px;margin:40px auto;text-align:center}
+.formma{display:grid;gap:10px;padding:14px 16px}.formma label{font-weight:600;font-size:15px;display:grid;gap:4px}
+.formma input,.formma select,.formma textarea{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px;width:100%}
+.formma textarea{min-height:80px}
+.formma .pa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+@media(max-width:600px){.nav a{font-size:16px}.thu-ma{font-size:18px}.washi{font-size:22px}}
 @media(prefers-reduced-motion:no-preference){.q{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 </head>
@@ -301,12 +377,16 @@ details.soan{margin-top:30px;padding:0 16px}details.soan>summary{font-size:18px}
   </a>
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="#chon-nguoi-hoc" data-nav="who" class="who">👤 <span id="whoName">Chọn người học</span><span id="syncDot" class="sync" aria-live="polite"></span></a>
-    <a href="#trang-chu" data-nav="home">Trang chủ</a>
-    <a href="#on-loi" data-nav="review">Ôn lỗi của em</a>
-    <a href="#giao-vien" data-nav="teacher">Má Điệp yêu con</a>
+    <a href="#trang-chu" data-nav="home">📒 Trang chủ</a>
+    <a href="#on-loi" data-nav="review">🔁 Ôn lỗi của em</a>
+    <a href="#giao-vien" data-nav="teacher">🔒 Má Điệp yêu con</a>
   </nav>
 </header>
-<main id="app"><div class="wrap"><p>Đang mở sổ tay…</p></div></main>
+<main id="app"><div class="wrap loading"><p style="font-size:54px;margin:0" aria-hidden="true">📒</p><p class="tay" style="font-size:22px">Đang mở sổ tay…</p></div></main>
+<script>
+/* Chống kẹt: quá 8 giây sổ tay chưa mở thì báo cho con và có nút Thử lại. */
+setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
+</script>
 <div id="toast" class="toast" hidden role="status"></div>
 <script src="hoc-lieu.js?v=b9e43691"></script>
 <script>
@@ -314,7 +394,7 @@ details.soan{margin-top:30px;padding:0 16px}details.soan>summary{font-size:18px}
 const D = window.HOC_LIEU;
 const app = document.getElementById('app');
 if (!D) {
-  app.innerHTML = '<div class="wrap"><h1>Chưa tải được học liệu</h1><p>Hãy đặt tệp <code>hoc-lieu.js</code> cùng thư mục với <code>index.html</code> rồi tải lại trang.</p></div>';
+  app.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Chưa mở được sổ tay</h1><p>Có thể mạng đang chập chờn nên chưa tải được bài học. Con bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p></div>';
 } else {
 /* ---------- tiện ích ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -347,6 +427,48 @@ let canSave = true;
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(ROOT)); } catch (e) { canSave = false; } };
 const save = () => { if (ROOT.current && MEMBERS.includes(ROOT.current)) { S.capNhat = Date.now(); ROOT.members[ROOT.current] = S; } saveLocal(); henGui(); };
 function useMember(n) { ROOT.current = n; S = fixS(ROOT.members[n] ??= blank()); V = {}; save(); }
+
+/* ---------- NHẬN DIỆN TỪNG CON + LỜI NHẮN CỦA MÁ ---------- */
+const CON = { Huyhero: { ava: '🦖', mau: 'huyhero' }, Anpretty: { ava: '🐰', mau: 'anpretty' } };
+const avaOf = n => (CON[n] && CON[n].ava) || '🙂';
+const anhCua = n => CLOUD.anh && /^data:image\/(jpeg|png|webp);base64,/.test(CLOUD.anh[n] || '') ? CLOUD.anh[n] : null;
+const avaHTML = (n, cls = 'anh-tron') => anhCua(n) ? `<img class="${cls}" src="${anhCua(n)}" alt="">` : avaOf(n);
+const LOI_MA = {
+  Huyhero: ['Huyhero ơi, Má tin con làm được! Cứ từ từ, chắc từng câu nha. 💚', 'Sai thì mình sửa, sửa rồi mình nhớ lâu hơn đó con. 🌱', 'Học xong nhớ uống nước và vươn vai một cái nha Huyhero. 🥤', 'Má thương con nhiều lắm, học vui nha! 🦖', 'Mỗi câu con tự làm là một viên gạch xây lâu đài kiến thức đó. 🏰', 'Đọc kĩ đề hai lần rồi mới làm nha con, Má dặn đó. 👀', 'Con không cần nhanh, con chỉ cần hiểu. Má chờ được mà. 🐢', 'Câu nào khó quá thì bấm “Xin gợi ý”, không có gì phải ngại nha. 💡', 'Má tự hào về con mỗi ngày, kể cả những ngày con thấy mệt. 🌟', 'Học 25 phút rồi nghỉ 5 phút, đầu óc sẽ tươi như rau mới hái. 🥬', 'Huyhero của Má là nhà thám hiểm dũng cảm nhất! 🧭', 'Hôm nay con thử một câu nâng cao xem sao? Má cổ vũ con! 🚀', 'Viết cẩn thận, tính chậm rãi — Má biết con làm được. ✏️', 'Nếu buồn vì làm sai, con nhớ: ai giỏi cũng từng sai nhiều lần. 🤗', 'Học xong kể Má nghe một điều mới con biết hôm nay nha! 🗣️', 'Má gửi con một cái ôm thật chặt qua màn hình nè. 🫂', 'Ôn lại câu sai là cách thông minh nhất để tiến bộ đó con. 🔁', 'Tối nay ngủ sớm để mai lên lớp thật tỉnh táo nha Huyhero. 🌙', 'Má thích nhất là lúc con tự sửa được lỗi của mình. 👏', 'Cố lên Huyhero! Má luôn ở phía sau con. 💪'],
+  Anpretty: ['Anpretty ơi, hôm nay mình học thật vui nha, Má thương con! 🐰', 'Con làm sai cũng không sao, mình cùng sửa là giỏi rồi. 🌷', 'Má tin Anpretty của Má lắm luôn! 💗', 'Đọc chậm, nghĩ kĩ, rồi mới trả lời nha con. 🌸', 'Mỗi ngày tiến bộ một chút xíu là Má vui lắm rồi. 🍓', 'Học xong nhớ cho mắt nghỉ, nhìn ra xa một chút nha Anpretty. 👀', 'Câu khó thì mình xin gợi ý, xin gợi ý không phải là thua đâu. 💡', 'Má gửi con một bông hoa nhỏ cho buổi học hôm nay. 🌼', 'Anpretty chăm chỉ thế này, Má tự hào lắm đó! 🌟', 'Mình học 25 phút, nghỉ 5 phút, uống ngụm nước nha con. 🧃', 'Hôm nay thử một câu nâng cao nha? Má cổ vũ con hết mình! 🎀', 'Con là bạn nhỏ kiên nhẫn nhất mà Má biết. 🐢', 'Học xong kể Má nghe điều thú vị nhất con học được nha! 🗣️', 'Nếu thấy mệt, con cứ nghỉ một chút rồi học tiếp, không sao hết. ☁️', 'Ôn lại câu sai giúp con nhớ lâu như kẹo dẻo dính răng luôn! 🍬', 'Má ôm con một cái thật to qua màn hình nè. 🫂', 'Bài làm cẩn thận, chữ viết gọn gàng — đó là Anpretty của Má. ✏️', 'Tối nay ngủ sớm để mai thật tươi tỉnh nha con. 🌙', 'Má thích lắm khi con tự tìm ra chỗ mình sai. 👏', 'Cố lên Anpretty! Má luôn bên con. 💕']
+};
+const soNgay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+function loiNhanMa(n) {
+  const ds = LOI_MA[n] || LOI_MA.Huyhero, chinh = ds[(soNgay() + (n === 'Anpretty' ? 7 : 0)) % ds.length];
+  const den = denHanOn(S.att).length, st = memberStats(S.att);
+  let them = '';
+  if (den) them = `Hôm nay có ${den} câu đến hạn ôn. Con ôn xong rồi học bài mới nha. 🔁`;
+  else if (st.conSai.length) them = `Còn ${st.conSai.length} câu con làm chưa đúng, mình sửa từ từ nha. 🌱`;
+  else if (st.lam >= 5 && pct(st.dungDau, st.lam) >= 80) them = 'Con đang làm đúng rất nhiều câu ngay lần đầu, Má vui lắm! 🎉';
+  return { chinh, them };
+}
+const KHEN = ['Đúng rồi! Giỏi quá 🌟', 'Đúng rồi, chuẩn luôn! 🎉', 'Đúng rồi nè, tuyệt vời! 🍀', 'Đúng rồi! Hoan hô 🎈', 'Đúng rồi, con làm tốt lắm! ⭐'];
+const khen = () => KHEN[Math.floor(Math.random() * KHEN.length)];
+
+/* ---------- ÔN LỖI NGẮT QUÃNG: câu sai lần đầu → hẹn ôn sau 1, 3, 7 ngày ---------- */
+const NGAY = 864e5, BUOC_ON = [1, 3, 7];
+const dauNgay = (t = Date.now()) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const coOn = x => x && x.q && x.q.loai !== 'mo';
+function lichOn(q, r, ok) {
+  if (q.loai === 'mo') return;
+  const now = Date.now();
+  if (!r.on) { if (!ok && r.tries.length === 1) r.on = { b: 0, hen: dauNgay() + NGAY }; return; }
+  if (r.on.xong || now < r.on.hen) return; // chưa đến hạn: làm thêm không tính
+  r.on.lan = (r.on.lan || 0) + 1; r.on.t = now;
+  if (ok) { r.on.b++; if (r.on.b >= BUOC_ON.length) { r.on.xong = true; r.on.hen = 0; } else r.on.hen = dauNgay() + BUOC_ON[r.on.b] * NGAY; }
+  else { r.on.b = 0; r.on.hen = dauNgay() + NGAY; }
+}
+const onCua = r => r.on || (r.first && !r.first.ok ? { b: 0, hen: 0 } : null); // câu sai từ trước khi có lịch ôn: đến hạn ngay
+function denHanOn(att, now = Date.now()) { return Object.entries(att || {}).filter(([id, r]) => { const x = ALLQ[id], o = onCua(r); return coOn(x) && o && !o.xong && o.hen <= now; }).map(([id, r]) => ({ id, r, ...ALLQ[id] })); }
+function sapOn(att, now = Date.now()) { return Object.entries(att || {}).filter(([id, r]) => { const x = ALLQ[id], o = onCua(r); return coOn(x) && o && !o.xong && o.hen > now; }).map(([id, r]) => ({ id, r, ...ALLQ[id] })).sort((a, b) => a.r.on.hen - b.r.on.hen); }
+const daThuoc = att => Object.entries(att || {}).filter(([id, r]) => ALLQ[id] && r.on && r.on.xong).length;
+const ngayVN = t => new Date(t).toLocaleDateString('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' });
+
 const hasMember = () => !!(ROOT.current && MEMBERS.includes(ROOT.current)) && (CLOUD.tt !== 'san-sang' || (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current));
 function memberAtt(n) {
   const loc = (ROOT.members[n] && ROOT.members[n].att) || {}, imp = (ROOT.nhap[n] && ROOT.nhap[n].att) || {};
@@ -393,6 +515,7 @@ function veLai() { // vẽ lại màn hình khi trạng thái đăng nhập thay
   else { const wn = $('#whoName'); if (wn) wn.textContent = ROOT.current; }
 }
 function updateSync() {
+  const sl = $('#syncLine'); if (sl) sl.textContent = syncText();
   const d = $('#syncDot'); if (!d) return;
   if (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) {
     if (CLOUD.choGui || CLOUD.guiLoi) { d.className = 'sync wait'; d.textContent = ' ☁…'; d.title = 'Kết quả đang chờ có mạng để gửi cho Má'; }
@@ -412,11 +535,11 @@ async function cloudInit() {
 }
 function khiDoiNguoi(u) {
   CLOUD.huy.forEach(f => { try { f(); } catch (e) {} }); CLOUD.huy = [];
-  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, guiLoi: '', choGui: false });
+  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, guiLoi: '', choGui: false, giao: [], anh: {} }); dungTopicMa();
   if (u) {
     const em = String(u.email || '').toLowerCase(), n = MEMBERS.find(m => emailCon(m) === em);
-    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); }
-    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); }
+    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); }
+    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); ngheGiao(); ngheAnh(); }
     else CLOUD.vaiTro = 'khac';
   }
   if (CLOUD.diVao && CLOUD.vaiTro === 'con') { CLOUD.diVao = false; V = {}; location.hash = '#trang-chu'; if (location.hash === '#trang-chu') route(); updateSync(); return; }
@@ -445,7 +568,8 @@ addEventListener('online', () => { if (CLOUD.vaiTro === 'con') guiLen(); });
 function ngheKetQua() { // Má: nhận kết quả của từng con ngay khi con làm bài
   const { F, db } = CLOUD.fb;
   MEMBERS.forEach(n => {
-    const un = F.onSnapshot(F.doc(db, 'tienDo', n.toLowerCase()), sn => {
+    const ai = CLOUD.user;
+    const un = F.onSnapshot(F.doc(db, 'tienDo', n.toLowerCase()), sn => { if (CLOUD.user !== ai) return;
       if (!sn.exists()) { CLOUD.capNhat[n] = 0; } else { const c = docSo(sn); if (c) { ROOT.nhap[n] = { att: c.att || {}, xuat: sn.data().capNhat || c.capNhat || Date.now(), mang: true }; saveLocal(); } CLOUD.capNhat[n] = sn.data().capNhat || 0; }
       if (location.hash === '#giao-vien') { if (maXem === n && $('#maStats')) $('#maStats').innerHTML = statsHTML(n); const p = $('#acct'); if (p) p.outerHTML = acctHTML(); }
     }, err => { CLOUD.loi = 'Không đọc được kết quả trên mạng (' + (err.code || err.message) + ').'; const p = $('#acct'); if (p) p.outerHTML = acctHTML(); });
@@ -601,13 +725,14 @@ function record(q, a, g) {
   if (!r.first) r.first = e;
   r.tries.push(e); if (r.tries.length > 12) r.tries.splice(1, 1);
   if (g.dung) r.solved = true;
+  lichOn(q, r, !!g.dung);
   save();
 }
 const status = id => { const r = S.att[id]; if (!r || !r.tries?.length) return r?.done ? 'ok' : ''; if (r.solved || r.done) return 'ok'; return 'bad'; };
 const topicDone = t => t.cauHoi.filter(q => status(q.id) === 'ok').length;
 const qAll = t => t.cauHoi.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]);
 const srcState = t => { const a = qAll(t), n = a.filter(q => q.kiemTra?.doiChieuNguon === 'da-doi-chieu').length; return n === a.length ? 'ok' : n ? 'part' : 'none'; };
-const srcBadge = t => ({ ok: `<span class="badge ok">✓ Đã đối chiếu ${/^SGV/.test(t.sgk || '') ? 'SGV' : 'SGK'}</span>`, part: '<span class="badge wait">Đối chiếu một phần</span>', none: '<span class="badge wait">Chờ đối chiếu nguồn</span>' })[srcState(t)];
+const srcBadge = t => t.id === TOPIC_MA ? '<span class="badge ok">✍ Má soạn</span>' : ({ ok: `<span class="badge ok">✓ Đã đối chiếu ${/^SGV/.test(t.sgk || '') ? 'SGV' : 'SGK'}</span>`, part: '<span class="badge wait">Đối chiếu một phần</span>', none: '<span class="badge wait">Chờ đối chiếu nguồn</span>' })[srcState(t)];
 function setLast(tid, i, tt) { S.last = { tid, i, tt }; S.pos[tid] = { i, tt }; save(); }
 
 /* ---------- định tuyến ---------- */
@@ -616,6 +741,8 @@ function route() {
   const h = location.hash.slice(1);
   $$('.nav a').forEach(a => a.removeAttribute('aria-current'));
   const wn = $('#whoName'); if (wn) wn.textContent = hasMember() ? ROOT.current : 'Chọn người học';
+  document.body.dataset.con = hasMember() && CON[ROOT.current] ? CON[ROOT.current].mau : '';
+  const who = $('[data-nav=who]'); if (who) { let ic = $('.who-ic', who); if (!ic) { if (who.firstChild && who.firstChild.nodeType === 3) who.firstChild.remove(); ic = document.createElement('span'); ic.className = 'who-ic'; who.prepend(ic); } ic.innerHTML = (hasMember() ? avaHTML(ROOT.current) : '👤') + ' '; }
   if (h === 'giao-vien') { $('[data-nav=teacher]').setAttribute('aria-current', 'page'); return viewTeacher(); }
   if (h === 'chon-nguoi-hoc' || !hasMember()) { $('[data-nav=who]').setAttribute('aria-current', 'page'); return viewPicker(); }
   if (h.startsWith('bai-') && T[h.slice(4)]) return viewTopic(T[h.slice(4)]);
@@ -630,12 +757,13 @@ function viewPicker() {
   const sanSang = CLOUD.tt === 'san-sang', dn = sanSang && V.dn && MEMBERS.includes(V.dn) ? V.dn : null;
   const dangLa = CLOUD.vaiTro === 'con' ? CLOUD.ten : null;
   app.innerHTML = `<div class="wrap"><section class="pick-hero">
-    <h1>Ai đang học hôm nay?</h1>
+    <p class="washi">📒 Sổ tay của hai bạn nhỏ</p>
+    <h1>Hôm nay ai mở sổ tay nào? ✨</h1>
     <p class="lead" style="margin:0 auto">${sanSang ? 'Chọn tên của em rồi nhập mật khẩu. Em học ở máy nào thì kết quả cũng được lưu lại và gửi cho Má.' : CLOUD.tt === 'dang-tai' ? 'Đang kết nối tài khoản…' : 'Máy chưa kết nối mạng. Em vẫn học được: kết quả lưu trên máy này và tự gửi cho Má khi em đăng nhập lúc có mạng.'}</p>
-    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 2}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${esc(n[0])}</span><b>${esc(n)}</b><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
-    ${dn ? `<form class="card login" id="dnForm" autocomplete="on"><input type="text" name="username" value="${esc(emailCon(dn))}" autocomplete="username" hidden><label for="dnPass"><b>Mật khẩu của ${esc(dn)}</b></label><input type="password" id="dnPass" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu Má đã đưa cho em"><div class="row"><button class="btn pri" type="submit">Vào học</button><button class="btn ghost" type="button" data-cl="huyDn">Chọn lại</button></div><p id="dnFb" class="small" role="status"></p></form>` : ''}
+    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 2}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
+    ${dn ? `<form class="card login" id="dnForm" autocomplete="on"><input type="text" name="username" value="${esc(emailCon(dn))}" autocomplete="username" hidden><label for="dnPass"><b class="tay" style="font-size:20px">${avaOf(dn)} Mật khẩu của ${esc(dn)}</b></label><input type="password" id="dnPass" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu Má đã đưa cho em"><div class="row"><button class="btn pri" type="submit">Vào học</button><button class="btn ghost" type="button" data-cl="huyDn">Chọn lại</button></div><p id="dnFb" class="small" role="status"></p></form>` : ''}
     ${dangLa ? `<p style="margin-top:14px"><button class="btn sm ghost" data-cl="xuat">Đăng xuất ${esc(dangLa)}</button></p>` : ''}
-    <p class="note">Má Điệp xem kết quả học của các con ở mục “Má Điệp yêu con”.</p>
+    <p class="note">Mỗi bạn có mật khẩu riêng để sổ tay không bị nhầm. Má Điệp xem kết quả của hai con ở mục “Má Điệp yêu con” 🔒.</p>
   </section></div>`;
   if (dn) setTimeout(() => $('#dnPass')?.focus(), 30);
 }
@@ -697,6 +825,19 @@ let maXem = MEMBERS[0];
 function exportCode() { return 'LHA1:' + b64e(JSON.stringify({ ten: ROOT.current, xuat: Date.now(), att: S.att })); }
 
 /* ---------- TRANG CHỦ ---------- */
+
+function syncText() {
+  if (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) return CLOUD.choGui || CLOUD.guiLoi ? '☁… Kết quả đang chờ có mạng để gửi cho Má.' : CLOUD.daGui ? `☁✓ Đã lưu lên mạng lúc ${fmtTime(CLOUD.daGui)} — Má xem được ngay.` : '☁✓ Đã đăng nhập: làm bài là kết quả tự gửi cho Má.';
+  if (CLOUD.tt === 'khong-ket-noi') return '📴 Chưa có mạng: kết quả lưu trên máy này, có mạng sẽ tự gửi.';
+  return '';
+}
+function hnHTML() {
+  const den = denHanOn(S.att), sap = sapOn(S.att), giao = giaoCuaToi();
+  return `<div class="hn">
+    <div class="card ruled on-due"><h3>🔁 Ôn lại hôm nay</h3>${den.length ? `<span class="big">${den.length} câu</span><span class="small muted">Câu con từng làm sai, đến hạn ôn để nhớ thật lâu.</span><a class="btn pri sm" href="#on-loi">Ôn ngay</a>` : `<span class="small">Hôm nay chưa có câu nào cần ôn 🎉${sap.length ? `<br>Lần ôn tới: ${ngayVN(sap[0].r.on.hen)} (${sap.length} câu)` : ''}</span>`}</div>
+    <div class="card ruled"><h3>📌 Bài Má giao</h3>${giao.length ? giao.slice(0, 4).map(g => giaoLiHTML(g)).join('') + (giao.length > 4 ? `<span class="small muted">… và ${giao.length - 4} bài nữa</span>` : '') : '<span class="small muted">Má chưa giao bài nào. Con tự chọn chủ đề bên dưới nha.</span>'}</div>
+  </div>`;
+}
 function viewHome() {
   const L = S.last && T[S.last.tid] ? S.last : null;
   const lt = L && T[L.tid];
@@ -707,20 +848,23 @@ function viewHome() {
   app.innerHTML = `<div class="wrap">
   <section class="hero">
     <div>
-      <p class="crumb">Chào ${esc(ROOT.current)}! · <a href="#chon-nguoi-hoc">Không phải em? Đổi người học</a></p>
-      <h1>Hôm nay em muốn khám phá điều gì?</h1>
-      <p class="lead">Đọc bài ngắn, làm bài từ cơ bản đến nâng cao, sai thì sửa — có gợi ý và gia sư đi cùng em.</p>
+      <p class="washi">${avaOf(ROOT.current)} Chào ${esc(ROOT.current)}!</p>
+      <h1>Hôm nay mình khám phá gì nào? ✨</h1>
+      ${(() => { const m = loiNhanMa(ROOT.current); return `<div class="thu-ma" aria-label="Lời nhắn của Má">💌 ${esc(m.chinh)}${m.them ? `<span class="them">${esc(m.them)}</span>` : ''}<small>— Má Điệp</small></div>`; })()}
+      <p class="small muted" style="margin-top:8px"><a href="#chon-nguoi-hoc">Không phải ${esc(ROOT.current)}? Đổi người học</a></p>
+      <p class="syncline" id="syncLine">${syncText()}</p>
       ${lt ? `<a class="card resume m-${lt.mon}" href="#bai-${lt.id}" data-resume="1"><span class="badge">Học tiếp</span><span class="t"><b>${esc(lt.ten)}</b><br><span class="muted small">Lớp ${lt.lop} · ${esc(D.mon[lt.mon].ten)} · ${L.tt ? 'Câu luyện lại của câu ' + (L.i + 1) : 'Câu ' + (L.i + 1) + '/' + lt.cauHoi.length}</span></span><span aria-hidden="true">→</span></a>` : ''}
       <h2 class="sr">Chọn lớp</h2>
       <div class="grades" role="group" aria-label="Chọn lớp">${[6, 7, 8, 9].map(g => `<button class="grade" data-lop="${g}" aria-pressed="${S.lop === g}">${g}<small>Lớp ${g}</small></button>`).join('')}</div>
     </div>
-    <div class="art">${HERO}</div>
+    <div class="art">${anhCua(ROOT.current) ? `<figure class="polaroid" style="margin:10px auto"><img src="${anhCua(ROOT.current)}" alt="Ảnh của ${esc(ROOT.current)}"><span>${esc(ROOT.current)} ${avaOf(ROOT.current)}</span></figure>` : HERO}</div>
   </section>
+  ${hnHTML()}
   <div class="subjects" role="group" aria-label="Chọn môn">
     ${Object.entries(D.mon).map(([k, m]) => { const ready = (cat[k] || []).filter(x => x[2]).length; return `<button class="subj m-${k}" data-mon="${k}" aria-pressed="${S.mon === k}">${ICONS[k]()}<span><b>${esc(m.ten)}</b><span>${esc(m.moTa)}</span><br><span class="small">${ready ? ready + ' chủ đề sẵn sàng' : 'Đang biên soạn'}</span></span></button>`; }).join('')}
   </div>
   <section class="m-${S.mon}">
-    <h2>Lớp ${S.lop} · ${esc(D.mon[S.mon].ten)}</h2>
+    <h2>${({ khtn: '🌿', toan: '🔢', anh: '🔤' })[S.mon] || '📘'} Lớp ${S.lop} · ${esc(D.mon[S.mon].ten)}</h2>
     ${Object.entries(groups).map(([pm, arr]) => `<h3 class="group-h">${esc(pm)}</h3><div class="tlist">${arr.map(x => {
       if (x.id && T[x.id]) { const t = T[x.id], d = topicDone(t); return `<a class="topic" href="#bai-${t.id}"><span class="row"><span class="badge">Chủ đề mẫu</span>${srcBadge(t)}</span><b>${esc(t.ten)}</b>${x.sgk ? `<span class="small muted">${esc(x.sgk)}</span>` : ''}<span class="meter" aria-hidden="true"><i style="width:${d / t.cauHoi.length * 100}%"></i></span><span class="small muted">Đã làm đúng ${d}/${t.cauHoi.length} câu</span></a>`; }
       return `<div class="topic draft"><span class="badge plain">Đang biên soạn</span><b>${esc(x.ten)}</b>${x.sgk ? `<span class="small">${esc(x.sgk)}</span>` : ''}</div>`;
@@ -733,8 +877,7 @@ function viewHome() {
     <textarea id="maGui" readonly rows="3" style="width:100%;font-size:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px">${esc(exportCode())}</textarea>
     <div class="row" style="margin-top:6px"><button class="btn sm" data-copy="maGui">Sao chép mã</button><button class="btn sm ghost" data-act3="taiMa">Tải tệp kết quả</button></div></div></details>
   <section class="row" style="margin-top:18px">
-    <a class="btn soft" href="#on-loi">Ôn lỗi của em${nErr ? ' (' + nErr + ')' : ''}</a>
-    <a class="btn ghost" href="#giao-vien">Má Điệp yêu con</a>
+    <a class="btn soft" href="#on-loi">🔁 Ôn lỗi của em${nErr ? ' (' + nErr + ')' : ''}</a>
   </section>
   <p class="banner" style="margin-top:20px"><b>Lưu ý về học liệu:</b> mọi đáp án đã được kiểm tra. ${(() => { const a = Object.values(ALLQ).map(x => x.q), d = a.filter(q => q.kiemTra?.doiChieuNguon === 'da-doi-chieu').length; return `<b>${d}/${a.length}</b> câu đã đối chiếu nguồn với SGK/SGV; các câu còn lại đang chờ đối chiếu.`; })()} Giáo viên chưa duyệt. Mỗi câu có nút “Xem nguồn” ghi rõ trạng thái.${canSave ? '' : ' Trình duyệt này không cho lưu tiến độ.'}</p>
   </div>`;
@@ -743,7 +886,7 @@ function viewHome() {
 /* ---------- TRANG CHỦ ĐỀ ---------- */
 function viewTopic(t) {
   if (V.tid !== t.id) V = { tid: t.id, ui: {}, tutorOpen: V.tutorOpen || false, mode: V.mode || 'bai', logs: V.logs || {} };
-  const tab = S.tab[t.id] || 'hoc';
+  const tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen';
   const pos = S.pos[t.id] || { i: 0, tt: false };
   S.mon = t.mon; S.lop = t.lop;
   app.innerHTML = `<div class="lay m-${t.mon}${V.tutorOpen && tab === 'luyen' ? ' tut' : ''}" id="lay">
@@ -752,7 +895,7 @@ function viewTopic(t) {
       <div class="row" style="margin-bottom:10px"><button class="btn sm pick" data-act="pick">☰ Chọn bài</button><a class="btn sm ghost" href="#trang-chu">← Trang chủ</a></div>
       <div class="paper">
         <div class="thead"><div class="ic">${ICONS[t.mon]()}</div><div><div class="crumb">Lớp ${t.lop} · ${esc(D.mon[t.mon].ten)} · ${esc(t.phanMon)}</div><h1 style="font-size:clamp(26px,3.6vw,38px)">${esc(t.ten)}</h1><span class="row" style="gap:6px">${srcBadge(t)}${t.sgk ? `<span class="badge plain">${esc(t.sgk)}</span>` : ''}</span></div></div>
-        <div class="tabs" role="tablist"><button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">Học kiến thức</button><button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button></div>
+        <div class="tabs" role="tablist">${t.bai ? `<button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">📖 Học kiến thức</button>` : ''}<button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button></div>
         <div id="pane">${tab === 'hoc' ? learnHTML(t) : ''}</div>
       </div>
     </section>
@@ -786,8 +929,9 @@ function renderQ(t, i, tt) {
   setLast(t.id, i, tt);
   if ((S.loc[t.id] || 'all') !== 'all' && S.loc[t.id] !== goc.muc) S.loc[t.id] = 'all';
   const list = curList(t), f = S.loc[t.id] || 'all', posInList = list.findIndex(x => x.i === i);
-  const r = S.att[q.id];
-  const draft = S.draft[q.id] ?? (r?.tries?.length ? r.tries[r.tries.length - 1].a : (q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : ''));
+  const r = S.att[q.id], oq = r && onCua(r), dangOn = !!(oq && !oq.xong && oq.hen <= Date.now() && q.loai !== 'mo');
+  const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
+  const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
   <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt'], ['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
   <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}">${k + 1}</button>`).join('')}</div>
@@ -796,7 +940,7 @@ function renderQ(t, i, tt) {
       <span class="badge" title="Mức độ">${MUC_ICON[q.muc]} ${MUC[q.muc]}</span>
       ${tt ? `<span class="badge plain">Tương tự câu ${i + 1}, dữ kiện mới</span>` : ''}
       ${q.nhieuCachDung ? '<span class="badge plain">Có nhiều cách viết đúng</span>' : ''}
-      ${status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
+      ${dangOn ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue)">🔁 Ôn lại lần ${(oq.b || 0) + 1}/3</span>` : status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
     <div class="de">${q.de}</div>
     ${q.bang ? tableHTML(q.bang) : ''}
     <div class="ans">${inputHTML(q, draft)}</div>
@@ -813,7 +957,7 @@ function renderQ(t, i, tt) {
   <div class="qnav"><button class="btn" data-act="prev" ${posInList <= 0 && !tt ? 'disabled' : ''}>← Câu trước</button>${tt ? `<button class="btn" data-go="${i}">Về câu gốc ${i + 1}</button>` : ''}<button class="btn" data-act="next" ${posInList >= list.length - 1 ? 'disabled' : ''}>Câu tiếp →</button></div>`;
   // khôi phục phản hồi lần nộp gần nhất
   if (q.loai === 'mo') { if (r?.checked) showOpen(q, draft, true); }
-  else if (r?.tries?.length) { const last = r.tries[r.tries.length - 1]; showFb(q, last.a, grade(q, last.a), true); }
+  else if (r?.tries?.length && !dangOn) { const last = r.tries[r.tries.length - 1]; showFb(q, last.a, grade(q, last.a), true); }
   if (V.tutorOpen) renderTutor();
 }
 function tableHTML(b) { return `<div class="scroll"><table class="dt stack"><thead><tr>${b.tieuDe.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.dong.map(r => `<tr>${r.map((c, k) => `<td data-l="${esc(strip(b.tieuDe[k]))}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.ghiChu ? `<p class="tnote">⚑ ${esc(b.ghiChu)}</p>` : ''}`; }
@@ -863,7 +1007,7 @@ function showFb(q, a, g, restoring) {
     const hadWrong = r.tries.some(x => !x.ok);
     if (q.loai === 'chon1' || q.loai === 'chonNhieu') $$('input[name=opt]:checked').forEach(x => x.closest('.opt').classList.add('sel-ok'));
     const firstWrong = r.tries.find(x => !x.ok);
-    fb.innerHTML = `<div class="fb ok"><div class="h"><span class="ico">✓</span>Đúng rồi!</div>
+    fb.innerHTML = `<div class="fb ok"><div class="h"><span class="ico">✓</span>${khen()}</div>
       <p>${q.viSaoDung || ''}</p>
       ${hadWrong ? `<div class="box"><h4>🌱 Em đã tiến bộ</h4><p>${q.tienBo || 'Em đã tự sửa được lỗi.'}</p><p class="small muted">Lần đầu: “${esc(ansText(q, firstWrong.a))}” → Bản sửa: “${esc(ansText(q, a))}” (sau ${r.tries.filter(x => !x.ok).length} lần chưa đúng${r.goiY ? ', dùng ' + r.goiY + ' gợi ý' : ''}).</p></div>` : ''}
       <div class="acts">${!V.tt && V.goc.tuongTu ? `<button class="btn pri" data-act="similar">${hadWrong ? 'Làm câu tương tự với dữ kiện mới →' : 'Luyện thêm câu tương tự'}</button>` : ''}<button class="btn" data-act="next">Câu tiếp →</button><button class="btn ghost" data-act="sol">Xem lời giải đầy đủ</button></div>
@@ -877,7 +1021,7 @@ function showFb(q, a, g, restoring) {
   } else if (q.loai === 'chu') work = `<div class="work"><span class="small muted">Bài làm của em:</span><br>${showWork(a, g.danh)}</div>`;
   else if (q.loai === 'so') work = `<div class="work"><span class="small muted">Em trả lời:</span> <mark>${esc(String(a).trim())}</mark> ${esc(q.donVi || '')}</div>`;
   const known = !!g.loi;
-  fb.innerHTML = `<div class="fb ${known ? 'bad' : 'warn'}"><div class="h"><span class="ico">${known ? '✗' : '?'}</span>${known ? 'Chưa đúng' : 'Chưa đúng — cô cần xem em làm thế nào'}${g.loi?.nhan ? `<span class="badge bad">${esc(g.loi.nhan)}</span>` : ''}</div>
+  fb.innerHTML = `<div class="fb ${known ? 'bad' : 'warn'}"><div class="h"><span class="ico">${known ? '✗' : '?'}</span>${known ? 'Chưa đúng, mình thử lại nha 🌱' : 'Chưa đúng — cô cần xem em làm thế nào 🤔'}${g.loi?.nhan ? `<span class="badge bad">${esc(g.loi.nhan)}</span>` : ''}</div>
     ${work}
     ${g.loi ? `<p>${g.loi.phanHoi}</p>` : '<p>Cô chưa đoán được em sai ở bước nào. Trước khi kết luận, em trả lời giúp cô một bước làm nhé.</p>'}
     ${g.hoiBuoc ? stepHTML(q) : ''}
@@ -1055,14 +1199,26 @@ document.addEventListener('click', e => {
 
 /* ---------- ÔN LỖI ---------- */
 function viewReview() {
+  const den = denHanOn(S.att), sap = sapOn(S.att), thuoc = daThuoc(S.att);
   const items = Object.entries(S.att).filter(([id, r]) => ALLQ[id] && r.first && !r.first.ok).map(([id, r]) => ({ id, r, ...ALLQ[id] }));
-  app.innerHTML = `<div class="wrap"><h1>Ôn lỗi của em</h1><p class="lead">Những câu em làm chưa đúng ở lần đầu: bài làm lần đầu, bản đã sửa và câu luyện lại.</p>
+  const lichHTML = r => { const o = onCua(r) || { b: 0 }; return `<span class="lich">${BUOC_ON.map((d, k) => `<span class="${o.xong || k < o.b ? 'da' : ''}">${o.xong || k < o.b ? '✓' : '○'} ${d} ngày</span>`).join('')}</span>`; };
+  const moLai = x => `data-open="${x.t.id}|${x.i}|${x.tt ? 1 : 0}" href="#bai-${x.t.id}"`;
+  app.innerHTML = `<div class="wrap">
+  <p class="washi">🔁 Ôn lỗi ngắt quãng</p>
+  <h1>Ôn lỗi của ${esc(ROOT.current)}</h1>
+  <p class="lead">Câu nào con làm sai ở lần đầu sẽ được hẹn ôn lại sau <b>1 ngày</b>, rồi <b>3 ngày</b>, rồi <b>7 ngày</b>. Đúng cả ba lần là con đã thuộc bài rồi! 🌟</p>
+  <div class="kpis"><div class="kpi"><b>${den.length}</b><span>câu đến hạn ôn hôm nay</span></div><div class="kpi"><b>${sap.length}</b><span>câu hẹn ôn những ngày tới</span></div><div class="kpi"><b>${thuoc}</b><span>câu đã thuộc (ôn đúng đủ 3 lần)</span></div></div>
+  <h2 style="margin-top:20px">📅 Đến hạn hôm nay</h2>
+  ${den.length ? `<div class="rv">${den.map(x => `<div class="card item on-due m-${x.t.mon}"><div class="row"><span class="badge">${esc(x.t.ten)}</span><span class="badge plain">${x.tt ? 'Câu luyện lại của câu ' + (x.i + 1) : 'Câu ' + (x.i + 1)} · ${MUC[x.q.muc]}</span></div><p style="margin-top:8px">${esc(strip(x.q.de).slice(0, 180))}</p>${lichHTML(x.r)}<div class="row" style="margin-top:8px"><a class="btn pri sm" ${moLai(x)}>Ôn câu này</a></div></div>`).join('')}</div>` : '<div class="card ruled" style="padding:16px 18px"><h3>Hôm nay không có câu nào cần ôn 🎉</h3><p class="muted">Con giỏi quá! Mình học bài mới hoặc làm câu nâng cao nha.</p></div>'}
+  ${sap.length ? `<h2 style="margin-top:24px">🗓️ Lịch ôn sắp tới</h2><div class="card" style="padding:6px 16px">${sap.slice(0, 20).map(x => `<div class="giao-li"><span><b>${esc(x.t.ten)}</b> · ${x.tt ? 'câu luyện lại ' : 'câu '}${x.i + 1}</span><span class="small muted">${ngayVN(x.r.on.hen)}</span></div>`).join('')}</div>` : ''}
+  <h2 style="margin-top:24px">📝 Những câu con từng làm sai</h2>
   ${items.length ? `<div class="rv">${items.map(x => { const q = x.q, r = x.r, fix = r.tries.find(y => y.ok), tt = x.tt ? null : x.q.tuongTu, ttS = tt ? status(tt.id) : ''; return `<div class="card item m-${x.t.mon}">
-    <div class="row"><span class="badge">${esc(x.t.ten)}</span><span class="badge plain">${x.tt ? 'Câu luyện lại của câu ' + (x.i + 1) : 'Câu ' + (x.i + 1)} · ${MUC[q.muc]}</span>${r.first.nhan ? `<span class="badge bad">${esc(r.first.nhan)}</span>` : ''}</div>
+    <div class="row"><span class="badge">${esc(x.t.ten)}</span><span class="badge plain">${x.tt ? 'Câu luyện lại của câu ' + (x.i + 1) : 'Câu ' + (x.i + 1)} · ${MUC[q.muc]}</span>${r.first.nhan ? `<span class="badge bad">${esc(r.first.nhan)}</span>` : ''}${r.on && r.on.xong ? '<span class="badge ok">🌟 Đã thuộc</span>' : ''}</div>
     <p style="margin-top:8px">${esc(strip(q.de).slice(0, 200))}</p>
-    <div class="cols"><div><b>✗ Lần đầu</b>${esc(ansText(q, r.first.a))}</div><div><b>${fix ? '✓ Bản đã sửa' : '… Chưa sửa xong'}</b>${fix ? esc(ansText(q, fix.a)) : '<span class="muted">Em quay lại sửa nhé</span>'}</div><div><b>Câu luyện lại</b>${x.tt ? '—' : tt ? (ttS === 'ok' ? '✓ Đã làm đúng' : ttS === 'bad' ? '✗ Chưa đúng' : 'Chưa làm') : '—'}</div></div>
-    <div class="row"><a class="btn sm" href="#bai-${x.t.id}" data-open="${x.t.id}|${x.i}|${x.tt ? 1 : 0}">Mở lại câu này</a>${tt ? `<a class="btn sm soft" href="#bai-${x.t.id}" data-open="${x.t.id}|${x.i}|1">Làm câu luyện lại</a>` : ''}</div></div>`; }).join('')}</div>`
-    : `<div class="card" style="padding:20px"><h3>Chưa có lỗi nào cần ôn 🎉</h3><p class="muted">Khi em làm sai một câu ở lần đầu, câu đó sẽ hiện ở đây để em ôn lại.</p><a class="btn pri" href="#trang-chu">Bắt đầu học</a></div>`}
+    <div class="cols"><div><b>✗ Lần đầu</b>${esc(ansText(q, r.first.a))}</div><div><b>${fix ? '✓ Bản đã sửa' : '… Chưa sửa xong'}</b>${fix ? esc(ansText(q, fix.a)) : '<span class="muted">Con quay lại sửa nha</span>'}</div><div><b>Câu luyện lại</b>${tt ? (ttS === 'ok' ? '✓ Đã làm đúng' : ttS === 'bad' ? '✗ Chưa đúng' : 'Chưa làm') : '—'}</div></div>
+    ${coOn(x) ? lichHTML(r) : ''}
+    <div class="row" style="margin-top:8px"><a class="btn sm" ${moLai(x)}>Mở lại câu này</a>${tt ? `<a class="btn sm soft" href="#bai-${x.t.id}" data-open="${x.t.id}|${x.i}|1">Làm câu luyện lại</a>` : ''}</div></div>`; }).join('')}</div>`
+    : `<div class="card ruled" style="padding:20px"><h3>Chưa có lỗi nào cần ôn 🎉</h3><p class="muted">Khi con làm sai một câu ở lần đầu, câu đó sẽ hiện ở đây và được hẹn ôn lại.</p><a class="btn pri" href="#trang-chu">Bắt đầu học</a></div>`}
   </div>`;
 }
 app.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (!a) return; const [tid, i, tt] = a.dataset.open.split('|'); S.pos[tid] = { i: +i, tt: tt === '1' }; S.tab[tid] = 'luyen'; save(); });
@@ -1145,15 +1301,143 @@ export default {
     return new Response(JSON.stringify({ text: j.choices?.[0]?.message?.content || '' }), { headers: json });
   }
 };`;
+
+/* ---------- BÀI MÁ GIAO (lưu trên Firestore, bộ sưu tập giaoBai; chỉ Má được ghi) ---------- */
+const TOPIC_MA = 'ma-giao';
+const choCon = (g, n) => g.con === 'ca-hai' || String(g.con || '').toLowerCase() === String(n || '').toLowerCase();
+const giaoCuaToi = () => (CLOUD.giao || []).filter(g => choCon(g, ROOT.current) && (g.loai !== 'cau-hoi' || (T[TOPIC_MA] && ALLQ['MG-' + g.id])));
+function cauHoiMa(g) {
+  const c = g.cauHoi || {}, e = x => esc(x || '').replace(/\n/g, '<br>');
+  const q = { id: 'MG-' + g.id, muc: 'co-ban', liDoMuc: 'Câu Má Điệp tự soạn', loai: c.loai, de: e(c.de), goiY: c.goiY ? [e(c.goiY)] : [], viSaoDung: c.loiGiai ? e(c.loiGiai) : 'Con làm đúng rồi, Má khen! 💕', loiGiai: c.loiGiai ? e(c.loiGiai) : 'Má chưa ghi lời giải cho câu này.', giangLai: c.goiY ? e(c.goiY) : 'Con đọc kĩ đề thêm một lần rồi thử lại nha.', tienBo: 'Con đã tự sửa được, giỏi lắm!', loi: [],
+    nguon: { loai: 'C', loaiTen: 'Câu Má Điệp tự soạn', nguonBaiTap: 'Má Điệp soạn trên web', canCu: 'Má Điệp soạn', viTri: null }, kiemTra: { dapAn: 'da-kiem-tra', cachKiemTra: 'Má Điệp tự đặt đáp án.', doiChieuNguon: 'khong-ap-dung', giaoVienDuyet: true }, monMa: c.mon || 'toan' };
+  if (c.loai === 'chon1') q.phuongAn = (c.phuongAn || []).map((t, k) => ({ t: esc(t), dung: k === c.dung, phanHoi: k === c.dung ? '' : 'Chưa đúng rồi, con đọc lại đề nha.' }));
+  if (c.loai === 'so') { q.dapAn = c.dapAn; q.saiSo = 0; q.choPhanSo = /\//.test(String(c.dapAn)); }
+  if (c.loai === 'chu') { q.chapNhan = c.chapNhan || []; q.boDau = false; }
+  return q;
+}
+function dungTopicMa() {
+  Object.keys(ALLQ).forEach(k => { if (ALLQ[k].t.id === TOPIC_MA) delete ALLQ[k]; });
+  const list = (CLOUD.giao || []).filter(g => g.loai === 'cau-hoi' && g.cauHoi && (CLOUD.vaiTro === 'me' || choCon(g, ROOT.current))).slice().sort((a, b) => (a.tao || 0) - (b.tao || 0));
+  if (!list.length) { delete T[TOPIC_MA]; return; }
+  const qs = list.map(cauHoiMa), t = { id: TOPIC_MA, lop: S.lop || 7, mon: qs[qs.length - 1].monMa in D.mon ? qs[qs.length - 1].monMa : 'toan', phanMon: 'Bài Má giao', ten: 'Bài Má giao 📌', sgk: 'Má Điệp soạn', kienThucTruoc: [], yeuCauCanDat: [], bai: null, cauHoi: qs };
+  T[TOPIC_MA] = t; qs.forEach((q, i) => { ALLQ[q.id] = { q, t, i, tt: false }; });
+}
+function tienDoGiao(g, att) {
+  if (g.loai === 'chu-de') { const t = T[g.tid]; if (!t) return { xong: false, txt: 'Chủ đề không còn trong sổ' }; const ok = t.cauHoi.filter(q => { const r = att[q.id]; return r && (r.solved || r.done); }).length; return { xong: ok === t.cauHoi.length, txt: `${ok}/${t.cauHoi.length} câu đúng` }; }
+  const r = att['MG-' + g.id]; if (!r || !r.tries || !r.tries.length) return { xong: false, txt: 'Chưa làm' };
+  return { xong: !!r.solved, txt: r.solved ? (r.first && r.first.ok ? 'Đúng ngay lần đầu' : 'Đã sửa đúng') : 'Chưa đúng' };
+}
+const tenGiao = g => g.loai === 'chu-de' ? (T[g.tid] ? T[g.tid].ten : '(chủ đề đã đổi)') : '✍ ' + strip(esc(g.cauHoi && g.cauHoi.de)).slice(0, 48);
+function giaoLiHTML(g) {
+  const td = tienDoGiao(g, S.att), tre = g.han && !td.xong && Date.now() > g.han + NGAY;
+  let href = `#bai-${g.tid}`, open = '';
+  if (g.loai === 'cau-hoi') { const i = T[TOPIC_MA] ? T[TOPIC_MA].cauHoi.findIndex(q => q.id === 'MG-' + g.id) : -1; href = `#bai-${TOPIC_MA}`; if (i >= 0) open = ` data-open="${TOPIC_MA}|${i}|0"`; }
+  return `<a class="giao-li" href="${href}"${open}><span>${td.xong ? '✅' : tre ? '⏰' : '📝'} ${esc(tenGiao(g))}<br><span class="small muted">${esc(td.txt)}${g.han ? ' · hạn ' + ngayVN(g.han) : ''}${tre ? ' · trễ hạn rồi' : ''}</span></span><span aria-hidden="true">›</span></a>`;
+}
+function ngheGiao() {
+  const { F, db } = CLOUD.fb;
+  const ai = CLOUD.user;
+  const un = F.onSnapshot(F.collection(db, 'giaoBai'), qs => { if (CLOUD.user !== ai) return;
+    const arr = []; qs.forEach(d => arr.push(Object.assign({}, d.data(), { id: d.id })));
+    CLOUD.giao = arr.sort((a, b) => (b.tao || 0) - (a.tao || 0)); dungTopicMa();
+    const h = location.hash;
+    if (h === '#trang-chu' || h === '' || h === '#on-loi') { if (hasMember()) route(); }
+    if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const g = $('#giaoMa'); if (g) { const mo = $$('details', g).map(d => d.open); g.outerHTML = giaoMaHTML(); $$('#giaoMa details').forEach((d, k) => { if (k < mo.length) d.open = mo[k]; }); } if ($('#maStats')) $('#maStats').innerHTML = statsHTML(maXem); }
+  }, err => { CLOUD.loiGiao = err.code || err.message; });
+  CLOUD.huy.push(un);
+}
+function giaoMaHTML() {
+  const ds = CLOUD.giao || [], monOpt = Object.entries(D.mon).map(([k, m]) => `<option value="${k}">${esc(m.ten)}</option>`).join('');
+  const conOpt = MEMBERS.map(n => `<option value="${n.toLowerCase()}">${avaOf(n)} ${esc(n)}</option>`).join('') + '<option value="ca-hai">💞 Cả hai con</option>';
+  const cdOpt = [6, 7, 8, 9].map(l => { const ts = TOPICS.filter(t => t.lop === l); return ts.length ? `<optgroup label="Lớp ${l}">${ts.map(t => `<option value="${t.id}">${esc(D.mon[t.mon].ten)} · ${esc(t.ten)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  return `<section id="giaoMa" class="card ruled" style="margin-top:22px;padding:16px 18px">
+  <h2>📌 Giao bài cho con</h2>
+  <p class="small muted">Má giao ở đây (dùng được trên điện thoại). Bài hiện ngay ở trang chủ của con, mục “Bài Má giao”.</p>
+  <details open><summary>📚 Giao một chủ đề có sẵn</summary><form class="formma" id="fGiaoCD">
+    <label>Giao cho<select name="con">${conOpt}</select></label>
+    <label>Chủ đề<select name="tid" required>${cdOpt}</select></label>
+    <label>Hạn làm (không bắt buộc)<input type="date" name="han"></label>
+    <button class="btn pri" type="submit">Giao chủ đề</button><p class="small" id="fbCD" role="status"></p></form></details>
+  <details><summary>✍ Má tự soạn câu hỏi mới</summary><form class="formma" id="fGiaoCH">
+    <label>Giao cho<select name="con">${conOpt}</select></label>
+    <label>Môn<select name="mon">${monOpt}</select></label>
+    <label>Kiểu câu<select name="loai" id="chLoai"><option value="chon1">Trắc nghiệm (một đáp án đúng)</option><option value="so">Điền số</option><option value="chu">Điền từ / cụm từ ngắn</option></select></label>
+    <label>Đề bài<textarea name="de" required placeholder="Ví dụ: Nước sôi ở bao nhiêu độ C (ở áp suất thường)?"></textarea></label>
+    <div id="chPA"><b class="small">Các phương án — chạm vào ô tròn ở phương án đúng</b>${['A', 'B', 'C', 'D'].map((k, i) => `<div class="pa" style="margin-top:6px"><input type="radio" name="dung" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Phương án ${k} đúng" style="width:22px;height:22px;min-height:0"><input name="pa${i}" placeholder="Phương án ${k}${i > 1 ? ' (có thể bỏ trống)' : ''}"></div>`).join('')}</div>
+    <label id="chDA" hidden>Đáp án đúng<input name="dapAn" placeholder="Ví dụ: 100"><span class="small muted" id="chDAhd">Điền số: 12, -3, 2,5 hoặc 3/4.</span></label>
+    <label>Gợi ý cho con (không bắt buộc)<input name="goiY" placeholder="Ví dụ: Nhớ lại bài nhiệt độ ở lớp 6"></label>
+    <label>Lời giải (không bắt buộc)<textarea name="loiGiai"></textarea></label>
+    <label>Hạn làm (không bắt buộc)<input type="date" name="han"></label>
+    <button class="btn pri" type="submit">Lưu và giao câu này</button><p class="small" id="fbCH" role="status"></p></form></details>
+  <h3 style="margin-top:16px">Bài đã giao (${ds.length})</h3>
+  ${ds.length ? ds.map(g => `<div class="giao-li"><span><b>${esc(tenGiao(g))}</b><br><span class="small muted">Cho ${g.con === 'ca-hai' ? 'cả hai con' : esc(MEMBERS.find(n => n.toLowerCase() === g.con) || g.con)}${g.han ? ' · hạn ' + ngayVN(g.han) : ''}</span><br>${MEMBERS.filter(n => choCon(g, n)).map(n => { const td = tienDoGiao(g, memberAtt(n)); return `<span class="badge ${td.xong ? 'ok' : 'plain'}">${avaOf(n)} ${esc(n)}: ${esc(td.txt)}</span>`; }).join(' ')}</span><button class="btn sm ghost" data-xoagiao="${esc(g.id)}">Xóa</button></div>`).join('') : '<p class="small muted">Má chưa giao bài nào.</p>'}
+  </section>`;
+}
+async function luuGiao(obj, fbId) {
+  const fb = $('#' + fbId); const { F, db } = CLOUD.fb;
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { if (fb) fb.textContent = 'Đang lưu…'; await F.setDoc(F.doc(db, 'giaoBai', id), Object.assign(obj, { tao: Date.now(), boi: MA_EMAIL })); toast('Đã giao bài cho con 💌'); }
+  catch (e) { if (fb) { fb.className = 'small err'; fb.textContent = 'Chưa lưu được (' + (e.code || e.message) + '). Má kiểm tra mạng rồi thử lại.'; } }
+}
+function docGiao(form) {
+  const f = new FormData(form), g = k => String(f.get(k) || '').trim();
+  const han = g('han') ? new Date(g('han') + 'T23:59:00').getTime() : null;
+  if (form.id === 'fGiaoCD') { if (!T[g('tid')]) return { loi: 'Má chọn một chủ đề nhé.' }; return { obj: { loai: 'chu-de', con: g('con'), tid: g('tid'), han } }; }
+  const loai = g('loai'), de = g('de'); if (!de) return { loi: 'Má nhập đề bài nhé.' };
+  const c = { loai, mon: g('mon'), de, goiY: g('goiY') || null, loiGiai: g('loiGiai') || null };
+  if (loai === 'chon1') { const pa = [0, 1, 2, 3].map(i => g('pa' + i)); const dung = +g('dung'); if (!pa[dung]) return { loi: 'Phương án Má đánh dấu đúng đang để trống.' }; const giu = pa.map((t, i) => ({ t, i })).filter(x => x.t); if (giu.length < 2) return { loi: 'Câu trắc nghiệm cần ít nhất 2 phương án.' }; c.phuongAn = giu.map(x => x.t); c.dung = giu.findIndex(x => x.i === dung); }
+  if (loai === 'so') { const a = g('dapAn').replace(/\s/g, ''); const pn = parseNum(a); if (!a || !pn || !isFinite(pn.v)) return { loi: 'Đáp án số chưa đúng dạng (ví dụ 12, 2,5 hoặc 3/4).' }; c.dapAn = /\//.test(a) ? a : pn.v; }
+  if (loai === 'chu') { const ds = g('dapAn').split('/').map(x => x.trim()).filter(Boolean); if (!ds.length) return { loi: 'Má nhập đáp án đúng nhé (nhiều cách viết thì cách nhau bằng dấu /).' }; c.chapNhan = ds; }
+  return { obj: { loai: 'cau-hoi', con: g('con'), han, cauHoi: c } };
+}
+
+/* ---------- ẢNH CỦA HAI CON (riêng tư: lưu ở Firestore giaDinh/anh, chỉ người trong nhà đã đăng nhập mới đọc; không lưu vào bộ nhớ trình duyệt) ---------- */
+function ngheAnh() {
+  const { F, db } = CLOUD.fb;
+  const ai = CLOUD.user;
+  const un = F.onSnapshot(F.doc(db, 'giaDinh', 'anh'), sn => { if (CLOUD.user !== ai) return;
+    CLOUD.anh = sn.exists() ? Object.assign({}, sn.data()) : {};
+    const h = location.hash;
+    if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const a = $('#anhMa'); if (a) a.outerHTML = anhMaHTML(); $$('[data-maxem]').forEach(b => { const n = b.dataset.maxem; b.innerHTML = avaHTML(n) + ' ' + esc(n); }); }
+    else if (h === '#trang-chu' || h === '' || h === '#chon-nguoi-hoc' || !hasMember()) route();
+    else { const who = $('[data-nav=who] .who-ic'); if (who && hasMember()) who.innerHTML = avaHTML(ROOT.current) + ' '; }
+  }, () => {});
+  CLOUD.huy.push(un);
+}
+function anhMaHTML() {
+  return `<section id="anhMa" class="card ruled" style="margin-top:22px;padding:16px 18px"><h2>🖼 Ảnh của hai con</h2>
+  <p class="small muted">Ảnh chỉ hiện khi con hoặc Má đã đăng nhập; người ngoài mở web không thấy. Má chọn ảnh rõ mặt, nên tránh ảnh có bảng tên hay tên trường. Ảnh được cắt vuông và thu nhỏ trước khi lưu.</p>
+  <div class="members" style="margin:12px 0 0">${MEMBERS.map((n, i) => `<div class="member m${i % 2}" style="min-height:0"><span class="ava">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b>
+    <label class="btn sm">📷 Chọn ảnh mới<input type="file" accept="image/*" data-anhcon="${esc(n)}" hidden></label>
+    ${anhCua(n) ? `<button class="btn sm ghost" data-xoaanh="${esc(n)}">Bỏ ảnh</button>` : ''}<span class="small" id="anhFb-${esc(n)}" role="status"></span></div>`).join('')}</div></section>`;
+}
+function thuNhoAnh(file) { // cắt vuông phần giữa-trên (thường là khuôn mặt), thu về 256×256, JPEG
+  return new Promise((ok, loi) => { const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const w = im.naturalWidth, h = im.naturalHeight, c = Math.min(w, h), sx = (w - c) / 2, sy = h > w ? Math.max(0, (h - c) * 0.3) : 0, cv = document.createElement('canvas'); cv.width = cv.height = 256; cv.getContext('2d').drawImage(im, sx, sy, c, c, 0, 0, 256, 256); URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', 0.82)); };
+    im.onerror = () => { URL.revokeObjectURL(url); loi(new Error('Không đọc được ảnh')); }; im.src = url; });
+}
+async function luuAnh(n, dataUrl) {
+  const { F, db } = CLOUD.fb, moi = Object.assign({}, CLOUD.anh || {}); if (dataUrl) moi[n] = dataUrl; else delete moi[n];
+  await F.setDoc(F.doc(db, 'giaDinh', 'anh'), moi);
+}
+function lockHTML() {
+  return `<div class="wrap"><div class="card ruled lock"><div class="big" aria-hidden="true">🔒</div><p class="washi">Góc của Má Điệp</p>
+  <p>Trang này chỉ dành cho Má. Má đăng nhập bằng tài khoản Google của Má để xem kết quả và giao bài cho hai con.</p>
+  ${acctHTML()}
+  ${hasMember() || ROOT.current ? `<p class="small muted">Con ơi, đây là góc của Má nha. <a href="#trang-chu">Về sổ tay của con</a> 💕</p>` : ''}</div></div>`;
+}
 function viewTeacher() {
+  if (CLOUD.vaiTro !== 'me') { app.innerHTML = lockHTML(); return; }
   const inv = inventory(), sum = k => inv.reduce((s, r) => s + r[k], 0), issues = validate();
   const verified = Object.values(ALLQ).filter(x => x.q.kiemTra?.doiChieuNguon === 'da-doi-chieu' && x.q.kiemTra?.dapAn === 'da-kiem-tra');
   const cols = [['cb', 'Cơ bản'], ['vd', 'Vận dụng'], ['nc', 'Nâng cao'], ['tt', 'Câu luyện lại'], ['tong', 'Tổng số câu'], ['trich', 'Trích / phỏng theo'], ['tuSoan', 'Tự biên soạn'], ['daKT', 'Đáp án đã kiểm tra'], ['daDC', 'Đã đối chiếu nguồn'], ['cho', 'Chờ xác minh']];
-  app.innerHTML = `<div class="wrap guide"><h1>Má Điệp yêu con</h1>
+  app.innerHTML = `<div class="wrap guide"><p class="washi">💞 Góc của Má</p><h1>Má Điệp yêu con</h1>
   <p class="lead">Theo dõi bài tập từng con đã làm và những vấn đề nên ôn luyện thêm.</p>
   ${acctHTML()}
-  <div class="mtabs" role="group" aria-label="Chọn con">${MEMBERS.map(n => `<button data-maxem="${esc(n)}" aria-pressed="${n === maXem}">👤 ${esc(n)}</button>`).join('')}</div>
+  <div class="mtabs" role="group" aria-label="Chọn con">${MEMBERS.map(n => `<button data-maxem="${esc(n)}" aria-pressed="${n === maXem}">${avaHTML(n)} ${esc(n)}</button>`).join('')}</div>
   <section id="maStats">${statsHTML(maXem)}</section>
+  ${giaoMaHTML()}
+  ${anhMaHTML()}
   <details style="margin-top:18px"><summary>📥 Nhận mã kết quả thủ công (chỉ cần khi con không đăng nhập được)</summary><div>
     <p class="small">Bình thường kết quả tự gửi lên khi con đăng nhập. Chỉ khi con học lúc không có mạng và chưa đăng nhập được, con bấm “Gửi mã kết quả” ở trang chủ và gửi mã cho Má; Má dán mã (hoặc chọn tệp) vào đây.</p>
     <textarea id="maNhan" rows="3" style="width:100%;font-size:13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px" placeholder="Dán mã bắt đầu bằng LHA1: …"></textarea>
@@ -1227,7 +1511,13 @@ app.addEventListener('click', e => {
   if (a3.dataset.act3 === 'taiMa') { const blob = new Blob([exportCode()], { type: 'text/plain' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'ket-qua-' + ROOT.current + '-' + new Date().toISOString().slice(0, 10) + '.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Nếu trình duyệt không tải được tệp, em dùng nút “Sao chép mã”.'); }
   if (a3.dataset.act3 === 'nhanMa') nhanMa($('#maNhan').value);
 });
-app.addEventListener('submit', e => { if (e.target.id === 'dnForm') { e.preventDefault(); const mk = $('#dnPass').value; if (V.dn && mk) conDangNhap(V.dn, mk); } });
+app.addEventListener('submit', e => { if (e.target.id === 'dnForm') { e.preventDefault(); const mk = $('#dnPass').value; if (V.dn && mk) conDangNhap(V.dn, mk); }
+  if ((e.target.id === 'fGiaoCD' || e.target.id === 'fGiaoCH') && CLOUD.vaiTro === 'me') { e.preventDefault(); const fid = e.target.id === 'fGiaoCD' ? 'fbCD' : 'fbCH', r = docGiao(e.target); if (r.loi) { const f = $('#' + fid); f.className = 'small err'; f.textContent = r.loi; return; } luuGiao(r.obj, fid); }
+});
+app.addEventListener('change', async e => { const fi = e.target.closest('[data-anhcon]'); if (fi && fi.files && fi.files[0] && CLOUD.vaiTro === 'me') { const n = fi.dataset.anhcon, fb = $('#anhFb-' + n); try { if (fb) fb.textContent = 'Đang lưu ảnh…'; await luuAnh(n, await thuNhoAnh(fi.files[0])); toast('Đã lưu ảnh của ' + n + ' 📸'); } catch (x) { if (fb) { fb.className = 'small err'; fb.textContent = 'Chưa lưu được ảnh (' + (x.code || x.message) + ').'; } } return; }
+  if (e.target.id === 'chLoai') { const l = e.target.value; $('#chPA').hidden = l !== 'chon1'; $('#chDA').hidden = l === 'chon1'; $('#chDAhd').textContent = l === 'so' ? 'Điền số: 12, -3, 2,5 hoặc 3/4.' : 'Nhiều cách viết đúng thì cách nhau bằng dấu /, ví dụ: Hà Nội / Ha Noi'; } });
+app.addEventListener('click', e => { const xa = e.target.closest('[data-xoaanh]'); if (xa && CLOUD.vaiTro === 'me') { if (xa.dataset.chac !== '1') { xa.dataset.chac = '1'; xa.textContent = 'Bấm lần nữa để bỏ ảnh'; return; } luuAnh(xa.dataset.xoaanh, null).catch(err => toast('Chưa bỏ được ảnh: ' + (err.code || err.message))); return; } });
+app.addEventListener('click', e => { const x = e.target.closest('[data-xoagiao]'); if (!x || CLOUD.vaiTro !== 'me') return; if (x.dataset.chac !== '1') { x.dataset.chac = '1'; x.textContent = 'Bấm lần nữa để xóa'; return; } const { F, db } = CLOUD.fb; F.deleteDoc(F.doc(db, 'giaoBai', x.dataset.xoagiao)).catch(err => toast('Chưa xóa được: ' + (err.code || err.message))); });
 app.addEventListener('change', async e => { if (e.target.id === 'maTep' && e.target.files[0]) nhanMa(await e.target.files[0].text()); });
 function nhanMa(raw) {
   const fb = $('#maNhanFb');

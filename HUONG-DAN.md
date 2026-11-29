@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.7 — 28/11/2026 (có tài khoản đăng nhập; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
+Phiên bản học liệu: 1.8 — 29/11/2026 (giao diện sổ tay, có tài khoản, giao bài, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -100,3 +100,14 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - Má vào mục **"Má Điệp yêu con"** → **Đăng nhập bằng Google** (tài khoản lethidiep1204@gmail.com) để xem kết quả của hai con, tự cập nhật.
 - Mất mạng: con vẫn học được, kết quả lưu trên máy và tự gửi khi có mạng.
 - Dịch vụ: Firebase gói Spark (miễn phí), dự án `lophoc-huyhero-anpretty`. Quy tắc bảo mật: chỉ Má đọc được kết quả của cả hai con; mỗi con chỉ đọc/ghi sổ của mình.
+
+
+## Bản 29/11/2026: giao diện sổ tay, khóa trang Má, giao bài, ôn ngắt quãng, ảnh hai con
+- **Giao diện sổ tay giấy kẻ**: Huyhero màu xanh lá 🦖, Anpretty màu cam đào 🐰; mỗi ngày có một lời nhắn của Má (20 câu mẫu mỗi con, đổi theo ngày, kèm nhắc theo kết quả học).
+- **Trang "Má Điệp yêu con" đã khóa**: chỉ mở khi Má đăng nhập Google (lethidiep1204@gmail.com). Bảng đáp án, nút xóa tiến độ chỉ hiện với Má.
+- **Đáp án được mã hóa** trong tệp `hoc-lieu.js` đăng lên web (con mở mã nguồn không đọc lướt được). Bản dễ đọc để sửa/thêm câu: `ma-nguon/hoc-lieu-goc.js` — **chỉ có trong tệp zip, không đưa lên GitHub**. Lưu ý: các bản cũ trước 29/11 vẫn còn trong lịch sử của kho GitHub.
+- **Má giao bài** (ngay trên điện thoại, mục "📌 Giao bài cho con"): giao chủ đề có sẵn kèm hạn, hoặc tự soạn câu trắc nghiệm / điền số / điền từ. Con thấy ngay ở trang chủ, mục "Bài Má giao"; Má thấy con đã làm đến đâu.
+- **Ôn lỗi ngắt quãng**: câu con làm sai lần đầu được hẹn ôn lại sau 1 → 3 → 7 ngày; trang chủ hiện "Ôn lại hôm nay: N câu". Đúng đủ 3 lần là "đã thuộc".
+- **Ảnh hai con (riêng tư)**: Má đổi ảnh ở mục "🖼 Ảnh của hai con". Ảnh lưu trên Firebase, chỉ hiện khi đã đăng nhập; người ngoài mở web không thấy.
+- **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
+- Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).

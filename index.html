@@ -356,6 +356,25 @@ h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size
 .polaroid span{display:block;font-family:var(--tay);font-size:21px;margin-top:6px}
 .anh-tron{width:1.6em;height:1.6em;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px;border:2px solid var(--paper)}
 .member .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.stk-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.stk-row span{display:inline-grid;place-items:center;width:42px;height:42px;font-size:24px;background:var(--paper);border:2px solid var(--line);border-radius:12px;transform:rotate(var(--r,0deg));box-shadow:0 2px 0 var(--line)}
+.stk-row.nho{justify-content:center;margin:0}.stk-row.nho span{width:34px;height:34px;font-size:19px}
+body[data-con=huyhero]{background-image:radial-gradient(light-dark(rgba(122,106,88,.13),rgba(255,255,255,.05)) 1px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg opacity='.10' font-size='26'%3E%3Ctext x='14' y='44'%3E🦖%3C/text%3E%3Ctext x='130' y='70' transform='rotate(-12 130 70)'%3E⚽%3C/text%3E%3Ctext x='60' y='160'%3E♟️%3C/text%3E%3Ctext x='170' y='190'%3E🦕%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:22px 22px,220px 220px}
+body[data-con=anpretty]{background-image:radial-gradient(light-dark(rgba(122,106,88,.13),rgba(255,255,255,.05)) 1px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg opacity='.10' font-size='26'%3E%3Ctext x='14' y='44'%3E🦜%3C/text%3E%3Ctext x='130' y='70' transform='rotate(12 130 70)'%3E🧁%3C/text%3E%3Ctext x='60' y='160'%3E🧶%3C/text%3E%3Ctext x='170' y='190'%3E🍰%3C/text%3E%3C/g%3E%3C/svg%3E");background-size:22px 22px,220px 220px}
+body[data-con=huyhero] .q::before{background:repeating-conic-gradient(light-dark(#3d3026,#e8dccb) 0 25%,light-dark(#fffdf6,#262230) 0 50%) 0 0/11px 11px;opacity:.55}
+body[data-con=anpretty] .q::before{background:repeating-linear-gradient(90deg,light-dark(#f3b9c9,#7a3d52) 0 6px,light-dark(#fde6da,#3a2219) 6px 12px)}
+.hu-sao .big{color:light-dark(#b07800,#ffd166)}
+.sao-bay{position:fixed;left:50%;top:42%;z-index:80;font-family:var(--tay);font-size:44px;color:light-dark(#b07800,#ffd166);text-shadow:0 2px 0 #fff;pointer-events:none;animation:saobay 1.5s ease-out forwards}
+@keyframes saobay{0%{opacity:0;transform:translate(-50%,16px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-140px) scale(1)}}
+@media(prefers-reduced-motion:reduce){.sao-bay{animation:none;opacity:0}}
+.hh{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.hh>div{padding:12px;border-radius:16px;border:2px dashed var(--line);background:var(--paper);text-align:center}
+.hh>div.mo{border-style:solid;border-color:light-dark(#e0b84a,#a8812a);background:light-dark(#fff7dc,#33290f)}
+.hh>div:not(.mo){filter:grayscale(1);opacity:.6}
+.hh .i{font-size:40px;line-height:1.1}.hh b{display:block;font-family:var(--tay);font-weight:400;font-size:18px}.hh span{font-size:13px;color:var(--muted)}
+.qua{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
+.qua>div{padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--paper);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.qua .i{font-size:36px;line-height:1}
+.ngan{display:none}@media(max-width:600px){.dai{display:none}.ngan{display:inline}.nav{gap:2px}.nav a{padding:0 9px}}
 .lock{max-width:560px;margin:20px auto;text-align:center;padding:26px 22px}
 .lock .big{font-size:60px;line-height:1}
 .on-due{border-left:6px solid var(--blue)!important}
@@ -378,8 +397,9 @@ h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size
   <nav class="nav" aria-label="Điều hướng chính">
     <a href="#chon-nguoi-hoc" data-nav="who" class="who">👤 <span id="whoName">Chọn người học</span><span id="syncDot" class="sync" aria-live="polite"></span></a>
     <a href="#trang-chu" data-nav="home">📒 Trang chủ</a>
-    <a href="#on-loi" data-nav="review">🔁 Ôn lỗi của em</a>
-    <a href="#giao-vien" data-nav="teacher">🔒 Má Điệp yêu con</a>
+    <a href="#on-loi" data-nav="review">🔁 Ôn lỗi<span class="dai"> của em</span></a>
+    <a href="#sao" data-nav="sao">⭐ Hũ sao</a>
+    <a href="#giao-vien" data-nav="teacher">🔒 <span class="dai">Má Điệp yêu con</span><span class="ngan">Góc Má</span></a>
   </nav>
 </header>
 <main id="app"><div class="wrap loading"><p style="font-size:54px;margin:0" aria-hidden="true">📒</p><p class="tay" style="font-size:22px">Đang mở sổ tay…</p></div></main>
@@ -429,13 +449,23 @@ const save = () => { if (ROOT.current && MEMBERS.includes(ROOT.current)) { S.cap
 function useMember(n) { ROOT.current = n; S = fixS(ROOT.members[n] ??= blank()); V = {}; save(); }
 
 /* ---------- NHẬN DIỆN TỪNG CON + LỜI NHẮN CỦA MÁ ---------- */
-const CON = { Huyhero: { ava: '🦖', mau: 'huyhero' }, Anpretty: { ava: '🐰', mau: 'anpretty' } };
+const CON = {
+  Huyhero: { ava: '🦖', mau: 'huyhero', so: ['🦖', '♟️', '⚽', '🦕', '🥅', '🏆', '♞', '🌋'], thich: 'khủng long · cờ vua · bóng đá' },
+  Anpretty: { ava: '🦜', mau: 'anpretty', so: ['🦜', '🧁', '🧶', '🎂', '🪡', '🍰', '🌺', '🥐'], thich: 'vẹt · làm bánh · đan len' }
+};
+const stkOf = n => (CON[n] && CON[n].so) || ['⭐', '📒', '✏️'];
+const dayStk = (n, k = 6) => { const a = stkOf(n), o = soNgay() % a.length; return Array.from({ length: k }, (_, i) => a[(o + i) % a.length]); };
+/* Huy hiệu mốc sao mang chủ đề riêng của từng con */
+const HH_RIENG = {
+  Huyhero: [['🥚', 'Trứng khủng long'], ['🦕', 'Khủng long con'], ['♟️', 'Kiện tướng cờ vua'], ['⚽', 'Vua phá lưới'], ['🦖', 'Bạo chúa T-Rex']],
+  Anpretty: [['🥚', 'Trứng vẹt nhỏ'], ['🦜', 'Vẹt con biết nói'], ['🧁', 'Thợ làm bánh nhí'], ['🧶', 'Nghệ nhân đan len'], ['🎂', 'Đại bánh kem']]
+};
 const avaOf = n => (CON[n] && CON[n].ava) || '🙂';
 const anhCua = n => CLOUD.anh && /^data:image\/(jpeg|png|webp);base64,/.test(CLOUD.anh[n] || '') ? CLOUD.anh[n] : null;
 const avaHTML = (n, cls = 'anh-tron') => anhCua(n) ? `<img class="${cls}" src="${anhCua(n)}" alt="">` : avaOf(n);
 const LOI_MA = {
-  Huyhero: ['Huyhero ơi, Má tin con làm được! Cứ từ từ, chắc từng câu nha. 💚', 'Sai thì mình sửa, sửa rồi mình nhớ lâu hơn đó con. 🌱', 'Học xong nhớ uống nước và vươn vai một cái nha Huyhero. 🥤', 'Má thương con nhiều lắm, học vui nha! 🦖', 'Mỗi câu con tự làm là một viên gạch xây lâu đài kiến thức đó. 🏰', 'Đọc kĩ đề hai lần rồi mới làm nha con, Má dặn đó. 👀', 'Con không cần nhanh, con chỉ cần hiểu. Má chờ được mà. 🐢', 'Câu nào khó quá thì bấm “Xin gợi ý”, không có gì phải ngại nha. 💡', 'Má tự hào về con mỗi ngày, kể cả những ngày con thấy mệt. 🌟', 'Học 25 phút rồi nghỉ 5 phút, đầu óc sẽ tươi như rau mới hái. 🥬', 'Huyhero của Má là nhà thám hiểm dũng cảm nhất! 🧭', 'Hôm nay con thử một câu nâng cao xem sao? Má cổ vũ con! 🚀', 'Viết cẩn thận, tính chậm rãi — Má biết con làm được. ✏️', 'Nếu buồn vì làm sai, con nhớ: ai giỏi cũng từng sai nhiều lần. 🤗', 'Học xong kể Má nghe một điều mới con biết hôm nay nha! 🗣️', 'Má gửi con một cái ôm thật chặt qua màn hình nè. 🫂', 'Ôn lại câu sai là cách thông minh nhất để tiến bộ đó con. 🔁', 'Tối nay ngủ sớm để mai lên lớp thật tỉnh táo nha Huyhero. 🌙', 'Má thích nhất là lúc con tự sửa được lỗi của mình. 👏', 'Cố lên Huyhero! Má luôn ở phía sau con. 💪'],
-  Anpretty: ['Anpretty ơi, hôm nay mình học thật vui nha, Má thương con! 🐰', 'Con làm sai cũng không sao, mình cùng sửa là giỏi rồi. 🌷', 'Má tin Anpretty của Má lắm luôn! 💗', 'Đọc chậm, nghĩ kĩ, rồi mới trả lời nha con. 🌸', 'Mỗi ngày tiến bộ một chút xíu là Má vui lắm rồi. 🍓', 'Học xong nhớ cho mắt nghỉ, nhìn ra xa một chút nha Anpretty. 👀', 'Câu khó thì mình xin gợi ý, xin gợi ý không phải là thua đâu. 💡', 'Má gửi con một bông hoa nhỏ cho buổi học hôm nay. 🌼', 'Anpretty chăm chỉ thế này, Má tự hào lắm đó! 🌟', 'Mình học 25 phút, nghỉ 5 phút, uống ngụm nước nha con. 🧃', 'Hôm nay thử một câu nâng cao nha? Má cổ vũ con hết mình! 🎀', 'Con là bạn nhỏ kiên nhẫn nhất mà Má biết. 🐢', 'Học xong kể Má nghe điều thú vị nhất con học được nha! 🗣️', 'Nếu thấy mệt, con cứ nghỉ một chút rồi học tiếp, không sao hết. ☁️', 'Ôn lại câu sai giúp con nhớ lâu như kẹo dẻo dính răng luôn! 🍬', 'Má ôm con một cái thật to qua màn hình nè. 🫂', 'Bài làm cẩn thận, chữ viết gọn gàng — đó là Anpretty của Má. ✏️', 'Tối nay ngủ sớm để mai thật tươi tỉnh nha con. 🌙', 'Má thích lắm khi con tự tìm ra chỗ mình sai. 👏', 'Cố lên Anpretty! Má luôn bên con. 💕']
+  Huyhero: ['Huyhero ơi, Má tin con làm được! Cứ từ từ, chắc từng câu nha. 💚', 'Sai thì mình sửa, sửa rồi mình nhớ lâu hơn đó con. 🌱', 'Học xong nhớ uống nước và vươn vai một cái nha Huyhero. 🥤', 'Má thương con nhiều lắm, học vui nha! 🦖', 'Mỗi câu con tự làm là một viên gạch xây lâu đài kiến thức đó. 🏰', 'Đọc kĩ đề hai lần rồi mới làm nha con, Má dặn đó. 👀', 'Con không cần nhanh, con chỉ cần hiểu. Má chờ được mà. 🐢', 'Câu nào khó quá thì bấm “Xin gợi ý”, không có gì phải ngại nha. 💡', 'Má tự hào về con mỗi ngày, kể cả những ngày con thấy mệt. 🌟', 'Học 25 phút rồi nghỉ 5 phút, đầu óc sẽ tươi như rau mới hái. 🥬', 'Huyhero của Má là nhà thám hiểm dũng cảm nhất! 🧭', 'Hôm nay con thử một câu nâng cao xem sao? Má cổ vũ con! 🚀', 'Viết cẩn thận, tính chậm rãi — Má biết con làm được. ✏️', 'Nếu buồn vì làm sai, con nhớ: ai giỏi cũng từng sai nhiều lần. 🤗', 'Học xong kể Má nghe một điều mới con biết hôm nay nha! 🗣️', 'Má gửi con một cái ôm thật chặt qua màn hình nè. 🫂', 'Ôn lại câu sai là cách thông minh nhất để tiến bộ đó con. 🔁', 'Tối nay ngủ sớm để mai lên lớp thật tỉnh táo nha Huyhero. 🌙', 'Má thích nhất là lúc con tự sửa được lỗi của mình. 👏', 'Cố lên Huyhero! Má luôn ở phía sau con. 💪', 'Học như đá bóng: chuyền chắc từng đường rồi mới sút vào gôn nha con! ⚽', 'Mỗi nước cờ đều cần suy nghĩ, mỗi bài tập cũng vậy — nghĩ kĩ rồi mới đi nha. ♟️', 'Khủng long lớn lên nhờ ăn từng chút một, kiến thức cũng thế đó Huyhero! 🦖', 'Thua một ván cờ không sao, mình học được nước đi mới. Sai một câu cũng vậy nha! ♞'],
+  Anpretty: ['Anpretty ơi, hôm nay mình học thật vui nha, Má thương con! 🦜', 'Con làm sai cũng không sao, mình cùng sửa là giỏi rồi. 🌷', 'Má tin Anpretty của Má lắm luôn! 💗', 'Đọc chậm, nghĩ kĩ, rồi mới trả lời nha con. 🌸', 'Mỗi ngày tiến bộ một chút xíu là Má vui lắm rồi. 🍓', 'Học xong nhớ cho mắt nghỉ, nhìn ra xa một chút nha Anpretty. 👀', 'Câu khó thì mình xin gợi ý, xin gợi ý không phải là thua đâu. 💡', 'Má gửi con một bông hoa nhỏ cho buổi học hôm nay. 🌼', 'Anpretty chăm chỉ thế này, Má tự hào lắm đó! 🌟', 'Mình học 25 phút, nghỉ 5 phút, uống ngụm nước nha con. 🧃', 'Hôm nay thử một câu nâng cao nha? Má cổ vũ con hết mình! 🎀', 'Con là bạn nhỏ kiên nhẫn nhất mà Má biết. 🐢', 'Học xong kể Má nghe điều thú vị nhất con học được nha! 🗣️', 'Nếu thấy mệt, con cứ nghỉ một chút rồi học tiếp, không sao hết. ☁️', 'Ôn lại câu sai giúp con nhớ lâu như kẹo dẻo dính răng luôn! 🍬', 'Má ôm con một cái thật to qua màn hình nè. 🫂', 'Bài làm cẩn thận, chữ viết gọn gàng — đó là Anpretty của Má. ✏️', 'Tối nay ngủ sớm để mai thật tươi tỉnh nha con. 🌙', 'Má thích lắm khi con tự tìm ra chỗ mình sai. 👏', 'Cố lên Anpretty! Má luôn bên con. 💕', 'Học như làm bánh: đong đúng từng thìa thì bánh mới ngon nha con! 🧁', 'Mỗi mũi len nhỏ góp thành chiếc khăn ấm, mỗi câu đúng góp thành kiến thức đó! 🧶', 'Bạn vẹt nói giỏi nhờ tập mỗi ngày, Anpretty cũng vậy nha. 🦜', 'Bánh chưa nở thì mình chỉnh lại công thức, bài chưa đúng thì mình sửa lại thôi! 🎂']
 };
 const soNgay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 function loiNhanMa(n) {
@@ -460,7 +490,7 @@ function lichOn(q, r, ok) {
   if (!r.on) { if (!ok && r.tries.length === 1) r.on = { b: 0, hen: dauNgay() + NGAY }; return; }
   if (r.on.xong || now < r.on.hen) return; // chưa đến hạn: làm thêm không tính
   r.on.lan = (r.on.lan || 0) + 1; r.on.t = now;
-  if (ok) { r.on.b++; if (r.on.b >= BUOC_ON.length) { r.on.xong = true; r.on.hen = 0; } else r.on.hen = dauNgay() + BUOC_ON[r.on.b] * NGAY; }
+  if (ok) { r.on.dung = (r.on.dung || 0) + 1; r.on.b++; if (r.on.b >= BUOC_ON.length) { r.on.xong = true; r.on.hen = 0; } else r.on.hen = dauNgay() + BUOC_ON[r.on.b] * NGAY; }
   else { r.on.b = 0; r.on.hen = dauNgay() + NGAY; }
 }
 const onCua = r => r.on || (r.first && !r.first.ok ? { b: 0, hen: 0 } : null); // câu sai từ trước khi có lịch ôn: đến hạn ngay
@@ -535,11 +565,11 @@ async function cloudInit() {
 }
 function khiDoiNguoi(u) {
   CLOUD.huy.forEach(f => { try { f(); } catch (e) {} }); CLOUD.huy = [];
-  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, guiLoi: '', choGui: false, giao: [], anh: {} }); dungTopicMa();
+  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, guiLoi: '', choGui: false, giao: [], anh: {}, qua: [], doiQua: [] }); dungTopicMa();
   if (u) {
     const em = String(u.email || '').toLowerCase(), n = MEMBERS.find(m => emailCon(m) === em);
-    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); }
-    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); ngheGiao(); ngheAnh(); }
+    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); ngheQua(); }
+    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); ngheGiao(); ngheAnh(); ngheQua(); }
     else CLOUD.vaiTro = 'khac';
   }
   if (CLOUD.diVao && CLOUD.vaiTro === 'con') { CLOUD.diVao = false; V = {}; location.hash = '#trang-chu'; if (location.hash === '#trang-chu') route(); updateSync(); return; }
@@ -724,9 +754,11 @@ function record(q, a, g) {
   const r = att(q.id), e = { a, ok: !!g.dung, nhan: g.loi?.nhan || null, t: Date.now() };
   if (!r.first) r.first = e;
   r.tries.push(e); if (r.tries.length > 12) r.tries.splice(1, 1);
+  const truoc = ROOT.current ? saoCua(S.att, ROOT.current) : null;
   if (g.dung) r.solved = true;
   lichOn(q, r, !!g.dung);
   save();
+  if (truoc) { const sau = saoCua(S.att, ROOT.current), moi = hhMo(sau).filter(h => !hhMo(truoc).includes(h)); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, moi.length ? `🎉 Con mở khóa huy hiệu “${moi.join('”, “')}”!` : null), 250); }
 }
 const status = id => { const r = S.att[id]; if (!r || !r.tries?.length) return r?.done ? 'ok' : ''; if (r.solved || r.done) return 'ok'; return 'bad'; };
 const topicDone = t => t.cauHoi.filter(q => status(q.id) === 'ok').length;
@@ -747,6 +779,7 @@ function route() {
   if (h === 'chon-nguoi-hoc' || !hasMember()) { $('[data-nav=who]').setAttribute('aria-current', 'page'); return viewPicker(); }
   if (h.startsWith('bai-') && T[h.slice(4)]) return viewTopic(T[h.slice(4)]);
   if (h === 'on-loi') { $('[data-nav=review]').setAttribute('aria-current', 'page'); return viewReview(); }
+  if (h === 'sao') { $('[data-nav=sao]').setAttribute('aria-current', 'page'); return viewSao(); }
   if (h === 'giao-vien') { $('[data-nav=teacher]').setAttribute('aria-current', 'page'); return viewTeacher(); }
   $('[data-nav=home]').setAttribute('aria-current', 'page'); viewHome();
 }
@@ -760,7 +793,7 @@ function viewPicker() {
     <p class="washi">📒 Sổ tay của hai bạn nhỏ</p>
     <h1>Hôm nay ai mở sổ tay nào? ✨</h1>
     <p class="lead" style="margin:0 auto">${sanSang ? 'Chọn tên của em rồi nhập mật khẩu. Em học ở máy nào thì kết quả cũng được lưu lại và gửi cho Má.' : CLOUD.tt === 'dang-tai' ? 'Đang kết nối tài khoản…' : 'Máy chưa kết nối mạng. Em vẫn học được: kết quả lưu trên máy này và tự gửi cho Má khi em đăng nhập lúc có mạng.'}</p>
-    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 2}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
+    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 2}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="stk-row nho" aria-hidden="true">${stkOf(n).slice(0, 3).map(e => `<span>${e}</span>`).join('')}</span><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
     ${dn ? `<form class="card login" id="dnForm" autocomplete="on"><input type="text" name="username" value="${esc(emailCon(dn))}" autocomplete="username" hidden><label for="dnPass"><b class="tay" style="font-size:20px">${avaOf(dn)} Mật khẩu của ${esc(dn)}</b></label><input type="password" id="dnPass" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu Má đã đưa cho em"><div class="row"><button class="btn pri" type="submit">Vào học</button><button class="btn ghost" type="button" data-cl="huyDn">Chọn lại</button></div><p id="dnFb" class="small" role="status"></p></form>` : ''}
     ${dangLa ? `<p style="margin-top:14px"><button class="btn sm ghost" data-cl="xuat">Đăng xuất ${esc(dangLa)}</button></p>` : ''}
     <p class="note">Mỗi bạn có mật khẩu riêng để sổ tay không bị nhầm. Má Điệp xem kết quả của hai con ở mục “Má Điệp yêu con” 🔒.</p>
@@ -834,8 +867,9 @@ function syncText() {
 function hnHTML() {
   const den = denHanOn(S.att), sap = sapOn(S.att), giao = giaoCuaToi();
   return `<div class="hn">
+    ${huSaoHTML()}
     <div class="card ruled on-due"><h3>🔁 Ôn lại hôm nay</h3>${den.length ? `<span class="big">${den.length} câu</span><span class="small muted">Câu con từng làm sai, đến hạn ôn để nhớ thật lâu.</span><a class="btn pri sm" href="#on-loi">Ôn ngay</a>` : `<span class="small">Hôm nay chưa có câu nào cần ôn 🎉${sap.length ? `<br>Lần ôn tới: ${ngayVN(sap[0].r.on.hen)} (${sap.length} câu)` : ''}</span>`}</div>
-    <div class="card ruled"><h3>📌 Bài Má giao</h3>${giao.length ? giao.slice(0, 4).map(g => giaoLiHTML(g)).join('') + (giao.length > 4 ? `<span class="small muted">… và ${giao.length - 4} bài nữa</span>` : '') : '<span class="small muted">Má chưa giao bài nào. Con tự chọn chủ đề bên dưới nha.</span>'}</div>
+    <div class="card ruled"><h3>📢 Má nhắc ôn</h3>${giao.length ? giao.slice(0, 4).map(g => giaoLiHTML(g)).join('') + (giao.length > 4 ? `<span class="small muted">… và ${giao.length - 4} lượt nữa</span>` : '') : '<span class="small muted">Má chưa nhắc gì. Con tự chọn bài bên dưới và học thật vui nha!</span>'}</div>
   </div>`;
 }
 function viewHome() {
@@ -849,6 +883,7 @@ function viewHome() {
   <section class="hero">
     <div>
       <p class="washi">${avaOf(ROOT.current)} Chào ${esc(ROOT.current)}!</p>
+      <div class="stk-row" aria-hidden="true">${dayStk(ROOT.current).map((e, i) => `<span style="--r:${(i % 2 ? 1 : -1) * (4 + i * 2)}deg">${e}</span>`).join('')}</div>
       <h1>Hôm nay mình khám phá gì nào? ✨</h1>
       ${(() => { const m = loiNhanMa(ROOT.current); return `<div class="thu-ma" aria-label="Lời nhắn của Má">💌 ${esc(m.chinh)}${m.them ? `<span class="them">${esc(m.them)}</span>` : ''}<small>— Má Điệp</small></div>`; })()}
       <p class="small muted" style="margin-top:8px"><a href="#chon-nguoi-hoc">Không phải ${esc(ROOT.current)}? Đổi người học</a></p>
@@ -929,7 +964,8 @@ function renderQ(t, i, tt) {
   setLast(t.id, i, tt);
   if ((S.loc[t.id] || 'all') !== 'all' && S.loc[t.id] !== goc.muc) S.loc[t.id] = 'all';
   const list = curList(t), f = S.loc[t.id] || 'all', posInList = list.findIndex(x => x.i === i);
-  const r = S.att[q.id], oq = r && onCua(r), dangOn = !!(oq && !oq.xong && oq.hen <= Date.now() && q.loai !== 'mo');
+  const r = S.att[q.id], oq = r && onCua(r), maNhac = q.loai !== 'mo' && giaoCuaToi().some(g => g.loai === 'on-loi' && (g.ids || []).includes(q.id) && !daOnSau(r, g.tao || 0));
+  const dangOn = !!((oq && !oq.xong && oq.hen <= Date.now() && q.loai !== 'mo') || maNhac);
   const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
   const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
@@ -940,7 +976,7 @@ function renderQ(t, i, tt) {
       <span class="badge" title="Mức độ">${MUC_ICON[q.muc]} ${MUC[q.muc]}</span>
       ${tt ? `<span class="badge plain">Tương tự câu ${i + 1}, dữ kiện mới</span>` : ''}
       ${q.nhieuCachDung ? '<span class="badge plain">Có nhiều cách viết đúng</span>' : ''}
-      ${dangOn ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue)">🔁 Ôn lại lần ${(oq.b || 0) + 1}/3</span>` : status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
+      ${maNhac ? '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">📢 Má nhắc ôn câu này</span> ' : ''}${dangOn && oq && !oq.xong && oq.hen <= Date.now() ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue)">🔁 Ôn lại lần ${(oq.b || 0) + 1}/3</span>` : status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
     <div class="de">${q.de}</div>
     ${q.bang ? tableHTML(q.bang) : ''}
     <div class="ans">${inputHTML(q, draft)}</div>
@@ -1208,6 +1244,7 @@ function viewReview() {
   <h1>Ôn lỗi của ${esc(ROOT.current)}</h1>
   <p class="lead">Câu nào con làm sai ở lần đầu sẽ được hẹn ôn lại sau <b>1 ngày</b>, rồi <b>3 ngày</b>, rồi <b>7 ngày</b>. Đúng cả ba lần là con đã thuộc bài rồi! 🌟</p>
   <div class="kpis"><div class="kpi"><b>${den.length}</b><span>câu đến hạn ôn hôm nay</span></div><div class="kpi"><b>${sap.length}</b><span>câu hẹn ôn những ngày tới</span></div><div class="kpi"><b>${thuoc}</b><span>câu đã thuộc (ôn đúng đủ 3 lần)</span></div></div>
+  ${(() => { const nh = giaoCuaToi().filter(g => g.loai === 'on-loi'); if (!nh.length) return ''; return `<h2 style="margin-top:20px">📢 Má nhắc con ôn</h2>${nh.map(g => { const td = tienDoGiao(g, S.att); return `<div class="card ruled" style="padding:12px 16px;margin-bottom:10px"><p style="margin:0 0 6px"><b>${td.xong ? '✅' : '📢'} Lượt nhắc lúc ${fmtTime(g.tao)}</b> · ${esc(td.txt)}${g.loiNhan ? `<br><span class="tay" style="font-size:18px;color:light-dark(#7a3b25,#ffd2bf)">💌 ${esc(g.loiNhan)}</span>` : ''}</p>${(g.ids || []).filter(id => ALLQ[id]).map(id => { const x = ALLQ[id], xong = daOnSau(S.att[id], g.tao || 0); return `<div class="giao-li"><span>${xong ? '✅' : '⬜'} ${esc(x.t.ten)} · ${x.tt ? 'câu luyện lại ' : 'câu '}${x.i + 1}</span>${xong ? '<span class="small muted">Đã ôn đúng</span>' : `<a class="btn sm pri" data-open="${x.t.id}|${x.i}|${x.tt ? 1 : 0}" href="#bai-${x.t.id}">Ôn câu này</a>`}</div>`; }).join('')}</div>`; }).join('')}`; })()}
   <h2 style="margin-top:20px">📅 Đến hạn hôm nay</h2>
   ${den.length ? `<div class="rv">${den.map(x => `<div class="card item on-due m-${x.t.mon}"><div class="row"><span class="badge">${esc(x.t.ten)}</span><span class="badge plain">${x.tt ? 'Câu luyện lại của câu ' + (x.i + 1) : 'Câu ' + (x.i + 1)} · ${MUC[x.q.muc]}</span></div><p style="margin-top:8px">${esc(strip(x.q.de).slice(0, 180))}</p>${lichHTML(x.r)}<div class="row" style="margin-top:8px"><a class="btn pri sm" ${moLai(x)}>Ôn câu này</a></div></div>`).join('')}</div>` : '<div class="card ruled" style="padding:16px 18px"><h3>Hôm nay không có câu nào cần ôn 🎉</h3><p class="muted">Con giỏi quá! Mình học bài mới hoặc làm câu nâng cao nha.</p></div>'}
   ${sap.length ? `<h2 style="margin-top:24px">🗓️ Lịch ôn sắp tới</h2><div class="card" style="padding:6px 16px">${sap.slice(0, 20).map(x => `<div class="giao-li"><span><b>${esc(x.t.ten)}</b> · ${x.tt ? 'câu luyện lại ' : 'câu '}${x.i + 1}</span><span class="small muted">${ngayVN(x.r.on.hen)}</span></div>`).join('')}</div>` : ''}
@@ -1305,7 +1342,7 @@ export default {
 /* ---------- BÀI MÁ GIAO (lưu trên Firestore, bộ sưu tập giaoBai; chỉ Má được ghi) ---------- */
 const TOPIC_MA = 'ma-giao';
 const choCon = (g, n) => g.con === 'ca-hai' || String(g.con || '').toLowerCase() === String(n || '').toLowerCase();
-const giaoCuaToi = () => (CLOUD.giao || []).filter(g => choCon(g, ROOT.current) && (g.loai !== 'cau-hoi' || (T[TOPIC_MA] && ALLQ['MG-' + g.id])));
+const giaoCuaToi = () => (CLOUD.giao || []).filter(g => choCon(g, ROOT.current) && (g.loai !== 'cau-hoi' || (T[TOPIC_MA] && ALLQ['MG-' + g.id])) && (g.loai !== 'on-loi' || !tienDoGiao(g, S.att).xong || Date.now() - (g.tao || 0) < 2 * NGAY));
 function cauHoiMa(g) {
   const c = g.cauHoi || {}, e = x => esc(x || '').replace(/\n/g, '<br>');
   const q = { id: 'MG-' + g.id, muc: 'co-ban', liDoMuc: 'Câu Má Điệp tự soạn', loai: c.loai, de: e(c.de), goiY: c.goiY ? [e(c.goiY)] : [], viSaoDung: c.loiGiai ? e(c.loiGiai) : 'Con làm đúng rồi, Má khen! 💕', loiGiai: c.loiGiai ? e(c.loiGiai) : 'Má chưa ghi lời giải cho câu này.', giangLai: c.goiY ? e(c.goiY) : 'Con đọc kĩ đề thêm một lần rồi thử lại nha.', tienBo: 'Con đã tự sửa được, giỏi lắm!', loi: [],
@@ -1322,17 +1359,20 @@ function dungTopicMa() {
   const qs = list.map(cauHoiMa), t = { id: TOPIC_MA, lop: S.lop || 7, mon: qs[qs.length - 1].monMa in D.mon ? qs[qs.length - 1].monMa : 'toan', phanMon: 'Bài Má giao', ten: 'Bài Má giao 📌', sgk: 'Má Điệp soạn', kienThucTruoc: [], yeuCauCanDat: [], bai: null, cauHoi: qs };
   T[TOPIC_MA] = t; qs.forEach((q, i) => { ALLQ[q.id] = { q, t, i, tt: false }; });
 }
+const daOnSau = (r, t) => !!(r && (r.tries || []).some(x => x.ok && (x.t || 0) >= t));
 function tienDoGiao(g, att) {
+  if (g.loai === 'on-loi') { const ids = (g.ids || []).filter(id => ALLQ[id]), xong = ids.filter(id => daOnSau(att && att[id], g.tao || 0)).length; return { xong: ids.length > 0 && xong === ids.length, txt: `${xong}/${ids.length} câu đã ôn đúng`, n: ids.length, daXong: xong }; }
   if (g.loai === 'chu-de') { const t = T[g.tid]; if (!t) return { xong: false, txt: 'Chủ đề không còn trong sổ' }; const ok = t.cauHoi.filter(q => { const r = att[q.id]; return r && (r.solved || r.done); }).length; return { xong: ok === t.cauHoi.length, txt: `${ok}/${t.cauHoi.length} câu đúng` }; }
   const r = att['MG-' + g.id]; if (!r || !r.tries || !r.tries.length) return { xong: false, txt: 'Chưa làm' };
   return { xong: !!r.solved, txt: r.solved ? (r.first && r.first.ok ? 'Đúng ngay lần đầu' : 'Đã sửa đúng') : 'Chưa đúng' };
 }
-const tenGiao = g => g.loai === 'chu-de' ? (T[g.tid] ? T[g.tid].ten : '(chủ đề đã đổi)') : '✍ ' + strip(esc(g.cauHoi && g.cauHoi.de)).slice(0, 48);
+const tenGiao = g => g.loai === 'on-loi' ? `Má nhắc ôn ${(g.ids || []).length} câu` : g.loai === 'chu-de' ? (T[g.tid] ? T[g.tid].ten : '(chủ đề đã đổi)') : '✍ ' + strip(esc(g.cauHoi && g.cauHoi.de)).slice(0, 48);
 function giaoLiHTML(g) {
   const td = tienDoGiao(g, S.att), tre = g.han && !td.xong && Date.now() > g.han + NGAY;
   let href = `#bai-${g.tid}`, open = '';
+  if (g.loai === 'on-loi') href = '#on-loi';
   if (g.loai === 'cau-hoi') { const i = T[TOPIC_MA] ? T[TOPIC_MA].cauHoi.findIndex(q => q.id === 'MG-' + g.id) : -1; href = `#bai-${TOPIC_MA}`; if (i >= 0) open = ` data-open="${TOPIC_MA}|${i}|0"`; }
-  return `<a class="giao-li" href="${href}"${open}><span>${td.xong ? '✅' : tre ? '⏰' : '📝'} ${esc(tenGiao(g))}<br><span class="small muted">${esc(td.txt)}${g.han ? ' · hạn ' + ngayVN(g.han) : ''}${tre ? ' · trễ hạn rồi' : ''}</span></span><span aria-hidden="true">›</span></a>`;
+  return `<a class="giao-li" href="${href}"${open}><span>${td.xong ? '✅' : tre ? '⏰' : g.loai === 'on-loi' ? '📢' : '📝'} ${esc(tenGiao(g))}<br><span class="small muted">${esc(td.txt)}${g.han ? ' · hạn ' + ngayVN(g.han) : ''}${tre ? ' · trễ hạn rồi' : ''}</span></span><span aria-hidden="true">›</span></a>`;
 }
 function ngheGiao() {
   const { F, db } = CLOUD.fb;
@@ -1347,36 +1387,22 @@ function ngheGiao() {
   CLOUD.huy.push(un);
 }
 function giaoMaHTML() {
-  const ds = CLOUD.giao || [], monOpt = Object.entries(D.mon).map(([k, m]) => `<option value="${k}">${esc(m.ten)}</option>`).join('');
-  const conOpt = MEMBERS.map(n => `<option value="${n.toLowerCase()}">${avaOf(n)} ${esc(n)}</option>`).join('') + '<option value="ca-hai">💞 Cả hai con</option>';
-  const cdOpt = [6, 7, 8, 9].map(l => { const ts = TOPICS.filter(t => t.lop === l); return ts.length ? `<optgroup label="Lớp ${l}">${ts.map(t => `<option value="${t.id}">${esc(D.mon[t.mon].ten)} · ${esc(t.ten)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  const n = maXem, att = memberAtt(n), sai = Object.entries(att).filter(([id, r]) => ALLQ[id] && ALLQ[id].q.loai !== 'mo' && r.first && !r.first.ok).map(([id, r]) => ({ id, r, ...ALLQ[id] }));
+  const den = new Set(denHanOn(att).map(x => x.id)), ds = (CLOUD.giao || []).filter(g => g.loai === 'on-loi' && choCon(g, n));
   return `<section id="giaoMa" class="card ruled" style="margin-top:22px;padding:16px 18px">
-  <h2>📌 Giao bài cho con</h2>
-  <p class="small muted">Má giao ở đây (dùng được trên điện thoại). Bài hiện ngay ở trang chủ của con, mục “Bài Má giao”.</p>
-  <details open><summary>📚 Giao một chủ đề có sẵn</summary><form class="formma" id="fGiaoCD">
-    <label>Giao cho<select name="con">${conOpt}</select></label>
-    <label>Chủ đề<select name="tid" required>${cdOpt}</select></label>
-    <label>Hạn làm (không bắt buộc)<input type="date" name="han"></label>
-    <button class="btn pri" type="submit">Giao chủ đề</button><p class="small" id="fbCD" role="status"></p></form></details>
-  <details><summary>✍ Má tự soạn câu hỏi mới</summary><form class="formma" id="fGiaoCH">
-    <label>Giao cho<select name="con">${conOpt}</select></label>
-    <label>Môn<select name="mon">${monOpt}</select></label>
-    <label>Kiểu câu<select name="loai" id="chLoai"><option value="chon1">Trắc nghiệm (một đáp án đúng)</option><option value="so">Điền số</option><option value="chu">Điền từ / cụm từ ngắn</option></select></label>
-    <label>Đề bài<textarea name="de" required placeholder="Ví dụ: Nước sôi ở bao nhiêu độ C (ở áp suất thường)?"></textarea></label>
-    <div id="chPA"><b class="small">Các phương án — chạm vào ô tròn ở phương án đúng</b>${['A', 'B', 'C', 'D'].map((k, i) => `<div class="pa" style="margin-top:6px"><input type="radio" name="dung" value="${i}" ${i === 0 ? 'checked' : ''} aria-label="Phương án ${k} đúng" style="width:22px;height:22px;min-height:0"><input name="pa${i}" placeholder="Phương án ${k}${i > 1 ? ' (có thể bỏ trống)' : ''}"></div>`).join('')}</div>
-    <label id="chDA" hidden>Đáp án đúng<input name="dapAn" placeholder="Ví dụ: 100"><span class="small muted" id="chDAhd">Điền số: 12, -3, 2,5 hoặc 3/4.</span></label>
-    <label>Gợi ý cho con (không bắt buộc)<input name="goiY" placeholder="Ví dụ: Nhớ lại bài nhiệt độ ở lớp 6"></label>
-    <label>Lời giải (không bắt buộc)<textarea name="loiGiai"></textarea></label>
-    <label>Hạn làm (không bắt buộc)<input type="date" name="han"></label>
-    <button class="btn pri" type="submit">Lưu và giao câu này</button><p class="small" id="fbCH" role="status"></p></form></details>
-  <h3 style="margin-top:16px">Bài đã giao (${ds.length})</h3>
-  ${ds.length ? ds.map(g => `<div class="giao-li"><span><b>${esc(tenGiao(g))}</b><br><span class="small muted">Cho ${g.con === 'ca-hai' ? 'cả hai con' : esc(MEMBERS.find(n => n.toLowerCase() === g.con) || g.con)}${g.han ? ' · hạn ' + ngayVN(g.han) : ''}</span><br>${MEMBERS.filter(n => choCon(g, n)).map(n => { const td = tienDoGiao(g, memberAtt(n)); return `<span class="badge ${td.xong ? 'ok' : 'plain'}">${avaOf(n)} ${esc(n)}: ${esc(td.txt)}</span>`; }).join(' ')}</span><button class="btn sm ghost" data-xoagiao="${esc(g.id)}">Xóa</button></div>`).join('') : '<p class="small muted">Má chưa giao bài nào.</p>'}
+  <h2>🔁 Nhắc ${esc(n)} ôn lỗi</h2>
+  <p class="small muted">Con tự chọn bài để học. Má chỉ cần chọn những câu con từng làm sai rồi bấm “Nhắc con ôn”. Lời nhắc hiện ngay trên trang chủ của con; con ôn đúng thì Má thấy ở đây.</p>
+  ${sai.length ? `<form class="formma" id="fNhac" style="padding:0">
+    ${sai.map(x => { const st = x.r.solved ? (den.has(x.id) ? 'đã sửa, đến hạn ôn' : 'đã sửa') : 'còn sai'; return `<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" name="cau" value="${esc(x.id)}" ${!x.r.solved || den.has(x.id) ? 'checked' : ''} style="width:22px;height:22px;min-height:0;margin-top:2px"><span><b>${esc(x.t.ten)}</b> · ${x.tt ? 'câu luyện lại ' : 'câu '}${x.i + 1} <span class="badge ${x.r.solved ? 'plain' : 'bad'}">${st}</span><br><span class="small muted">${esc(strip(x.q.de).slice(0, 110))}</span></span></label>`; }).join('')}
+    <label>Lời dặn thêm (không bắt buộc)<input name="loiNhan" maxlength="120" placeholder="Ví dụ: Con ôn lại phần ánh sáng trước khi đi ngủ nha"></label>
+    <button class="btn pri" type="submit">📢 Nhắc ${esc(n)} ôn các câu đã chọn</button><p class="small" id="fbNhac" role="status"></p></form>` : `<p>🎉 ${esc(n)} chưa có câu nào làm sai cần nhắc ôn.</p>`}
+  ${ds.length ? `<h3 style="margin-top:14px">Các lượt Má đã nhắc</h3>${ds.map(g => { const td = tienDoGiao(g, att); return `<div class="giao-li"><span>${td.xong ? '✅' : '📢'} <b>${fmtTime(g.tao)}</b> · ${esc(td.txt)}${g.loiNhan ? `<br><span class="small muted">“${esc(g.loiNhan)}”</span>` : ''}</span><button class="btn sm ghost" data-xoagiao="${esc(g.id)}">Xóa</button></div>`; }).join('')}` : ''}
   </section>`;
 }
 async function luuGiao(obj, fbId) {
   const fb = $('#' + fbId); const { F, db } = CLOUD.fb;
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  try { if (fb) fb.textContent = 'Đang lưu…'; await F.setDoc(F.doc(db, 'giaoBai', id), Object.assign(obj, { tao: Date.now(), boi: MA_EMAIL })); toast('Đã giao bài cho con 💌'); }
+  try { if (fb) fb.textContent = 'Đang lưu…'; await F.setDoc(F.doc(db, 'giaoBai', id), Object.assign(obj, { tao: Date.now(), boi: MA_EMAIL })); toast('Đã gửi lời nhắc ôn cho con 💌'); }
   catch (e) { if (fb) { fb.className = 'small err'; fb.textContent = 'Chưa lưu được (' + (e.code || e.message) + '). Má kiểm tra mạng rồi thử lại.'; } }
 }
 function docGiao(form) {
@@ -1420,6 +1446,101 @@ async function luuAnh(n, dataUrl) {
   const { F, db } = CLOUD.fb, moi = Object.assign({}, CLOUD.anh || {}); if (dataUrl) moi[n] = dataUrl; else delete moi[n];
   await F.setDoc(F.doc(db, 'giaDinh', 'anh'), moi);
 }
+
+/* ---------- THƯỞNG SAO, HUY HIỆU, QUÀ ĐỔI SAO ----------
+   Sao được TÍNH LẠI từ kết quả làm bài (không lưu riêng), nên con không tự cộng được; mỗi câu chỉ tính một lần.
+   Quà (qua) do Má đặt; con xin đổi (doiQua, trạng thái "cho"); Má đồng ý/từ chối. */
+const SAO_LUAT = [['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
+function saoCua(att, n) {
+  const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0 };
+  const okT = r => { const k = (r.tries || []).find(x => x.ok); return k ? k.t || 0 : 0; };
+  for (const [id, r] of Object.entries(att || {})) {
+    const x = ALLQ[id]; if (!x || !r.tries || !r.tries.length) continue;
+    r.tries.forEach(tr => { if (tr.t) ngay.add(dauNgay(tr.t)); });
+    if (r.first && r.first.ok) { ds.push({ s: 3, t: r.first.t || 0 }); st.dungDau++; }
+    else if (r.solved && okT(r)) { ds.push({ s: 1, t: okT(r) }); st.tuSua++; }
+    if (r.solved && x.q.muc === 'nang-cao' && okT(r)) { ds.push({ s: 2, t: okT(r) }); st.nc++; }
+    if (r.on && r.on.dung) { ds.push({ s: 2 * r.on.dung, t: r.on.t || 0 }); }
+    if (r.on && r.on.xong) st.thuoc++;
+  }
+  TOPICS.forEach(t => { const ts = t.cauHoi.map(q => att && att[q.id]); if (ts.length && ts.every(r => r && r.solved)) { ds.push({ s: 10, t: Math.max(...ts.map(okT)) }); st.chuDe++; } });
+  (CLOUD.giao || []).filter(g => choCon(g, n)).forEach(g => {
+    let xong = 0;
+    if (g.loai === 'chu-de' && T[g.tid]) { const ts = T[g.tid].cauHoi.map(q => att && att[q.id]); if (ts.every(r => r && r.solved)) xong = Math.max(...ts.map(okT)); }
+    if (g.loai === 'cau-hoi') { const r = att && att['MG-' + g.id]; if (r && r.solved) xong = okT(r); }
+    if (g.loai === 'on-loi' && tienDoGiao(g, att || {}).xong) { const ts = (g.ids || []).filter(id => ALLQ[id]).map(id => Math.min(...((att[id] || {}).tries || []).filter(x => x.ok && (x.t || 0) >= (g.tao || 0)).map(x => x.t || 0))); xong = Math.max(...ts); }
+    if (xong && (!g.han || xong <= g.han)) { ds.push({ s: 5, t: xong }); st.giaoXong++; }
+  });
+  const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;
+  days.forEach(d => { if (prev !== null && Math.round((d - prev) / NGAY) === 1) { run++; ds.push({ s: 2, t: d }); } else run = 1; maxChuoi = Math.max(maxChuoi, run); prev = d; });
+  let chuoi = 0; const hn = dauNgay(); let d = ngay.has(hn) ? hn : hn - NGAY;
+  while (ngay.has(d)) { chuoi++; d = dauNgay(d - NGAY / 2); }
+  const tong = ds.reduce((a, b) => a + b.s, 0), homNay = ds.filter(x => x.t >= hn).reduce((a, b) => a + b.s, 0);
+  const doi = (CLOUD.doiQua || []).filter(x => x.con === String(n || '').toLowerCase());
+  const daDung = doi.filter(x => x.trangThai === 'dong-y').reduce((a, b) => a + (+b.sao || 0), 0), dangCho = doi.filter(x => x.trangThai === 'cho').reduce((a, b) => a + (+b.sao || 0), 0);
+  return Object.assign(st, { tong, homNay, chuoi, maxChuoi, daDung, dangCho, soDu: tong - daDung, doi });
+}
+const HUY_HIEU = [
+  ['🌱', 'Mầm chăm chỉ', 'Có 50 sao', x => x.tong >= 50], ['🧭', 'Nhà thám hiểm', 'Có 200 sao', x => x.tong >= 200], ['🚀', 'Phi hành gia tri thức', 'Có 350 sao', x => x.tong >= 350],
+  ['🏆', 'Siêu sao của Má', 'Có 500 sao', x => x.tong >= 500], ['👑', 'Huyền thoại sổ tay', 'Có 1000 sao', x => x.tong >= 1000],
+  ['🔥', 'Lửa nhỏ', 'Học 3 ngày liền', x => x.maxChuoi >= 3], ['☄️', 'Bền bỉ', 'Học 7 ngày liền', x => x.maxChuoi >= 7],
+  ['🎯', 'Thiện xạ', '20 câu đúng ngay lần đầu', x => x.dungDau >= 20], ['🔧', 'Thợ sửa lỗi', 'Tự sửa đúng 10 câu', x => x.tuSua >= 10],
+  ['📚', 'Mọt sách', 'Làm đúng hết 5 chủ đề', x => x.chuDe >= 5], ['🐘', 'Trí nhớ voi', '10 câu đã thuộc (ôn đủ 3 lần)', x => x.thuoc >= 10],
+  ['💪', 'Chinh phục nâng cao', '10 câu nâng cao làm đúng', x => x.nc >= 10], ['💌', 'Con ngoan của Má', 'Ôn xong 5 lượt Má nhắc', x => x.giaoXong >= 5]
+];
+const hhCua = n => HUY_HIEU.map((h, i) => i < 5 && HH_RIENG[n] ? [HH_RIENG[n][i][0], HH_RIENG[n][i][1], h[2], h[3]] : h);
+const hhMo = (x, n = ROOT.current) => hhCua(n).filter(h => h[3](x)).map(h => h[1]);
+function bayeSao(n, them) {
+  const el = document.createElement('div'); el.className = 'sao-bay'; el.textContent = '+' + n + ' ⭐ ' + stkOf(ROOT.current)[Math.floor(Math.random() * 3)]; document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
+  toast(them || `Con được thêm ${n} ⭐! Giỏi quá!`);
+}
+function huSaoHTML() {
+  const x = saoCua(S.att, ROOT.current);
+  return `<div class="card ruled hu-sao"><h3>⭐ Hũ sao của ${esc(ROOT.current)} ${stkOf(ROOT.current)[2]}</h3><span class="big">${x.soDu} ⭐</span><span class="small">Hôm nay +${x.homNay} ⭐ · ${x.chuoi ? `🔥 chuỗi ${x.chuoi} ngày` : 'Học hôm nay để bắt đầu chuỗi 🔥'} · ${hhMo(x).length}/${HUY_HIEU.length} huy hiệu</span><a class="btn sm" href="#sao">Huy hiệu và quà 🎁</a></div>`;
+}
+function viewSao() {
+  const x = saoCua(S.att, ROOT.current), mo = new Set(hhMo(x)), qua = (CLOUD.qua || []).slice().sort((a, b) => (+a.sao || 0) - (+b.sao || 0));
+  const duocDung = x.soDu - x.dangCho, dangNhap = CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current;
+  app.innerHTML = `<div class="wrap">
+  <p class="washi">⭐ Hũ sao</p><h1>Hũ sao của ${esc(ROOT.current)} ${avaOf(ROOT.current)}</h1>
+  <div class="kpis"><div class="kpi"><b>${x.soDu} ⭐</b><span>sao đang có${x.daDung ? ` (đã đổi quà ${x.daDung} ⭐)` : ''}</span></div><div class="kpi"><b>+${x.homNay}</b><span>sao kiếm được hôm nay</span></div><div class="kpi"><b>🔥 ${x.chuoi}</b><span>ngày học liên tiếp (kỉ lục ${x.maxChuoi})</span></div><div class="kpi"><b>${mo.size}/${HUY_HIEU.length}</b><span>huy hiệu đã mở</span></div></div>
+  <h2 style="margin-top:20px">🎁 Quà Má chuẩn bị</h2>
+  ${qua.length ? `<div class="qua">${qua.map(q => { const cho = x.doi.find(d => d.quaId === q.id && d.trangThai === 'cho'); return `<div><span class="i" aria-hidden="true">${esc(q.bieuTuong || '🎁')}</span><b class="tay" style="font-size:19px">${esc(q.ten)}</b><span class="badge">${+q.sao} ⭐</span>${cho ? '<span class="small">⏳ Đang chờ Má duyệt</span>' : duocDung >= +q.sao ? (dangNhap ? `<button class="btn sm pri" data-xinqua="${esc(q.id)}">Xin đổi quà</button>` : '<span class="small muted">Đăng nhập để xin đổi</span>') : `<span class="small muted">Còn thiếu ${+q.sao - duocDung} ⭐ nữa, cố lên!</span>`}</div>`; }).join('')}</div>` : '<p class="muted">Má chưa đặt quà nào. Con cứ chăm chỉ gom sao nha, Má sẽ có bất ngờ! 💝</p>'}
+  ${x.doi.length ? `<h3>Quà con đã xin</h3><div class="card" style="padding:6px 16px">${x.doi.slice().sort((a, b) => (b.luc || 0) - (a.luc || 0)).map(d => `<div class="giao-li"><span>${esc(d.bieuTuong || '🎁')} ${esc(d.ten)} · ${+d.sao} ⭐<br><span class="small muted">${fmtTime(d.luc)}</span></span><span class="badge ${d.trangThai === 'dong-y' ? 'ok' : d.trangThai === 'tu-choi' ? 'bad' : 'wait'}">${d.trangThai === 'dong-y' ? '✓ Má đã đồng ý' : d.trangThai === 'tu-choi' ? 'Để lần sau nha' : '⏳ Chờ Má'}</span></div>`).join('')}</div>` : ''}
+  <h2 style="margin-top:22px">🏅 Sổ huy hiệu</h2>
+  <div class="hh">${hhCua(ROOT.current).map(h => `<div class="${mo.has(h[1]) ? 'mo' : ''}"><span class="i" aria-hidden="true">${h[0]}</span><b>${esc(h[1])}</b><span>${mo.has(h[1]) ? '✓ ' : '🔒 '}${esc(h[2])}</span></div>`).join('')}</div>
+  <h2 style="margin-top:22px">✨ Cách kiếm sao</h2>
+  <div class="card ruled" style="padding:12px 16px">${SAO_LUAT.map(l => `<div class="giao-li"><span>${esc(l[1])}</span><b class="tay">${l[0]}</b></div>`).join('')}<p class="small muted">Mỗi câu chỉ tính sao một lần. Sao được tính từ bài con làm, nên học thật là có sao thật nha! 💕</p></div>
+  </div>`;
+}
+function ngheQua() {
+  const { F, db } = CLOUD.fb, ai = CLOUD.user;
+  const ve = () => { const h = location.hash; if (h === '#sao' || ((h === '#trang-chu' || h === '') && hasMember())) route(); if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const q = $('#quaMa'); if (q) { const mo = $$('details', q).map(d => d.open); q.outerHTML = quaMaHTML(); $$('#quaMa details').forEach((d, k) => { if (k < mo.length) d.open = mo[k]; }); } } };
+  CLOUD.huy.push(F.onSnapshot(F.collection(db, 'qua'), qs => { if (CLOUD.user !== ai) return; const a = []; qs.forEach(d => a.push(Object.assign({}, d.data(), { id: d.id }))); CLOUD.qua = a; ve(); }, () => {}));
+  CLOUD.huy.push(F.onSnapshot(F.collection(db, 'doiQua'), qs => { if (CLOUD.user !== ai) return; const a = []; qs.forEach(d => a.push(Object.assign({}, d.data(), { id: d.id }))); CLOUD.doiQua = a; ve(); }, () => {}));
+}
+async function xinQua(qid) {
+  const q = (CLOUD.qua || []).find(x => x.id === qid); if (!q || CLOUD.vaiTro !== 'con') return;
+  const x = saoCua(S.att, ROOT.current); if (x.soDu - x.dangCho < +q.sao) { toast('Con chưa đủ sao cho quà này.'); return; }
+  const { F, db } = CLOUD.fb, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { await F.setDoc(F.doc(db, 'doiQua', id), { con: ROOT.current.toLowerCase(), quaId: q.id, ten: q.ten, sao: +q.sao, bieuTuong: q.bieuTuong || '🎁', luc: Date.now(), trangThai: 'cho' }); toast('Con đã gửi lời xin đổi quà cho Má 💌'); }
+  catch (e) { toast('Chưa gửi được (' + (e.code || e.message) + '). Con kiểm tra mạng nha.'); }
+}
+function quaMaHTML() {
+  const qua = (CLOUD.qua || []).slice().sort((a, b) => (+a.sao || 0) - (+b.sao || 0)), doi = (CLOUD.doiQua || []).slice().sort((a, b) => (b.luc || 0) - (a.luc || 0));
+  const ten = c => MEMBERS.find(n => n.toLowerCase() === c) || c;
+  return `<section id="quaMa" class="card ruled" style="margin-top:22px;padding:16px 18px"><h2>⭐ Sao và quà của hai con</h2>
+  <div class="kpis">${MEMBERS.map(n => { const x = saoCua(memberAtt(n), n); return `<div class="kpi"><b>${avaHTML(n)} ${x.soDu} ⭐</b><span>${esc(n)}: tổng ${x.tong} ⭐, đã đổi ${x.daDung} ⭐ · hôm nay +${x.homNay} · 🔥 ${x.chuoi} ngày · ${hhMo(x, n).length}/${HUY_HIEU.length} huy hiệu</span></div>`; }).join('')}</div>
+  ${doi.filter(d => d.trangThai === 'cho').length ? `<h3>💌 Con xin đổi quà</h3>${doi.filter(d => d.trangThai === 'cho').map(d => `<div class="giao-li"><span>${avaOf(ten(d.con))} <b>${esc(ten(d.con))}</b> xin: ${esc(d.bieuTuong || '🎁')} ${esc(d.ten)} (${+d.sao} ⭐)<br><span class="small muted">${fmtTime(d.luc)} · ${esc(ten(d.con))} đang có ${saoCua(memberAtt(ten(d.con)), ten(d.con)).soDu} ⭐</span></span><span class="row" style="gap:6px"><button class="btn sm pri" data-duyet="${esc(d.id)}|dong-y">Đồng ý</button><button class="btn sm ghost" data-duyet="${esc(d.id)}|tu-choi">Để sau</button></span></div>`).join('')}` : ''}
+  <details><summary>🎁 Đặt quà đổi sao</summary><form class="formma" id="fQua">
+    <label>Tên quà<input name="ten" required placeholder="Ví dụ: Đi ăn kem cuối tuần"></label>
+    <label>Số sao cần<input name="sao" type="number" min="1" max="100000" required placeholder="100"></label>
+    <label>Biểu tượng<select name="bieuTuong">${['🎁', '🍦', '🧸', '📚', '🎮', '🍕', '🎨', '⚽', '🎬', '🏖️', '🧁', '🚲'].map(e => `<option>${e}</option>`).join('')}</select></label>
+    <button class="btn pri" type="submit">Thêm quà</button><p class="small" id="fbQua" role="status"></p></form></details>
+  ${qua.length ? `<h3>Danh sách quà</h3>${qua.map(q => `<div class="giao-li"><span>${esc(q.bieuTuong || '🎁')} ${esc(q.ten)} · <b>${+q.sao} ⭐</b></span><button class="btn sm ghost" data-xoaqua="${esc(q.id)}">Xóa</button></div>`).join('')}` : '<p class="small muted">Má chưa đặt quà nào.</p>'}
+  ${doi.filter(d => d.trangThai !== 'cho').length ? `<details><summary>Lịch sử đổi quà</summary><div>${doi.filter(d => d.trangThai !== 'cho').map(d => `<div class="giao-li"><span>${esc(ten(d.con))}: ${esc(d.bieuTuong || '🎁')} ${esc(d.ten)} (${+d.sao} ⭐)</span><span class="badge ${d.trangThai === 'dong-y' ? 'ok' : 'plain'}">${d.trangThai === 'dong-y' ? 'Đã đồng ý' : 'Để sau'}</span></div>`).join('')}</div></details>` : ''}
+  </section>`;
+}
 function lockHTML() {
   return `<div class="wrap"><div class="card ruled lock"><div class="big" aria-hidden="true">🔒</div><p class="washi">Góc của Má Điệp</p>
   <p>Trang này chỉ dành cho Má. Má đăng nhập bằng tài khoản Google của Má để xem kết quả và giao bài cho hai con.</p>
@@ -1436,6 +1557,7 @@ function viewTeacher() {
   ${acctHTML()}
   <div class="mtabs" role="group" aria-label="Chọn con">${MEMBERS.map(n => `<button data-maxem="${esc(n)}" aria-pressed="${n === maXem}">${avaHTML(n)} ${esc(n)}</button>`).join('')}</div>
   <section id="maStats">${statsHTML(maXem)}</section>
+  ${quaMaHTML()}
   ${giaoMaHTML()}
   ${anhMaHTML()}
   <details style="margin-top:18px"><summary>📥 Nhận mã kết quả thủ công (chỉ cần khi con không đăng nhập được)</summary><div>
@@ -1506,16 +1628,23 @@ app.addEventListener('click', e => {
     if (k === 'xuat') dangXuat();
     if (k === 'ma') maDangNhap();
     return; }
-  const mx = e.target.closest('[data-maxem]'); if (mx) { maXem = mx.dataset.maxem; $$('[data-maxem]').forEach(b => b.setAttribute('aria-pressed', String(b === mx))); $('#maStats').innerHTML = statsHTML(maXem); return; }
+  const mx = e.target.closest('[data-maxem]'); if (mx) { maXem = mx.dataset.maxem; $$('[data-maxem]').forEach(b => b.setAttribute('aria-pressed', String(b === mx))); $('#maStats').innerHTML = statsHTML(maXem); const gm = $('#giaoMa'); if (gm) gm.outerHTML = giaoMaHTML(); return; }
   const a3 = e.target.closest('[data-act3]'); if (!a3) return;
   if (a3.dataset.act3 === 'taiMa') { const blob = new Blob([exportCode()], { type: 'text/plain' }); const u = URL.createObjectURL(blob); const l = document.createElement('a'); l.href = u; l.download = 'ket-qua-' + ROOT.current + '-' + new Date().toISOString().slice(0, 10) + '.txt'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); toast('Nếu trình duyệt không tải được tệp, em dùng nút “Sao chép mã”.'); }
   if (a3.dataset.act3 === 'nhanMa') nhanMa($('#maNhan').value);
 });
 app.addEventListener('submit', e => { if (e.target.id === 'dnForm') { e.preventDefault(); const mk = $('#dnPass').value; if (V.dn && mk) conDangNhap(V.dn, mk); }
-  if ((e.target.id === 'fGiaoCD' || e.target.id === 'fGiaoCH') && CLOUD.vaiTro === 'me') { e.preventDefault(); const fid = e.target.id === 'fGiaoCD' ? 'fbCD' : 'fbCH', r = docGiao(e.target); if (r.loi) { const f = $('#' + fid); f.className = 'small err'; f.textContent = r.loi; return; } luuGiao(r.obj, fid); }
+  if (e.target.id === 'fQua' && CLOUD.vaiTro === 'me') { e.preventDefault(); const f = new FormData(e.target), ten = String(f.get('ten') || '').trim(), sao = Math.round(+f.get('sao')), fb = $('#fbQua'); if (!ten || !(sao > 0)) { fb.className = 'small err'; fb.textContent = 'Má nhập tên quà và số sao (lớn hơn 0) nhé.'; return; } const { F, db } = CLOUD.fb, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); F.setDoc(F.doc(db, 'qua', id), { ten, sao, bieuTuong: String(f.get('bieuTuong') || '🎁'), tao: Date.now() }).then(() => { toast('Đã thêm quà 🎁'); }).catch(err => { fb.className = 'small err'; fb.textContent = 'Chưa lưu được (' + (err.code || err.message) + ').'; }); return; }
+  if (e.target.id === 'fNhac' && CLOUD.vaiTro === 'me') { e.preventDefault(); const f = new FormData(e.target), ids = f.getAll('cau').map(String), fb = $('#fbNhac'); if (!ids.length) { fb.className = 'small err'; fb.textContent = 'Má chọn ít nhất một câu nhé.'; return; } luuGiao({ loai: 'on-loi', con: maXem.toLowerCase(), ids, loiNhan: String(f.get('loiNhan') || '').trim().slice(0, 120) || null }, 'fbNhac'); }
 });
 app.addEventListener('change', async e => { const fi = e.target.closest('[data-anhcon]'); if (fi && fi.files && fi.files[0] && CLOUD.vaiTro === 'me') { const n = fi.dataset.anhcon, fb = $('#anhFb-' + n); try { if (fb) fb.textContent = 'Đang lưu ảnh…'; await luuAnh(n, await thuNhoAnh(fi.files[0])); toast('Đã lưu ảnh của ' + n + ' 📸'); } catch (x) { if (fb) { fb.className = 'small err'; fb.textContent = 'Chưa lưu được ảnh (' + (x.code || x.message) + ').'; } } return; }
-  if (e.target.id === 'chLoai') { const l = e.target.value; $('#chPA').hidden = l !== 'chon1'; $('#chDA').hidden = l === 'chon1'; $('#chDAhd').textContent = l === 'so' ? 'Điền số: 12, -3, 2,5 hoặc 3/4.' : 'Nhiều cách viết đúng thì cách nhau bằng dấu /, ví dụ: Hà Nội / Ha Noi'; } });
+});
+app.addEventListener('click', e => {
+  const xq = e.target.closest('[data-xinqua]'); if (xq) { xq.disabled = true; xinQua(xq.dataset.xinqua); return; }
+  if (CLOUD.vaiTro !== 'me') return; const { F, db } = CLOUD.fb || {};
+  const dy = e.target.closest('[data-duyet]'); if (dy) { const [id, tt] = dy.dataset.duyet.split('|'), d = (CLOUD.doiQua || []).find(x => x.id === id); if (d) F.setDoc(F.doc(db, 'doiQua', id), (({ id: _b, ...con }) => Object.assign(con, { trangThai: tt, duyet: Date.now() }))(d)).then(() => toast(tt === 'dong-y' ? 'Má đã đồng ý đổi quà 🎁' : 'Đã ghi: để lần sau')).catch(err => toast('Chưa lưu được: ' + (err.code || err.message))); return; }
+  const xo = e.target.closest('[data-xoaqua]'); if (xo) { if (xo.dataset.chac !== '1') { xo.dataset.chac = '1'; xo.textContent = 'Bấm lần nữa để xóa'; return; } F.deleteDoc(F.doc(db, 'qua', xo.dataset.xoaqua)).catch(err => toast('Chưa xóa được: ' + (err.code || err.message))); return; }
+});
 app.addEventListener('click', e => { const xa = e.target.closest('[data-xoaanh]'); if (xa && CLOUD.vaiTro === 'me') { if (xa.dataset.chac !== '1') { xa.dataset.chac = '1'; xa.textContent = 'Bấm lần nữa để bỏ ảnh'; return; } luuAnh(xa.dataset.xoaanh, null).catch(err => toast('Chưa bỏ được ảnh: ' + (err.code || err.message))); return; } });
 app.addEventListener('click', e => { const x = e.target.closest('[data-xoagiao]'); if (!x || CLOUD.vaiTro !== 'me') return; if (x.dataset.chac !== '1') { x.dataset.chac = '1'; x.textContent = 'Bấm lần nữa để xóa'; return; } const { F, db } = CLOUD.fb; F.deleteDoc(F.doc(db, 'giaoBai', x.dataset.xoagiao)).catch(err => toast('Chưa xóa được: ' + (err.code || err.message))); });
 app.addEventListener('change', async e => { if (e.target.id === 'maTep' && e.target.files[0]) nhanMa(await e.target.files[0].text()); });
@@ -1531,7 +1660,7 @@ function nhanMa(raw) {
   } catch (err) { if (fb) fb.textContent = '✗ ' + err.message; }
 }
 
-window.__lophoc = { grade, parseNum, checkOpen, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD };
+window.__lophoc = { grade, parseNum, checkOpen, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD, sao: () => saoCua(S.att, ROOT.current) };
 route();
 cloudInit();
 }

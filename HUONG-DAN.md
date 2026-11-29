@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.9.3 — 29/11/2026 (đã rà soát kiến thức và đối chiếu nguồn lớp 6, 7; có băng hình nền trang chủ) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
+Phiên bản học liệu: 1.10 — 29/11/2026 (thang leo nâng cao Toán 6, 7; huy hiệu mới; sẵn chỗ gắn Gia sư AI Gemini) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -112,6 +112,31 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
 - Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).
 
+
+## Bản 1.10 — 29/11/2026: Thang leo nâng cao (đợt 1: Toán 6, 7), huy hiệu mới
+
+**Thang leo 🪜**
+- 9 chủ đề Toán lớp 6, 7, mỗi chủ đề có 3 bậc: ① bài thực tế, ② bài tự luận nhiều bước, ③ bài thử thách.
+- Bậc trên tự mở khi con làm đúng bậc dưới (bài tự luận: khi con bấm "Em đã tự đối chiếu xong").
+- Mỗi câu có 3 gợi ý tăng dần, không lộ đáp số, và có câu tương tự với dữ kiện mới.
+- Trong chủ đề, bấm nút "🪜 Thang leo" để vào thang.
+
+**Tự luận**
+- Máy chấm sơ bộ theo ý chính (dò các con số, từ khoá), con tự đối chiếu với bài tham khảo.
+- Má đọc bài con viết ở mục "📝 Bài tự luận con viết gần đây" trên trang Má.
+
+**Sao và huy hiệu**
+- Mỗi bậc làm đúng được thêm 1, 2 hoặc 3 sao. Bài tự luận được +2 sao. Leo hết thang một chủ đề được +5 sao.
+- Thêm 5 huy hiệu mới, tên riêng theo sở thích từng con:
+  - Huyhero: Thợ săn hoá thạch, Kì thủ chiến thuật, Cú sút thành bàn, Khủng long vượt núi lửa, Cúp vô địch.
+  - Anpretty: Đầu bếp tí hon, Vẹt kể chuyện, Khăn len đầu tay, Vẹt bay qua cầu vồng, Bánh kem năm tầng.
+
+**Nguồn**
+- Toán 7: số bài, số trang đã đối chiếu với SGK Toán 7 tập một, tập hai (bản PDF Má gửi).
+
+**Gia sư AI**
+- Đã có mã Worker và hướng dẫn trong thư mục `tro-li-ai`. Sau khi Má tạo Worker, em gắn địa chỉ vào web.
+- AI có lưới an toàn: tự che đáp số nếu lỡ nói ra.
 
 ## Bản 1.9.3 — 29/11/2026: đối chiếu nguồn lớp 6, 7
 

@@ -393,6 +393,7 @@ body[data-con=anpretty] .q::before{background:repeating-linear-gradient(90deg,li
 .bang-nen h1{color:#3d3026;margin:0;font-size:clamp(22px,3vw,38px);text-shadow:0 1px 0 rgba(255,250,240,.9),0 0 14px rgba(255,246,228,.95)}
 .bang-nen .washi{color:#3d3026}
 @media(max-width:700px){.bang-nen{display:block;aspect-ratio:auto;max-height:none;background:linear-gradient(to bottom,transparent 0,transparent calc(40vw - 34px),#f4e0c2 calc(40vw - 14px)),url("nen-trang-chu.webp") top center/100% auto no-repeat,#f4e0c2;padding:0 0 12px}.bang-nen::before{content:"";display:block;padding-top:39.99%}.bang-nen .bn-chu{max-width:none;margin:-10px auto 0;position:relative}.bang-nen h1{font-size:22px}.bang-nen .washi{font-size:18px;padding:2px 12px;margin-bottom:6px}}
+.khoa-bac{text-align:center;padding:26px 18px}.khoa-bac .big{font-size:44px;margin:0}
 </style>
 </head>
 <body>
@@ -415,7 +416,7 @@ body[data-con=anpretty] .q::before{background:repeating-linear-gradient(90deg,li
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=a50b89d4"></script>
+<script src="hoc-lieu.js?v=300d3c84"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -427,8 +428,12 @@ if (!D) {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const MUC = { 'co-ban': 'Cơ bản', 'van-dung': 'Vận dụng', 'nang-cao': 'Nâng cao' };
-const MUC_ICON = { 'co-ban': '●', 'van-dung': '●●', 'nang-cao': '●●●' };
+const MUC = { 'co-ban': 'Cơ bản', 'van-dung': 'Vận dụng', 'nang-cao': 'Nâng cao', 'thang': 'Thang leo' };
+const MUC_ICON = { 'co-ban': '●', 'van-dung': '●●', 'nang-cao': '●●●', 'thang': '🪜' };
+const BAC_TEN = { 1: '① Thực tế', 2: '② Tự luận', 3: '③ Thử thách' };
+// Thang leo: bậc trên chỉ mở khi bậc ngay dưới (cùng chủ đề) đã làm đúng / đã tự đối chiếu xong.
+function bacTruoc(t, q) { if (!q || !(q.bac > 1)) return null; return t.cauHoi.find(x => x.muc === 'thang' && x.bac === q.bac - 1) || null; }
+function biKhoa(t, q) { const p = bacTruoc(t, q); return !!p && status(p.id) !== 'ok'; }
 const LOAI_TEN = { A: 'A — Bài tập trích từ tài liệu', B: 'B — Bài tập phỏng theo', C: 'C — Bài tập tự biên soạn' };
 const TOPICS = D.chuDe || [];
 const T = Object.fromEntries(TOPICS.map(t => [t.id, t]));
@@ -745,6 +750,7 @@ function checkOpen(q, a) {
   const main = a?.main || '', phu = a?.phu || '';
   return (q.tieuChi || []).map(c => {
     const r = c.tuDong; if (!r) return { tuDong: false };
+    if (r.coSo) { const n = String(main).normalize('NFKC').replace(/[−–—]/g, '-').replace(/(\d)[ .](?=\d{3}(?!\d))/g, '$1'); const thu = x => new RegExp('(^|[^0-9/])' + x.replace(/[-/]/g, m => '\\' + m) + '(?![0-9]|[.,][0-9]|/[0-9])').test(n), co = x => thu(x) || (/^\d+$/.test(x) && thu(x + '000')); const k = r.coSo.filter(co).length; return { tuDong: true, ok: r.tatCa ? k === r.coSo.length : k > 0 }; }
     if (r.tuKhoa) { const n = normVN(main); return { tuDong: true, ok: r.tuKhoa.some(k => n.includes(normVN(k))) }; }
     if (r.soTu) { const w = countWords(main); return { tuDong: true, ok: w >= r.soTu[0] && w <= r.soTu[1], note: w + ' từ' }; }
     if (r.soCau) { const k = countSent(main); return { tuDong: true, ok: k >= r.soCau[0] && k <= r.soCau[1], note: k + ' câu' }; }
@@ -854,12 +860,20 @@ function statsHTML(n) {
     <div class="kpi"><b style="font-size:17px">${fmtTime(st.last)}</b><span>lần học gần nhất</span></div>
   </div>
   <p class="small muted">Dữ liệu: ${imp && imp.mang ? `kết quả trên mạng của ${esc(n)}, cập nhật lúc ${fmtTime(imp.xuat)}` : `tiến độ của ${esc(n)} trên máy này${imp ? ` + kết quả nhập từ máy khác (xuất lúc ${fmtTime(imp.xuat)})` : ''}`}.</p>
+  ${tuLuanHTML(att)}
   <h3>Những vấn đề nên ôn luyện thêm cho con</h3>
   <ul class="recs">${recsFor(n, st).map(r => `<li class="${r.good ? 'good' : ''}">${r.t}</li>`).join('')}</ul>
   ${loi.length ? `<h3>Lỗi con hay mắc</h3>${loi.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${Math.round(v.n / maxL * 100)}%"></i></span><span class="n">${v.n}</span></div>`).join('')}` : ''}
   ${rows.length ? `<h3>Kết quả theo chủ đề</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Chủ đề</th><th class="n">Đã làm</th><th class="n">Đúng lần đầu</th><th class="n">Tự sửa đúng</th><th class="n">Còn sai</th><th class="n">Câu luyện lại</th></tr></thead><tbody>${rows.map(({ t, c }) => `<tr><td data-l="Chủ đề"><b>${esc(t.ten)}</b><br><span class="small muted">Lớp ${t.lop} · ${esc(D.mon[t.mon].ten)}</span></td><td class="n" data-l="Đã làm">${c.lam}/${qAll(t).length}</td><td class="n" data-l="Đúng lần đầu">${c.dungDau} (${pct(c.dungDau, c.lam)}%)</td><td class="n" data-l="Tự sửa đúng">${c.daSua}</td><td class="n" data-l="Còn sai">${c.conSai}</td><td class="n" data-l="Câu luyện lại">${c.tt}</td></tr>`).join('')}</tbody></table></div>` : ''}
   ${st.conSai.length ? `<h3>Các câu con còn sai</h3><div class="rv">${st.conSai.map(c => { const last = c.r.tries[c.r.tries.length - 1]; return `<div class="card item m-${c.x.t.mon}" style="padding:12px 14px"><div class="row"><span class="badge">${esc(c.x.t.ten)}</span><span class="badge plain">${c.x.tt ? 'Câu luyện lại của câu ' : 'Câu '}${c.x.i + 1} · ${MUC[c.x.q.muc]}</span>${last.nhan ? `<span class="badge bad">${esc(last.nhan)}</span>` : ''}</div><p class="small" style="margin:6px 0">${esc(strip(c.x.q.de).slice(0, 160))}</p><p class="small muted" style="margin:0">Lần đầu: “${esc(ansText(c.x.q, c.r.first.a))}” · Lần gần nhất: “${esc(ansText(c.x.q, last.a))}” · ${c.r.tries.length} lần thử</p></div>`; }).join('')}</div>` : ''}
   ${st.recent.length ? `<h3>Hoạt động gần đây</h3><div class="scroll"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Chủ đề – câu</th><th>Kết quả</th></tr></thead><tbody>${st.recent.slice(0, 10).map(({ x, tr }) => `<tr><td data-l="Thời gian">${fmtTime(tr.t)}</td><td data-l="Câu">${esc(x.t.ten)} – ${x.tt ? 'luyện lại ' : 'câu '}${x.i + 1}</td><td data-l="Kết quả">${tr.ok ? '✓ Đúng' : '✗ ' + esc(tr.nhan || 'Chưa đúng')}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+function tuLuanHTML(att) {
+  const ds = Object.entries(att || {}).map(([id, r]) => ({ x: ALLQ[id], r })).filter(o => o.x && o.x.q.loai === 'mo' && o.r.tries?.length)
+    .sort((a, b) => (b.r.tries[b.r.tries.length - 1].t || 0) - (a.r.tries[a.r.tries.length - 1].t || 0)).slice(0, 12);
+  if (!ds.length) return '';
+  return `<h3>📝 Bài tự luận con viết gần đây</h3><p class="small muted">Máy chỉ chấm sơ bộ. Má đọc bài để khen hoặc nhắc con sửa.</p><div class="rv">${ds.map(({ x, r }) => { const tr = r.tries[r.tries.length - 1], a = tr.a || {};
+    return `<details class="card item m-${x.t.mon}" style="padding:10px 14px"><summary><b>${esc(x.t.ten)}</b> — ${x.q.bac ? 'Bậc ' + x.q.bac + ' · ' : ''}${esc(x.q.id)} <span class="small muted">${fmtTime(tr.t)}</span> ${r.done ? '<span class="badge ok">Con đã tự đối chiếu</span>' : '<span class="badge wait">Chưa tự đối chiếu</span>'}</summary><div class="small" style="margin:6px 0">${x.q.de}</div><div class="work" style="white-space:pre-wrap">${esc(a.main || '')}${a.phu ? '\n\n' + esc(a.phu) : ''}</div><details><summary class="small">Bài tham khảo</summary><div class="small">${x.q.baiThamKhao || ''}</div></details></details>`; }).join('')}</div>`;
 }
 let maXem = MEMBERS[0];
 function exportCode() { return 'LHA1:' + b64e(JSON.stringify({ ten: ROOT.current, xuat: Date.now(), att: S.att })); }
@@ -974,17 +988,21 @@ function renderQ(t, i, tt) {
   V.q = q; V.goc = goc; V.i = i; V.tt = tt;
   setLast(t.id, i, tt);
   if ((S.loc[t.id] || 'all') !== 'all' && S.loc[t.id] !== goc.muc) S.loc[t.id] = 'all';
+  if (biKhoa(t, goc)) { const p = bacTruoc(t, goc), pi = t.cauHoi.indexOf(p);
+    $('#pane').innerHTML = `<div class="lv" role="group" aria-label="Chọn mức"><button data-lv="thang" aria-pressed="true">🪜 Thang leo</button><button data-lv="all" aria-pressed="false">Học lần lượt</button></div>
+    <div class="card ruled khoa-bac"><p class="big" aria-hidden="true">🔒</p><h3>Bậc ${goc.bac} — ${BAC_TEN[goc.bac] || ''} đang khoá</h3><p>Con làm đúng <b>bậc ${p.bac} (${BAC_TEN[p.bac] || ''})</b> trước nhé, rồi bậc này sẽ tự mở. Leo từng bậc là chắc chân nhất! ${stkOf(ROOT.current)[1]}</p><button class="btn pri" data-go="${pi}">Đến bậc ${p.bac}</button></div>`;
+    V.q = null; return; }
   const list = curList(t), f = S.loc[t.id] || 'all', posInList = list.findIndex(x => x.i === i);
   const r = S.att[q.id], oq = r && onCua(r), maNhac = q.loai !== 'mo' && giaoCuaToi().some(g => g.loai === 'on-loi' && (g.ids || []).includes(q.id) && !daOnSau(r, g.tao || 0));
   const dangOn = !!((oq && !oq.xong && oq.hen <= Date.now() && q.loai !== 'mo') || maNhac);
   const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
   const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
-  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt'], ['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
-  <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}">${k + 1}</button>`).join('')}</div>
+  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt'], ['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+  <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}${x.muc === 'thang' && biKhoa(t, x) ? ', đang khoá' : ''}">${x.muc === 'thang' && biKhoa(t, x) ? '🔒' : k + 1}</button>`).join('')}</div>
   <article class="q${tt ? ' tt' : ''}" id="qcard" aria-labelledby="qn">
     <div class="qh"><span class="n" id="qn">${tt ? 'Câu luyện lại' : `Câu ${f === 'all' ? i + 1 : posInList + 1}/${f === 'all' ? t.cauHoi.length : list.length}`}</span>
-      <span class="badge" title="Mức độ">${MUC_ICON[q.muc]} ${MUC[q.muc]}</span>
+      <span class="badge" title="Mức độ">${MUC_ICON[q.muc]} ${MUC[q.muc]}${q.bac ? ' · Bậc ' + q.bac + '/3 ' + (BAC_TEN[q.bac] || '').slice(2) : ''}</span>
       ${tt ? `<span class="badge plain">Tương tự câu ${i + 1}, dữ kiện mới</span>` : ''}
       ${q.nhieuCachDung ? '<span class="badge plain">Có nhiều cách viết đúng</span>' : ''}
       ${maNhac ? '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">📢 Má nhắc ôn câu này</span> ' : ''}${dangOn && oq && !oq.xong && oq.hen <= Date.now() ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue)">🔁 Ôn lại lần ${(oq.b || 0) + 1}/3</span>` : status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
@@ -1149,7 +1167,7 @@ app.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'tutIn') { e.preventDefault(); $('[data-tut=send]')?.click(); }
 });
 function refreshDots(t) {
-  $$('.dots button').forEach(b => { const x = t.cauHoi[+b.dataset.go]; b.classList.remove('d-ok', 'd-bad'); const s = status(x.id); if (s) b.classList.add('d-' + s); });
+  $$('.dots button').forEach(b => { const x = t.cauHoi[+b.dataset.go]; b.classList.remove('d-ok', 'd-bad'); const s = status(x.id); if (s) b.classList.add('d-' + s); if (x.muc === 'thang') { const k = biKhoa(t, x); if (b.textContent === '🔒' && !k) toast('🪜 Đã mở bậc ' + x.bac + '! Leo tiếp nào!'); b.textContent = k ? '🔒' : (+b.dataset.go + 1); } });
   const tb = $('[data-tab=luyen]'); if (tb) tb.textContent = `Luyện tập (${topicDone(t)}/${t.cauHoi.length})`;
   const side = $('#side'); if (side) side.innerHTML = sideHTML(t);
 }
@@ -1202,6 +1220,15 @@ function lessonAnswer(kind, text) {
   return '';
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Lưới an toàn: nếu AI lỡ nói đáp số của câu đang làm (khi em chưa làm đúng) thì che đi.
+function anDapSo(q, s) {
+  if (!s || q.loai !== 'so' || S.att[q.id]?.solved) return s;
+  const v = val(q.dapAn); if (isNaN(v)) return s;
+  const dang = new Set([String(q.dapAn), String(v), String(v).replace('.', ','), String(v).replace('-', '−')]);
+  let out = String(s);
+  dang.forEach(d => { const e = d.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&'); out = out.replace(new RegExp('(^|[^0-9,./])' + e + '(?![0-9]|[.,][0-9])', 'g'), '$1▢'); });
+  return out === s ? s : out + '\n(Gia sư đã che đáp số ▢ để em tự tính nhé.)';
+}
 async function askAI(text) {
   const c = ctxText(), q = c.q, t = c.t;
   const pre = `Bạn là gia sư thân thiện của website học tập "${D.tenWeb}" cho học sinh THCS Việt Nam.
@@ -1216,7 +1243,7 @@ Bài làm gần nhất của học sinh: ${c.last ? '"' + ansText(q, c.last.a) +
   const msgs = hist.length ? hist : [{ role: 'user', content: text }];
   msgs[0] = { role: 'user', content: pre + '\n\nHọc sinh hỏi: ' + msgs[0].content };
   const bubble = pushMsg({ who: 'bot', ai: true, text: 'Gia sư đang suy nghĩ…' });
-  const setB = s => { const m = V.logs[q.id][V.logs[q.id].length - 1]; m.text = s; if (bubble) bubble.innerHTML = '<span class="who">Gia sư AI</span>' + esc(s).replace(/\n/g, '<br>'); };
+  const setB = s0 => { const s = anDapSo(q, s0); const m = V.logs[q.id][V.logs[q.id].length - 1]; m.text = s; if (bubble) bubble.innerHTML = '<span class="who">Gia sư AI</span>' + esc(s).replace(/\n/g, '<br>'); };
   try {
     const sample = await Promise.race([getSample(), sleep(10500).then(() => null)]);
     if (sample) { const r = await sample(msgs, { cache: false, modelTier: 'quick', onText: ({ text }) => setB(text) }); setB(r.text || '(Không có nội dung)'); return; }
@@ -1276,7 +1303,7 @@ function inventory() {
   return TOPICS.map(t => {
     const qs = t.cauHoi, all = qs.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]);
     const c = l => qs.filter(q => q.muc === l).length, by = f => all.filter(f).length;
-    return { t, cb: c('co-ban'), vd: c('van-dung'), nc: c('nang-cao'), chinh: qs.length, tt: qs.filter(q => q.tuongTu).length, tong: all.length,
+    return { t, cb: c('co-ban'), vd: c('van-dung'), nc: c('nang-cao'), th: c('thang'), chinh: qs.length, tt: qs.filter(q => q.tuongTu).length, tong: all.length,
       trich: by(q => ['A', 'B'].includes(q.nguon?.loai)), tuSoan: by(q => q.nguon?.loai === 'C'), daDC: by(q => q.kiemTra?.doiChieuNguon === 'da-doi-chieu'), cho: by(q => q.kiemTra?.doiChieuNguon !== 'da-doi-chieu'), daKT: by(q => q.kiemTra?.dapAn === 'da-kiem-tra') };
   });
 }
@@ -1463,7 +1490,7 @@ async function luuAnh(n, dataUrl) {
    Quà (qua) do Má đặt; con xin đổi (doiQua, trạng thái "cho"); Má đồng ý/từ chối. */
 const SAO_LUAT = [['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
 function saoCua(att, n) {
-  const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0 };
+  const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0, thucTe: 0, tuLuan: 0, thuThach: 0, thang: 0 };
   const okT = r => { const k = (r.tries || []).find(x => x.ok); return k ? k.t || 0 : 0; };
   for (const [id, r] of Object.entries(att || {})) {
     const x = ALLQ[id]; if (!x || !r.tries || !r.tries.length) continue;
@@ -1471,13 +1498,17 @@ function saoCua(att, n) {
     if (r.first && r.first.ok) { ds.push({ s: 3, t: r.first.t || 0 }); st.dungDau++; }
     else if (r.solved && okT(r)) { ds.push({ s: 1, t: okT(r) }); st.tuSua++; }
     if (r.solved && x.q.muc === 'nang-cao' && okT(r)) { ds.push({ s: 2, t: okT(r) }); st.nc++; }
+    // Thang leo: thưởng thêm theo bậc (①+1, ②+2, ③+3); bài tự luận tự đối chiếu xong +2.
+    if (x.q.muc === 'thang' && r.solved) { const tt = okT(r) || r.tries[r.tries.length - 1].t || 0; ds.push({ s: x.q.bac || 1, t: tt }); if (x.q.bac === 1) st.thucTe++; if (x.q.bac === 3) st.thuThach++; }
+    if (x.q.loai === 'mo' && r.done) { ds.push({ s: 2, t: r.tries[r.tries.length - 1].t || 0 }); st.tuLuan++; }
     if (r.on && r.on.dung) { ds.push({ s: 2 * r.on.dung, t: r.on.t || 0 }); }
     if (r.on && r.on.xong) st.thuoc++;
   }
-  TOPICS.forEach(t => { const ts = t.cauHoi.map(q => att && att[q.id]); if (ts.length && ts.every(r => r && r.solved)) { ds.push({ s: 10, t: Math.max(...ts.map(okT)) }); st.chuDe++; } });
+  TOPICS.forEach(t => { const bt = t.cauHoi.filter(q => q.muc === 'thang'); if (bt.length && bt.every(q => att && att[q.id] && att[q.id].solved)) { ds.push({ s: 5, t: Math.max(...bt.map(q => okT(att[q.id]) || 0)) }); st.thang++; } });
+  TOPICS.forEach(t => { const ts = t.cauHoi.filter(q => q.muc !== 'thang').map(q => att && att[q.id]); if (ts.length && ts.every(r => r && r.solved)) { ds.push({ s: 10, t: Math.max(...ts.map(okT)) }); st.chuDe++; } });
   (CLOUD.giao || []).filter(g => choCon(g, n)).forEach(g => {
     let xong = 0;
-    if (g.loai === 'chu-de' && T[g.tid]) { const ts = T[g.tid].cauHoi.map(q => att && att[q.id]); if (ts.every(r => r && r.solved)) xong = Math.max(...ts.map(okT)); }
+    if (g.loai === 'chu-de' && T[g.tid]) { const ts = T[g.tid].cauHoi.filter(q => q.muc !== 'thang').map(q => att && att[q.id]); if (ts.every(r => r && r.solved)) xong = Math.max(...ts.map(okT)); }
     if (g.loai === 'cau-hoi') { const r = att && att['MG-' + g.id]; if (r && r.solved) xong = okT(r); }
     if (g.loai === 'on-loi' && tienDoGiao(g, att || {}).xong) { const ts = (g.ids || []).filter(id => ALLQ[id]).map(id => Math.min(...((att[id] || {}).tries || []).filter(x => x.ok && (x.t || 0) >= (g.tao || 0)).map(x => x.t || 0))); xong = Math.max(...ts); }
     if (xong && (!g.han || xong <= g.han)) { ds.push({ s: 5, t: xong }); st.giaoXong++; }
@@ -1497,9 +1528,17 @@ const HUY_HIEU = [
   ['🔥', 'Lửa nhỏ', 'Học 3 ngày liền', x => x.maxChuoi >= 3], ['☄️', 'Bền bỉ', 'Học 7 ngày liền', x => x.maxChuoi >= 7],
   ['🎯', 'Thiện xạ', '20 câu đúng ngay lần đầu', x => x.dungDau >= 20], ['🔧', 'Thợ sửa lỗi', 'Tự sửa đúng 10 câu', x => x.tuSua >= 10],
   ['📚', 'Mọt sách', 'Làm đúng hết 5 chủ đề', x => x.chuDe >= 5], ['🐘', 'Trí nhớ voi', '10 câu đã thuộc (ôn đủ 3 lần)', x => x.thuoc >= 10],
-  ['💪', 'Chinh phục nâng cao', '10 câu nâng cao làm đúng', x => x.nc >= 10], ['💌', 'Con ngoan của Má', 'Ôn xong 5 lượt Má nhắc', x => x.giaoXong >= 5]
+  ['💪', 'Chinh phục nâng cao', '10 câu nâng cao làm đúng', x => x.nc >= 10], ['💌', 'Con ngoan của Má', 'Ôn xong 5 lượt Má nhắc', x => x.giaoXong >= 5],
+  // Huy hiệu thang leo (từ 29/11/2026) — mỗi con có tên riêng theo sở thích (HH_THANG)
+  ['🔬', 'Nhà khoa học nhí', 'Làm đúng 5 bài thực tế (bậc ①)', x => x.thucTe >= 5], ['🖋️', 'Cây bút vàng', 'Hoàn thành 5 bài tự luận', x => x.tuLuan >= 5],
+  ['🧗', 'Leo đỉnh đầu tiên', 'Leo hết 3 bậc của 1 chủ đề', x => x.thang >= 1], ['💎', 'Không ngại thử thách', 'Làm đúng 3 bài thử thách (bậc ③)', x => x.thuThach >= 3],
+  ['🏔️', 'Chinh phục đỉnh cao', 'Leo hết thang của 5 chủ đề', x => x.thang >= 5]
 ];
-const hhCua = n => HUY_HIEU.map((h, i) => i < 5 && HH_RIENG[n] ? [HH_RIENG[n][i][0], HH_RIENG[n][i][1], h[2], h[3]] : h);
+const HH_THANG = {
+  Huyhero: [['🔍', 'Thợ săn hoá thạch'], ['♞', 'Kì thủ chiến thuật'], ['🥅', 'Cú sút thành bàn'], ['🌋', 'Khủng long vượt núi lửa'], ['🏆', 'Cúp vô địch']],
+  Anpretty: [['🍪', 'Đầu bếp tí hon'], ['🪶', 'Vẹt kể chuyện'], ['🧣', 'Khăn len đầu tay'], ['🌈', 'Vẹt bay qua cầu vồng'], ['🎂', 'Bánh kem năm tầng']]
+};
+const hhCua = n => HUY_HIEU.map((h, i) => i < 5 && HH_RIENG[n] ? [HH_RIENG[n][i][0], HH_RIENG[n][i][1], h[2], h[3]] : i >= 13 && HH_THANG[n] ? [HH_THANG[n][i - 13][0], HH_THANG[n][i - 13][1], h[2], h[3]] : h);
 const hhMo = (x, n = ROOT.current) => hhCua(n).filter(h => h[3](x)).map(h => h[1]);
 function bayeSao(n, them) {
   const el = document.createElement('div'); el.className = 'sao-bay'; el.textContent = '+' + n + ' ⭐ ' + stkOf(ROOT.current)[Math.floor(Math.random() * 3)]; document.body.appendChild(el); setTimeout(() => el.remove(), 1600);
@@ -1562,7 +1601,7 @@ function viewTeacher() {
   if (CLOUD.vaiTro !== 'me') { app.innerHTML = lockHTML(); return; }
   const inv = inventory(), sum = k => inv.reduce((s, r) => s + r[k], 0), issues = validate();
   const verified = Object.values(ALLQ).filter(x => x.q.kiemTra?.doiChieuNguon === 'da-doi-chieu' && x.q.kiemTra?.dapAn === 'da-kiem-tra');
-  const cols = [['cb', 'Cơ bản'], ['vd', 'Vận dụng'], ['nc', 'Nâng cao'], ['tt', 'Câu luyện lại'], ['tong', 'Tổng số câu'], ['trich', 'Trích / phỏng theo'], ['tuSoan', 'Tự biên soạn'], ['daKT', 'Đáp án đã kiểm tra'], ['daDC', 'Đã đối chiếu nguồn'], ['cho', 'Chờ xác minh']];
+  const cols = [['cb', 'Cơ bản'], ['vd', 'Vận dụng'], ['nc', 'Nâng cao'], ['th', 'Thang leo'], ['tt', 'Câu luyện lại'], ['tong', 'Tổng số câu'], ['trich', 'Trích / phỏng theo'], ['tuSoan', 'Tự biên soạn'], ['daKT', 'Đáp án đã kiểm tra'], ['daDC', 'Đã đối chiếu nguồn'], ['cho', 'Chờ xác minh']];
   app.innerHTML = `<div class="wrap guide"><p class="washi">💞 Góc của Má</p><h1>Má Điệp yêu con</h1>
   <p class="lead">Theo dõi bài tập từng con đã làm và những vấn đề nên ôn luyện thêm.</p>
   ${acctHTML()}
@@ -1671,7 +1710,7 @@ function nhanMa(raw) {
   } catch (err) { if (fb) fb.textContent = '✗ ' + err.message; }
 }
 
-window.__lophoc = { grade, parseNum, checkOpen, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD, sao: () => saoCua(S.att, ROOT.current) };
+window.__lophoc = { grade, parseNum, checkOpen, strip, biKhoa, anDapSo, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD, sao: () => saoCua(S.att, ROOT.current) };
 route();
 cloudInit();
 }

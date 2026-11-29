@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.9 — 29/11/2026 (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
+Phiên bản học liệu: 1.9.1 — 29/11/2026 (đã rà soát kiến thức lớp 6, 7) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -112,6 +112,15 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
 - Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).
 
+
+## Bản 1.9.1 — 29/11/2026 tối: rà soát kiến thức lớp 6 và lớp 7
+
+Đã đọc lại toàn bộ câu hỏi, đáp án, lời giải của toàn bộ chủ đề lớp 6 và 7. Sửa:
+- Tiếng Anh 6, So sánh hơn: thêm lưu ý một số tính từ 2 âm tiết vẫn thêm -er (narrow → narrower, quiet → quieter…); câu TA6C-05 đổi ví dụ sai thành "more wide" (đúng là wider) cho khỏi gây tranh cãi.
+- Tiếng Anh 6, giới từ (TA6B-05-TT): câu (2) đổi thành "a lamp in the desk" để lỗi rõ ràng (đúng: on the desk).
+- Tiếng Anh 6, câu điều kiện (TA6L-05): câu (5) đổi thành "If it rain, we will stay at home" (đúng: rains), vì câu cũ "If it rains, we stay at home" vẫn đúng ngữ pháp.
+- Toán 7 (4 chủ đề) và Tiếng Anh 7 Unit 1: bổ sung tên chương/bài SGK còn thiếu.
+Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng.
 
 ## Bản 1.9 — 29/11/2026 chiều: thưởng sao, trang trí theo sở thích, Má nhắc ôn lỗi
 - **Hũ sao ⭐**: đúng ngay lần đầu ⭐⭐⭐; tự sửa đúng ⭐; câu nâng cao +⭐⭐; đúng hết một chủ đề +10⭐; ôn đúng câu đến hạn ⭐⭐; ôn xong một lượt Má nhắc +5⭐; mỗi ngày giữ chuỗi học +2⭐. Mỗi câu chỉ tính một lần; sao được tính lại từ bài làm nên con không tự cộng được.

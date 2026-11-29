@@ -1,7 +1,7 @@
 # LophocHuyhero-Anpretty — Hướng dẫn sử dụng bản web độc lập
 
 Sổ tay tự học THCS lớp 6–9: Khoa học tự nhiên, Toán (Số và Đại số), Tiếng Anh.
-Phiên bản học liệu: 1.9.2 — 29/11/2026 (đã rà soát kiến thức lớp 6, 7; có băng hình nền trang chủ) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12 — phần Tiếng Anh 7 chờ đối chiếu SGK).
+Phiên bản học liệu: 1.9.3 — 29/11/2026 (đã rà soát kiến thức và đối chiếu nguồn lớp 6, 7; có băng hình nền trang chủ) (giao diện sổ tay, có tài khoản, thưởng sao, Má nhắc ôn, ôn ngắt quãng; 59 chủ đề lớp 6, 7, 8; lớp 6 đủ chương trình; lớp 7 đủ KHTN, Toán Số và Đại số, Tiếng Anh Unit 1–12).
 
 **Lớp 6 (mới):** 17 chủ đề — Toán 5 (Chương I, II, III, VI, VII), KHTN 7 (Chương II, IV, V, VII, VIII, IX), Tiếng Anh 5 (Unit 1–4). Câu hỏi do nhóm biên soạn tự soạn (loại C). Căn cứ kiến thức đối chiếu theo **mục lục sách giáo viên** lớp 6 (Toán, KHTN) và phần **Objectives** của Unit trong SGV Tiếng Anh 6 — số trang ghi là trang SGV, chưa đối chiếu số trang SGK học sinh. Đợt 28/11/2026 đã thêm KHTN Chương I, III, VI, X và Tiếng Anh Unit 5–12 (đối chiếu Objectives từng Unit trong SGV) → lớp 6 đủ 29 chủ đề.
 
@@ -112,6 +112,14 @@ Không bật thì gia sư vẫn chạy miễn phí ở chế độ **Trợ giúp
 - **Chống kẹt màn hình chờ**: quá 8 giây sổ tay chưa mở thì hiện lời nhắn và nút "Thử lại".
 - Quy tắc bảo mật Firebase (29/11): `tienDo` (kết quả), `giaoBai` (bài giao, chỉ Má ghi), `giaDinh` (ảnh, chỉ Má ghi; chỉ người trong nhà đọc).
 
+
+## Bản 1.9.3 — 29/11/2026: đối chiếu nguồn lớp 6, 7
+
+Toàn bộ câu hỏi lớp 6 và lớp 7 nay đều có trạng thái "Đã đối chiếu nguồn":
+- Lớp 6 (29 chủ đề): theo mục lục sách giáo viên Toán 6, KHTN 6, Tiếng Anh 6 (bộ Kết nối tri thức, bản PDF trong Drive) — số trang là trang SGV.
+- KHTN 7 (14 chủ đề): theo SGK KHTN 7 (bản PDF trong Drive), có số bài, số trang.
+- Toán 7 (4 chủ đề) và Tiếng Anh 7 (10 chủ đề): mới bổ sung số bài/Unit và số trang theo mục lục SGK đăng trên trang tra cứu (giaokhoaonline.com, vietjack.com, zim.vn), vì Drive chưa có hai cuốn sách này. Khi có SGK giấy hoặc PDF, Má có thể mở lại để soát.
+  Ví dụ: Tỉ lệ thức → Toán 7 tập hai, Chương VI, Bài 20–23, trang 4–21; Mạo từ → Tiếng Anh 7, Unit 12, A Closer Look 2, trang 127–128.
 
 ## Bản 1.9.2 — 29/11/2026: băng hình nền trang chủ
 

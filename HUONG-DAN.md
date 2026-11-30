@@ -217,4 +217,5 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Máy tính Windows:** mở trang bằng **Microsoft Edge** (Chrome trên Windows không có giọng tiếng Việt).
 - **Android:** Cài đặt → Quản lý chung → Ngôn ngữ → Chuyển văn bản thành giọng nói → Google → Cài đặt dữ liệu giọng nói → Tiếng Việt → chọn giọng nữ.
 - **iPhone, iPad:** Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh.
+- Tiếng Anh đọc bằng **giọng Anh – Anh (UK)**, ưu tiên giọng nữ (Google UK English Female trên Chrome, Sonia/Libby trên Edge).
 - Ở Góc của bé có mục **🔊 Giọng đọc** để xem máy đang dùng giọng nào và bấm **Nghe thử**.

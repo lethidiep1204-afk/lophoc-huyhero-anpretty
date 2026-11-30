@@ -947,11 +947,11 @@ function chonGiong() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices(); if (!vs.length) return;
   const lg = v => String(v.lang || '').replace('_', '-').toLowerCase();
-  const nu = /hoaimy|hoài my|hoai my|linh|female|nữ|zira|jenny|aria|samantha|ava|allison|susan|google/i, nam = /namminh|nam minh|\ban\b|male|david|mark|guy|daniel|alex|fred/i;
+  const nu = /hoaimy|hoài my|hoai my|linh|female|nữ|sonia|libby|maisie|hazel|serena|kate|stephanie|martha|zira|jenny|aria|samantha|google/i, nam = /namminh|nam minh|\ban\b|male|david|mark|guy|daniel|alex|fred|ryan|thomas|george|oliver|arthur/i;
   const diem = v => (nu.test(v.name) ? 5 : 0) + (/natural|online|neural|enhanced|premium/i.test(v.name) ? 3 : 0) - (nam.test(v.name) && !/female/i.test(v.name) ? 8 : 0);
   const tot = arr => arr.sort((a, b) => diem(b) - diem(a))[0] || null;
   GIONG.vi = tot(vs.filter(v => lg(v).startsWith('vi')));
-  GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-us'))) || tot(vs.filter(v => lg(v).startsWith('en')));
+  GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-gb'))) || tot(vs.filter(v => lg(v).startsWith('en'))); // tiếng Anh: giọng Anh – Anh (UK)
   GIONG.xong = true;
 }
 if ('speechSynthesis' in window) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { speechSynthesis.onvoiceschanged = chonGiong; } }
@@ -964,7 +964,7 @@ function beNoi(x) {
     parts.forEach(([l, t]) => {
       const v = l === 'en' ? GIONG.en : GIONG.vi;
       if (l !== 'en' && !v) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây
-      const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? 'en-US' : 'vi-VN'; if (v) u.voice = v;
+      const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? (v && v.lang ? v.lang.replace('_', '-') : 'en-GB') : 'vi-VN'; if (v) u.voice = v;
       u.rate = l === 'en' ? .8 : .82; u.pitch = 1.1; speechSynthesis.speak(u);
     });
     if (thieuVi) beThieuGiong();

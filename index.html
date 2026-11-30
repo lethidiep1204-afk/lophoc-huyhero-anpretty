@@ -427,6 +427,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .be-doc{padding:16px 18px;margin-bottom:14px;background:light-dark(#fffaf0,#262019)}
 .be-doc p{margin:6px 0}.be-dong{all:unset;cursor:pointer;font-size:24px;line-height:1.6;border-radius:8px;padding:0 4px}.be-dong:hover,.be-dong:focus-visible{background:var(--blue-soft);outline:2px solid var(--blue)}
 .be-xong{text-align:center;padding:24px}
+.be-giong{margin-top:18px;padding:12px 16px}.be-giong summary{cursor:pointer;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.be-giong li{margin:6px 0}
 @media (max-width:520px){.be-de{font-size:24px}.be-lc{grid-template-columns:1fr 1fr}.be-lc button{font-size:26px;min-height:84px}.be-hero{flex-direction:column;text-align:center}.be-kpi{justify-content:center}.be-hinh{font-size:38px}.be-hinh.chu{font-size:54px}}
 </style>
 </head>
@@ -940,14 +941,45 @@ const HINH = { // hình phẳng vẽ bằng SVG (Toán 1)
 const beHinh = s => String(s ?? '').split(/(\[(?:tron|vuong|tamgiac|chunhat)\])/).map(p => { const m = p.match(/^\[(\w+)\]$/); return m ? HINH[m[1]] : esc(p); }).join('');
 const BE_MON = [['toan', '🔢', 'Toán'], ['tv', '🔤', 'Tiếng Việt'], ['doc', '📚', 'Thơ và truyện'], ['anh', '🔠', 'Tiếng Anh']];
 const beNhom = t => t.docThem ? 'doc' : t.mon;
+// Chọn giọng: tiếng Việt ưu tiên giọng NỮ (Hoài My trên Edge, Linh trên iPhone, Google tiếng Việt trên Android); tiếng Anh ưu tiên giọng nữ.
+const GIONG = { vi: null, en: null, xong: false };
+function chonGiong() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices(); if (!vs.length) return;
+  const lg = v => String(v.lang || '').replace('_', '-').toLowerCase();
+  const nu = /hoaimy|hoài my|hoai my|linh|female|nữ|zira|jenny|aria|samantha|ava|allison|susan|google/i, nam = /namminh|nam minh|\ban\b|male|david|mark|guy|daniel|alex|fred/i;
+  const diem = v => (nu.test(v.name) ? 5 : 0) + (/natural|online|neural|enhanced|premium/i.test(v.name) ? 3 : 0) - (nam.test(v.name) && !/female/i.test(v.name) ? 8 : 0);
+  const tot = arr => arr.sort((a, b) => diem(b) - diem(a))[0] || null;
+  GIONG.vi = tot(vs.filter(v => lg(v).startsWith('vi')));
+  GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-us'))) || tot(vs.filter(v => lg(v).startsWith('en')));
+  GIONG.xong = true;
+}
+if ('speechSynthesis' in window) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { speechSynthesis.onvoiceschanged = chonGiong; } }
 function beNoi(x) {
   if (!('speechSynthesis' in window)) { toast('Máy này chưa đọc to được, con nhờ Má đọc giúp nhé.'); return; }
+  if (!GIONG.xong) chonGiong();
   const parts = typeof x === 'string' ? [['vi', x]] : x || [];
   try {
-    speechSynthesis.cancel(); const vs = speechSynthesis.getVoices();
-    parts.forEach(([l, t]) => { const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? 'en-US' : 'vi-VN'; const v = vs.find(v => v.lang.replace('_', '-').toLowerCase().startsWith(l === 'en' ? 'en' : 'vi')); if (v) u.voice = v; u.rate = l === 'en' ? .8 : .85; speechSynthesis.speak(u); });
+    speechSynthesis.cancel(); let thieuVi = false;
+    parts.forEach(([l, t]) => {
+      const v = l === 'en' ? GIONG.en : GIONG.vi;
+      if (l !== 'en' && !v) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây
+      const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? 'en-US' : 'vi-VN'; if (v) u.voice = v;
+      u.rate = l === 'en' ? .8 : .82; u.pitch = 1.1; speechSynthesis.speak(u);
+    });
+    if (thieuVi) beThieuGiong();
   } catch (e) {}
 }
+function beThieuGiong() {
+  toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
+  const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
+}
+const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
+  <p class="small">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
+  <ul class="small"><li><b>Máy tính Windows:</b> mở trang này bằng trình duyệt <b>Microsoft Edge</b> (có sẵn trên Windows) — Edge có giọng nữ <b>Hoài My</b> rất tự nhiên. Chrome trên Windows không có giọng tiếng Việt.</li>
+  <li><b>Điện thoại Android:</b> Cài đặt → Quản lý chung (hoặc Hệ thống) → Ngôn ngữ → <b>Chuyển văn bản thành giọng nói</b> → Công cụ ưu tiên: <b>Google</b> → bấm ⚙️ → Cài đặt dữ liệu giọng nói → <b>Tiếng Việt</b> → chọn một giọng nữ.</li>
+  <li><b>iPhone, iPad:</b> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → <b>Tiếng Việt</b> → tải giọng <b>Linh</b>.</li></ul>
+  <p class="small muted">Cài xong, Má tải lại trang. Trang tự chọn giọng nữ tiếng Việt và đọc chậm cho bé.</p></details>`;
 const beXong = t => t.cau.filter(q => S.att[q.id]?.solved).length;
 function viewBe() {
   const n = ROOT.current, mon = S.beMon && BE_MON.some(m => m[0] === S.beMon) ? S.beMon : 'toan', x = saoCua(S.att, n);
@@ -957,6 +989,7 @@ function viewBe() {
       <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p></div></section>
     <div class="be-mon" role="group" aria-label="Chọn môn">${BE_MON.map(([k, ic, ten]) => `<button data-bemon="${k}" aria-pressed="${k === mon}"><span aria-hidden="true">${ic}</span>${ten}</button>`).join('')}</div>
     <div class="be-grid">${ds.map(t => { const xo = beXong(t), tong = t.cau.length; return `<a class="be-bai card${xo === tong ? ' xong' : ''}" href="#${t.id}"><span class="ic" aria-hidden="true">${t.icon || '📒'}</span><b>${esc(t.ten)}</b><span class="small muted">${esc(t.bai || '')}</span><span class="be-tien">${xo === tong ? '🏅 Xong rồi!' : `🧸 ${xo}/${tong}`}</span></a>`; }).join('')}</div>
+    ${giongHTML()}
     <p class="small muted" style="text-align:center;margin-top:18px">Học liệu phỏng theo SGK lớp 1 (Kết nối tri thức, Global Success) — đang chờ đối chiếu SGK. Thơ xưa là đồng dao, ca dao dân gian.</p>
   </div>`;
 }
@@ -1000,6 +1033,7 @@ function beChon(k) {
 }
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-bemon]'); if (m) { S.beMon = m.dataset.bemon; save(); return viewBe(); }
+  if (e.target.closest('[data-be-thu]')) { e.preventDefault(); chonGiong(); beNoi('Chào con! Hôm nay mình cùng học thật vui nhé.'); return; }
   if (!V.be || !BT[V.be.tid] || !location.hash.startsWith('#be-')) return;
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
   const lc = e.target.closest('[data-be-lc]'); if (lc) return beChon(+lc.dataset.beLc);

@@ -200,3 +200,14 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Má bấm làm thử bài trong sổ tay con thì **không ghi vào kết quả của con** (không lưu trên máy, không gửi lên mạng).
 - Nút **📘 Bài cũ** trong phần Luyện của mỗi bài: chỉ hiện các câu có từ trước, không lẫn Thang leo.
 - Mọi bài cũ giữ nguyên, chỉ thêm: Toán 66 → 93 câu, KHTN 150 → 225 câu, Tiếng Anh 138 → 207 câu, không mất câu nào. Bài con đã làm và chưa làm vẫn lưu đủ (mã câu không đổi).
+
+## Bản 1.14 — 30/11/2026: Góc bé ANNhiênCUTE (lớp 1)
+
+- Thêm bé **ANNhiênCUTE** (6 tuổi, lớp 1): màu hồng, gấu bông 🧸. Bé có tài khoản riêng: `annhiencute@lophoc-huyhero-anpretty.web.app` (Má đặt mật khẩu trong Firebase → Authentication).
+- **Góc của bé**: chữ to, câu ngắn, nút **🔊 Nghe** để máy đọc câu hỏi (tiếng Việt, tiếng Anh). Sai thì có gợi ý; sai 3 lần mới xem đáp án. Làm đúng được gấu bông 🧸 và sao ⭐.
+- **Toán 1** (12 bài): số 0–10, so sánh, mấy và mấy, hình phẳng, cộng trừ phạm vi 10; số đến 100, so sánh số có hai chữ số, cộng trừ không nhớ phạm vi 100.
+- **Tiếng Việt 1** (4 bài): chữ cái, dấu thanh, ghép tiếng, đọc từ chọn hình.
+- **Thơ và truyện** (9 bài): đồng dao, ca dao xưa (Cái Bống, Công cha như núi Thái Sơn, Dung dăng dung dẻ, Con mèo mà trèo cây cau, Anh em như thể tay chân, Ai ơi bưng bát cơm đầy) và truyện ngắn (Rùa và Thỏ, Kiến và Bồ Câu, Chú gấu bông biết chia sẻ). Bé bấm từng câu thơ để nghe đọc.
+- **Tiếng Anh 1** (Unit 1–4).
+- Kết quả của bé hiện ở Góc Má như hai anh chị.
+- Học liệu lớp 1 nằm trong `hoc-lieu.js`, khối `LOP1`. Thêm câu: chép một dòng `B(...)` rồi sửa.

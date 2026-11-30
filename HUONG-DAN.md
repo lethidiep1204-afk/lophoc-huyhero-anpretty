@@ -219,3 +219,15 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **iPhone, iPad:** Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh.
 - Tiếng Anh đọc bằng **giọng Anh – Anh (UK)**, ưu tiên giọng nữ (Google UK English Female trên Chrome, Sonia/Libby trên Edge).
 - Ở Góc của bé có mục **🔊 Giọng đọc** để xem máy đang dùng giọng nào và bấm **Nghe thử**.
+
+## Bản 1.15 — 30/11/2026: 30 huy hiệu, bài tập bổ sung Toán 6, 7 (đợt 1)
+
+- **30 huy hiệu** (thêm 12), mỗi con có tên riêng theo sở thích:
+  - Học đều: 14, 21, 30 ngày liền.
+  - Làm đúng: 100, 200, 300, 500 câu.
+  - Ôn lỗi: tự sửa đúng 30, 50 câu sai.
+  - Xong trọn 1, 2, 3 môn của lớp mình.
+- **Toán 6, 7:** mỗi chủ đề thêm 4 câu (trắc nghiệm, bài thực tế, tự luận ngắn, nâng cao), có câu luyện lại tương tự: Toán 93 → 129 câu.
+- Nút **✨ Bài mới** lọc riêng các câu vừa thêm; nút **📘 Bài cũ** vẫn chỉ hiện câu có từ đầu.
+- Sao "hoàn thành chủ đề" con đã có được giữ nguyên (không tính các câu mới thêm), không bị mất sao.
+- Đợt sau: KHTN 6, 7 và Tiếng Anh 6, 7.

@@ -230,4 +230,5 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Toán 6, 7:** mỗi chủ đề thêm 4 câu (trắc nghiệm, bài thực tế, tự luận ngắn, nâng cao), có câu luyện lại tương tự: Toán 93 → 129 câu.
 - Nút **✨ Bài mới** lọc riêng các câu vừa thêm; nút **📘 Bài cũ** vẫn chỉ hiện câu có từ đầu.
 - Sao "hoàn thành chủ đề" con đã có được giữ nguyên (không tính các câu mới thêm), không bị mất sao.
-- Đợt sau: KHTN 6, 7 và Tiếng Anh 6, 7.
+- **KHTN 6, 7 (đợt 2):** mỗi chủ đề thêm 3 câu (trắc nghiệm, tình huống thực tế, nâng cao chọn nhiều ý hoặc tính toán), có câu luyện lại: KHTN 225 → 300 câu.
+- Đợt sau: Tiếng Anh 6, 7.

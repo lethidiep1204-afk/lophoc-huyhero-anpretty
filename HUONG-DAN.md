@@ -231,4 +231,5 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Nút **✨ Bài mới** lọc riêng các câu vừa thêm; nút **📘 Bài cũ** vẫn chỉ hiện câu có từ đầu.
 - Sao "hoàn thành chủ đề" con đã có được giữ nguyên (không tính các câu mới thêm), không bị mất sao.
 - **KHTN 6, 7 (đợt 2):** mỗi chủ đề thêm 3 câu (trắc nghiệm, tình huống thực tế, nâng cao chọn nhiều ý hoặc tính toán), có câu luyện lại: KHTN 225 → 300 câu.
-- Đợt sau: Tiếng Anh 6, 7.
+- **Tiếng Anh 6, 7 (đợt 3):** mỗi chủ đề thêm 3 câu (trắc nghiệm, điền từ, chọn tất cả câu đúng), có câu luyện lại: Tiếng Anh 207 → 276 câu.
+- Tổng cộng lớp 6, 7 thêm 180 câu (Toán 36, KHTN 75, Tiếng Anh 69), không bớt câu cũ nào.

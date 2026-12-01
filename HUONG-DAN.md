@@ -218,6 +218,7 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Android:** Cài đặt → Quản lý chung → Ngôn ngữ → Chuyển văn bản thành giọng nói → Google → Cài đặt dữ liệu giọng nói → Tiếng Việt → chọn giọng nữ.
 - **iPhone, iPad:** Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → Tiếng Việt → tải giọng Linh.
 - Tiếng Anh đọc bằng **giọng Anh – Anh (UK)**, ưu tiên giọng nữ (Google UK English Female trên Chrome, Sonia/Libby trên Edge).
+- **Giọng Gemini** (01/12/2026): máy nào không có giọng tiếng Việt (như Chrome trên Windows) thì trang tự đọc bằng giọng nữ Gemini (mặc định Leda – trẻ trung; đổi được Zephyr, Aoede, Kore). Lần đầu mỗi câu mất vài giây để tạo, sau đó lưu trên máy nên đọc ngay. Mỗi máy tối đa 150 câu mới/ngày.
 - **Kiểu giọng** (01/12/2026): 🧸 Dễ thương (mặc định, giọng cao và chậm), 🌸 Nhẹ nhàng, 🙂 Bình thường; nếu máy có nhiều giọng tiếng Việt thì chọn được giọng. Lựa chọn lưu trên từng máy.
 - Ở Góc của bé có mục **🔊 Giọng đọc** để xem máy đang dùng giọng nào và bấm **Nghe thử**.
 

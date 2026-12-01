@@ -965,23 +965,61 @@ function beNoi(x) {
   if (!GIONG.xong) chonGiong();
   const parts = typeof x === 'string' ? [['vi', x]] : x || [];
   try {
-    speechSynthesis.cancel(); let thieuVi = false;
+    speechSynthesis.cancel(); ttsLan++; try { ttsNguon && ttsNguon.stop(); } catch (e) {} let thieuVi = false;
     parts.forEach(([l, t]) => {
       const v = l === 'en' ? GIONG.en : GIONG.vi;
       if (l !== 'en' && !v) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây
       const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? (v && v.lang ? v.lang.replace('_', '-') : 'en-GB') : 'vi-VN'; if (v) u.voice = v;
       const kg = KIEU_GIONG[CAI_GIONG.kieu] || KIEU_GIONG['de-thuong']; u.rate = l === 'en' ? Math.min(kg.rate, .8) : kg.rate; u.pitch = kg.pitch; speechSynthesis.speak(u);
     });
-    if (thieuVi) beThieuGiong();
+    if (thieuVi) { if (coGemini()) docGemini(parts.map(p => p[1]).join(' ')); else beThieuGiong(); }
   } catch (e) {}
+}
+// ===== Giọng Gemini (khi máy không có giọng tiếng Việt, ví dụ Chrome trên Windows) =====
+const TTS_CFG = { model: 'gemini-3.1-flash-tts-preview', ds: { Leda: 'Leda – trẻ trung', Zephyr: 'Zephyr – trong sáng', Aoede: 'Aoede – nhẹ nhàng', Kore: 'Kore – rõ ràng' }, moiNgay: 150 };
+const TTS_KIEU = { 'de-thuong': 'Đọc bằng giọng cô giáo mầm non dễ thương, vui tươi, chậm rãi, rõ từng chữ: ', 'nhe-nhang': 'Đọc nhẹ nhàng, ấm áp, chậm rãi: ', 'binh-thuong': 'Đọc rõ ràng, tốc độ vừa phải: ' };
+const ttsBo = new Map(); let ttsCtx = null, ttsNguon = null, ttsLan = 0;
+const ttsDb = () => new Promise(ok => { try { const r = indexedDB.open('lophoc-giong', 1); r.onupgradeneeded = () => r.result.createObjectStore('am'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } });
+async function ttsLay(k) { if (ttsBo.has(k)) return ttsBo.get(k); const db = await ttsDb(); if (!db) return null; return new Promise(ok => { try { const q = db.transaction('am').objectStore('am').get(k); q.onsuccess = () => { if (q.result) ttsBo.set(k, q.result); ok(q.result || null); }; q.onerror = () => ok(null); } catch (e) { ok(null); } }); }
+async function ttsGhi(k, v) { ttsBo.set(k, v); const db = await ttsDb(); if (!db) return; try { db.transaction('am', 'readwrite').objectStore('am').put(v, k); } catch (e) {} }
+function ttsPhat(am) {
+  try {
+    ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume();
+    const bin = atob(am.data), n = bin.length >> 1, buf = ttsCtx.createBuffer(1, n, am.rate || 24000), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 32768) v -= 65536; ch[i] = v / 32768; }
+    try { ttsNguon && ttsNguon.stop(); } catch (e) {}
+    ttsNguon = ttsCtx.createBufferSource(); ttsNguon.buffer = buf; ttsNguon.connect(ttsCtx.destination); ttsNguon.start();
+  } catch (e) {}
+}
+async function docGemini(text) {
+  text = String(text || '').trim(); if (!text) return;
+  const giong = TTS_CFG.ds[CAI_GIONG.gem] ? CAI_GIONG.gem : 'Leda', kieu = TTS_KIEU[CAI_GIONG.kieu] ? CAI_GIONG.kieu : 'de-thuong', k = giong + '|' + kieu + '|' + text, lan = ++ttsLan;
+  try { ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume(); } catch (e) {}
+  try {
+    let am = await ttsLay(k);
+    if (!am) {
+      const dk = 'lophoc-tts-' + new Date().toISOString().slice(0, 10); let n = 0; try { n = +localStorage.getItem(dk) || 0; } catch (e) {}
+      if (n >= TTS_CFG.moiNgay) { toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); return; }
+      try { localStorage.setItem(dk, n + 1); } catch (e) {}
+      const cho = setTimeout(() => { if (lan === ttsLan) toast('🧸 Cô đang chuẩn bị đọc…'); }, 700);
+      const r = window.__LH_TTS_MOCK ? await window.__LH_TTS_MOCK(giong, TTS_KIEU[kieu] + text) : await (await napGemini()).tts(giong).generateContent(TTS_KIEU[kieu] + text);
+      clearTimeout(cho);
+      const p = r.response.candidates[0].content.parts.find(x => x.inlineData);
+      if (!p) throw new Error('khong co am thanh');
+      am = { data: p.inlineData.data, rate: +((String(p.inlineData.mimeType).match(/rate=(\d+)/) || [])[1] || 24000) };
+      ttsGhi(k, am);
+    }
+    if (lan === ttsLan) ttsPhat(am);
+  } catch (e) { if (lan === ttsLan) beThieuGiong(); }
 }
 function beThieuGiong() {
   toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
   const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
 }
-const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
+const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : coGemini() ? `<b>Gemini ${esc(TTS_CFG.ds[CAI_GIONG.gem] || TTS_CFG.ds.Leda)}</b>` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
   <p class="small" style="margin:10px 0 6px"><b>Kiểu giọng:</b></p>
   <div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(KIEU_GIONG).map(([k, g]) => `<button type="button" class="btn sm ${CAI_GIONG.kieu === k ? 'pri' : 'soft'}" data-be-kieu="${k}" aria-pressed="${CAI_GIONG.kieu === k}">${g.ten}</button>`).join('')}</div>
+  ${!GIONG.vi && coGemini() ? `<p class="small" style="margin:10px 0 4px"><b>Giọng Gemini</b> (máy này chưa có giọng tiếng Việt nên dùng giọng Gemini; câu đã nghe được lưu lại, lần sau đọc ngay):</p><select id="beChonGem" class="be-chon-giong">${Object.entries(TTS_CFG.ds).map(([k, t]) => `<option value="${k}"${(CAI_GIONG.gem || 'Leda') === k ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
   ${GIONG.dsVi.length > 1 ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng tiếng Việt:</b></p><select id="beChonGiong" class="be-chon-giong">${GIONG.dsVi.map(v => `<option value="${esc(v.name)}"${GIONG.vi && GIONG.vi.name === v.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</option>`).join('')}</select>` : ''}
   <p class="small" style="margin-top:12px">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
   <ul class="small"><li><b>Máy tính Windows:</b> mở trang này bằng trình duyệt <b>Microsoft Edge</b> (có sẵn trên Windows) — Edge có giọng nữ <b>Hoài My</b> rất tự nhiên. Chrome trên Windows không có giọng tiếng Việt.</li>
@@ -1055,7 +1093,7 @@ document.addEventListener('click', e => {
   if (k === 'tiep') { if (b.i < t.cau.length - 1) Object.assign(b, { i: b.i + 1, sai: 0, hien: null, lan: null }); else b.xong = true; viewBeBai(t); scrollTo(0, 0); }
   if (k === 'lai') { V.be = null; viewBeBai(t); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'beChonGiong') { CAI_GIONG.vi = e.target.value; luuGiong(); chonGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } });
+document.addEventListener('change', e => { if (e.target.id === 'beChonGem') { CAI_GIONG.gem = e.target.value; luuGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } if (e.target.id === 'beChonGiong') { CAI_GIONG.vi = e.target.value; luuGiong(); chonGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#be-')) { V.be = null; try { speechSynthesis.cancel(); } catch (e) {} } });
 
 /* ---------- TRANG CHỦ ---------- */
@@ -1424,7 +1462,9 @@ function napGemini() {
     const app = A.initializeApp(FB_CFG, 'gia-su-ai');
     C.initializeAppCheck(app, { provider: new C.ReCaptchaEnterpriseProvider(AI_CFG.recaptcha), isTokenAutoRefreshEnabled: true });
     const ai = I.getAI(app, { backend: new I.GoogleAIBackend() });
-    return (model, sys) => I.getGenerativeModel(ai, { model, systemInstruction: sys, generationConfig: { maxOutputTokens: 700, temperature: 0.4 } });
+    const mk = (model, sys) => I.getGenerativeModel(ai, { model, systemInstruction: sys, generationConfig: { maxOutputTokens: 700, temperature: 0.4 } });
+    mk.tts = voiceName => I.getGenerativeModel(ai, { model: TTS_CFG.model, generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } } });
+    return mk;
   })().catch(e => { aiP = null; throw e; });
 }
 function demLuotAI() { // giới hạn số câu hỏi AI mỗi ngày trên một máy

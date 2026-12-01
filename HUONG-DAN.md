@@ -253,3 +253,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Rà soát toàn bộ 1 596 câu (kể cả câu tương tự và bài mẫu tự luận). Đã sửa:
   - Bài ca dao "Con mèo mà trèo cây cau" (góc bé): "đi chợ đường xa", "giỗ cha chú mèo"; đáp án câu 3 là "Đi chợ đường xa".
   - Câu TA7B-02-TT: bỏ phương án "brought" (cũng hợp nghĩa), thêm gợi ý (buy) để chỉ còn một đáp án đúng.
+
+## Bản 1.18 — 🎞️ Lồng tiếng phim kinh điển + 20 bài thơ, truyện cho bé (01/12/2026)
+- Thử tài lồng tiếng: thêm mục "🎞️ Phim kinh điển", mỗi con 20 đoạn phim câm nổi tiếng đã hết bản quyền, phát trực tiếp từ Wikimedia Commons (cần có mạng). Lời thoại tiếng Anh do trang tự viết theo trình độ từng con.
+  - ANNhiênCUTE: mèo Felix (đi bơi, xứ đồ chơi, đi vòng quanh thế giới, lên vũ trụ) và khủng long Gertie; câu 2–4 từ.
+  - Huyhero: khủng long Gertie (1914), Gertie đi du lịch (1921), Felix chơi bóng chày, xem bóng đá, bay vào vũ trụ.
+  - Anpretty: Charlie Chaplin – The Kid (1921, hai bố con làm bữa sáng), The Gold Rush (1925, tiệc năm mới, điệu nhảy bánh mì), The Circus (1928, chia sẻ bữa ăn).
+  - Chỉ chọn các đoạn vui, nhẹ nhàng; đã bỏ các phim, đoạn có cảnh đánh nhau, đáng sợ hoặc hình ảnh không phù hợp.
+- Góc bé – Thơ và truyện: thêm 20 bài (10 ca dao, đồng dao; 10 truyện cổ tích, ngụ ngôn kể lại ngắn), mỗi bài 3 câu hỏi.

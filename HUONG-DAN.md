@@ -288,3 +288,4 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 
 - 1.22.1: phụ đề tiếng Anh của trailer (giọng thật) hiện cỡ lớn hơn.
 - 1.22.2: sửa lỗi Má không nghe được bài lồng tiếng con gửi (trình duyệt chặn tiếng khi phải chờ tải phim; 10 đoạn cũ của Anpretty được giữ lại, ẩn khỏi danh sách, để Má vẫn nghe và chấm được).
+- 1.22.3: tắt phụ đề tự động của YouTube ở các đoạn đã có phụ đề riêng của trang (đoạn của bé và đoạn cũ).

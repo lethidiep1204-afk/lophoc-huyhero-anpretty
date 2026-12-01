@@ -235,3 +235,12 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **KHTN 6, 7 (đợt 2):** mỗi chủ đề thêm 3 câu (trắc nghiệm, tình huống thực tế, nâng cao chọn nhiều ý hoặc tính toán), có câu luyện lại: KHTN 225 → 300 câu.
 - **Tiếng Anh 6, 7 (đợt 3):** mỗi chủ đề thêm 3 câu (trắc nghiệm, điền từ, chọn tất cả câu đúng), có câu luyện lại: Tiếng Anh 207 → 276 câu.
 - Tổng cộng lớp 6, 7 thêm 180 câu (Toán 36, KHTN 75, Tiếng Anh 69), không bớt câu cũ nào.
+
+## Bản 1.16 — 🎬 Thử tài lồng tiếng (01/12/2026)
+- Trong môn **Tiếng Anh** của mỗi con có thẻ **🎬 Thử tài lồng tiếng**: 5 cảnh hoạt hình ngắn cho mỗi con (trang tự vẽ, nhân vật riêng của nhà mình).
+  - ANNhiênCUTE: chào hỏi, cảm ơn, xin lỗi, chia sẻ, tạm biệt (câu rất ngắn).
+  - Huyhero, Anpretty: hội thoại đời sống ngoài SGK (giữ công viên sạch, bạn mới, nhận lỗi, chơi đẹp, tiết kiệm nước / nướng bánh tặng bà, tặng khăn len, thư viện, tái chế, chỉ đường).
+- Con bấm ▶ Xem mẫu → 🎤 Lồng tiếng (đếm 3-2-1, nói theo phụ đề) → ▶ Nghe lại → 📤 Gửi Má. Gửi được **+1 ⭐**.
+- Má vào **Góc Má → 🎬 Bài lồng tiếng của các con**: bấm ▶ Nghe, rồi bấm 1–5 ⭐ để thưởng thêm.
+- Cần đăng nhập mới gửi được; bản thu chỉ người trong nhà đã đăng nhập nghe được.
+- Sửa lỗi chấm: câu điền từ, nếu con chép lại cả câu có điền đúng từ (ví dụ "My town is noisier than Anpretty's village.") thì được tính đúng.

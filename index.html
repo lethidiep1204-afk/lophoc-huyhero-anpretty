@@ -429,6 +429,20 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .be-xong{text-align:center;padding:24px}
 .be-giong{margin-top:18px;padding:12px 16px}.be-giong summary{cursor:pointer;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.be-giong li{margin:6px 0}.be-chon-giong{min-height:40px;border-radius:10px;border:2px solid var(--line);padding:4px 8px;font-size:16px;max-width:100%}
 @media (max-width:520px){.be-de{font-size:24px}.be-lc{grid-template-columns:1fr 1fr}.be-lc button{font-size:26px;min-height:84px}.be-hero{flex-direction:column;text-align:center}.be-kpi{justify-content:center}.be-hinh{font-size:38px}.be-hinh.chu{font-size:54px}}
+.lt-moi{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:8px 0 16px;text-decoration:none;color:inherit;border:2px dashed var(--blue);border-radius:18px;background:var(--blue-soft)}.lt-moi .ic{font-size:40px}
+.lt-stage{position:relative;aspect-ratio:16/9;max-height:62vh;border-radius:20px;overflow:hidden;background:linear-gradient(var(--tren) 0 62%,var(--duoi) 62% 100%);border:3px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.lt-trang-tri span{position:absolute;top:8%;font-size:clamp(22px,5vw,42px);opacity:.8}
+.lt-nv{position:absolute;bottom:20%;width:24%;text-align:center;transition:transform .2s}.lt-nv b{display:inline-block;background:rgba(255,255,255,.85);border-radius:10px;padding:0 8px;font-size:clamp(11px,2vw,15px);color:#333}
+.lt-hinh{font-size:clamp(48px,12vw,110px);line-height:1;animation:lt-tho 3s ease-in-out infinite}.lt-nv[data-nv="1"] .lt-hinh{transform:scaleX(-1)}
+.lt-nv.noi .lt-hinh{animation:lt-noi .35s ease-in-out infinite alternate}
+@keyframes lt-tho{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes lt-noi{from{translate:0 0;scale:1}to{translate:0 -10px;scale:1.06}}
+@media (prefers-reduced-motion:reduce){.lt-hinh,.lt-nv.noi .lt-hinh{animation:none}}
+.lt-bong{position:absolute;bottom:100%;left:50%;translate:-50% -6px;width:max-content;max-width:min(300px,42vw);background:#fff;color:#222;border:2px solid #333;border-radius:14px;padding:6px 10px;font-size:clamp(11px,2.1vw,16px);font-weight:600}
+.lt-pd{position:absolute;left:0;right:0;bottom:0;padding:6px 12px 10px;background:rgba(0,0,0,.62);color:#fff;text-align:center;display:flex;flex-direction:column;gap:2px}.lt-pd .ai{font-size:13px;opacity:.85}.lt-pd .en{font-size:clamp(14px,3vw,22px);font-weight:700}.lt-pd .vi{font-size:clamp(11px,2vw,14px);opacity:.85}
+.lt-tg{position:absolute;left:0;right:0;top:0;height:5px;background:rgba(0,0,0,.12)}.lt-tg i{display:block;height:100%;width:0;background:var(--blue)}
+.lt-rec{position:absolute;top:10px;right:12px;background:#d32f2f;color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:13px;animation:lt-noi .6s infinite alternate}
+.lt-loi li{margin:8px 0}.lt-loi .en{font-weight:700}
+.lt-ma{display:flex;flex-direction:column;gap:10px}.lt-ma-dong{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
 </style>
 </head>
 <body>
@@ -479,6 +493,15 @@ const BE = D.lop1 || [];
 const BT = Object.fromEntries(BE.map(t => [t.id, t]));
 BE.forEach(t => { t.cauHoi = t.cau; T[t.id] = t; t.cau.forEach((q, i) => { q.muc ??= 'co-ban'; ALLQ[q.id] = { q, t, i, tt: false }; }); });
 const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”"]/g, '').replace(/[.!?;,:()]+/g, ' ').replace(/\s+/g, ' ').trim();
+// Câu điền từ: con chép lại cả câu (hoặc một đoạn của câu) có điền đúng từ vẫn được chấp nhận
+function chuCaCau(q, n, N) {
+  const de = String(q.de || '').replace(/<span class="note">[\s\S]*?<\/span>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
+  const cho = de.split(/_{3,}|…{2,}|\.{4,}/); if (cho.length !== 2) return false;
+  const truoc = N(cho[0]).split(' ').filter(Boolean), sau = N(cho[1].replace(/^\s*\([^)]*\)/, '')).split(' ').filter(Boolean);
+  return (q.chapNhan || []).some(a => { const aw = N(a); if (!aw || !n.includes(aw)) return false;
+    for (let i = 0; i <= truoc.length; i++) { const X = truoc.slice(i).join(' '); for (let j = 0; j <= sau.length; j++) { const Y = sau.slice(0, j).join(' ');
+      if ((X || Y) && [X, aw, Y].filter(Boolean).join(' ') === n) return true; } } return false; });
+}
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); };
@@ -625,11 +648,11 @@ async function cloudInit() {
 }
 function khiDoiNguoi(u) {
   CLOUD.huy.forEach(f => { try { f(); } catch (e) {} }); CLOUD.huy = [];
-  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, maXem: null, guiLoi: '', choGui: false, giao: [], anh: {}, qua: [], doiQua: [] }); dungTopicMa();
+  Object.assign(CLOUD, { tt: 'san-sang', user: u || null, vaiTro: null, ten: null, maXem: null, guiLoi: '', choGui: false, giao: [], anh: {}, qua: [], doiQua: [], longTieng: [] }); dungTopicMa();
   if (u) {
     const em = String(u.email || '').toLowerCase(), n = MEMBERS.find(m => emailCon(m) === em);
-    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); ngheQua(); }
-    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); ngheGiao(); ngheAnh(); ngheQua(); }
+    if (em === MA_EMAIL) { CLOUD.vaiTro = 'me'; ngheKetQua(); ngheGiao(); ngheAnh(); ngheQua(); ngheLongTieng(); }
+    else if (n) { CLOUD.vaiTro = 'con'; CLOUD.ten = n; if (ROOT.current !== n) useMember(n); guiLen(); ngheGiao(); ngheAnh(); ngheQua(); ngheLongTieng(); }
     else CLOUD.vaiTro = 'khac';
   }
   if (CLOUD.diVao && CLOUD.vaiTro === 'con') { CLOUD.diVao = false; V = {}; location.hash = '#trang-chu'; if (location.hash === '#trang-chu') route(); updateSync(); return; }
@@ -763,6 +786,7 @@ function grade(q, ans) {
     const N = q.boDau ? normVN : norm, n = N(ans);
     if (!n) return { hopLe: false, msg: 'Em hãy viết câu trả lời vào ô.' };
     if ((q.chapNhan || []).some(a => N(a) === n)) return { dung: true };
+    if (chuCaCau(q, n, N)) return { dung: true };
     const e = (q.loi || []).find(e => { try { return new RegExp(e.mau).test(n); } catch (x) { return false; } });
     if (e) return { dung: false, loi: e, danh: markIdx(ans, e.danhDau, q.boDau) };
     return { dung: false, loi: { nhan: 'Cần xem lại', phanHoi: 'Em xem lại phần được đánh dấu: so với câu đúng, chỗ này cần sửa.' }, danh: diffIdx(ans, q) };
@@ -843,6 +867,8 @@ function route() {
   if (h === 'giao-vien') { $('[data-nav=teacher]').setAttribute('aria-current', 'page'); return viewTeacher(); }
   if (h === 'chon-nguoi-hoc' || !hasMember()) { $('[data-nav=who]').setAttribute('aria-current', 'page'); return viewPicker(); }
   if (h.startsWith('be-') && BT[h]) return viewBeBai(BT[h]);
+  if (h === 'long-tieng') return viewLongTieng();
+  if (h.startsWith('long-tieng-')) return viewLongTieng(h.slice(11));
   if (h.startsWith('bai-') && T[h.slice(4)] && !BT[h.slice(4)]) return viewTopic(T[h.slice(4)]);
   if (h === 'on-loi') { $('[data-nav=review]').setAttribute('aria-current', 'page'); return viewReview(); }
   if (h === 'sao') { $('[data-nav=sao]').setAttribute('aria-current', 'page'); return viewSao(); }
@@ -1048,6 +1074,7 @@ function viewBe() {
     <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)}</p>
       <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p></div></section>
     <div class="be-mon" role="group" aria-label="Chọn môn">${BE_MON.map(([k, ic, ten]) => `<button data-bemon="${k}" aria-pressed="${k === mon}"><span aria-hidden="true">${ic}</span>${ten}</button>`).join('')}</div>
+    ${mon === 'anh' ? ltTheHTML() : ''}
     <div class="be-grid">${ds.map(t => { const xo = beXong(t), tong = t.cau.length; return `<a class="be-bai card${xo === tong ? ' xong' : ''}" href="#${t.id}"><span class="ic" aria-hidden="true">${t.icon || '📒'}</span><b>${esc(t.ten)}</b><span class="small muted">${esc(t.bai || '')}</span><span class="be-tien">${xo === tong ? '🏅 Xong rồi!' : `🧸 ${xo}/${tong}`}</span></a>`; }).join('')}</div>
     ${giongHTML()}
     <p class="small muted" style="text-align:center;margin-top:18px">Học liệu phỏng theo SGK lớp 1 (Kết nối tri thức, Global Success) — đang chờ đối chiếu SGK. Thơ xưa là đồng dao, ca dao dân gian.</p>
@@ -1115,6 +1142,138 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => { if (e.target.id === 'beChonGem') { CAI_GIONG.gem = e.target.value; luuGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } if (e.target.id === 'beChonGiong') { CAI_GIONG.vi = e.target.value; luuGiong(); chonGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#be-')) { V.be = null; try { speechSynthesis.cancel(); } catch (e) {} } });
 
+/* ---------- 🎬 THỬ TÀI LỒNG TIẾNG (Tiếng Anh) ----------
+   Cảnh hoạt hình ngắn do trang tự vẽ (nhân vật riêng của nhà mình, không dùng phim có bản quyền).
+   Con xem mẫu → bấm 🎤 lồng tiếng theo phụ đề → nghe lại → gửi Má. Gửi được +1 ⭐, Má nghe và thưởng thêm 1–5 ⭐. */
+const NEN_LT = { 'cong-vien': ['#cdeffd', '#b6e3a1', '🌳 ☁️ 🌼'], 'lop-hoc': ['#fff4d6', '#e8d3b0', '📚 🖍️ 🕰️'], 'bep': ['#ffe9e0', '#f5d0c0', '🍳 🥛 🧁'], 'thu-vien': ['#efe7ff', '#d8c8f0', '📚 📖 💡'], 'pho': ['#e3f0ff', '#c9d6e3', '🏠 🚦 🏤'], 'san-bong': ['#d8f3ff', '#8fd18a', '⚽ 🥅 ☀️'], 'nha': ['#fff0f5', '#f3d3df', '🛋️ 🪴 🖼️'], 'bien': ['#d6f2ff', '#f4e1a6', '🌊 🐚 ☀️'] };
+const CANH_LT = [
+  // ---- Bé ANNhiênCUTE (lớp 1): câu rất ngắn ----
+  { id: 'b1', cho: 'be', ten: 'Hello, friend!', y: 'Chào hỏi bạn mới', nen: 'cong-vien', nv: [['🧸', 'Teddy'], ['🐰', 'Bunny']], loi: [[0, 'Hello! I\'m Teddy.', 'Xin chào! Tớ là Teddy.'], [1, 'Hi, Teddy! I\'m Bunny.', 'Chào Teddy! Tớ là Bunny.']] },
+  { id: 'b2', cho: 'be', ten: 'Thank you!', y: 'Biết nói cảm ơn', nen: 'nha', nv: [['🐰', 'Bunny'], ['🧸', 'Teddy']], loi: [[0, 'This flower is for you.', 'Bông hoa này tặng bạn.'], [1, 'Thank you!', 'Cảm ơn bạn!'], [0, 'You\'re welcome.', 'Không có gì.']] },
+  { id: 'b3', cho: 'be', ten: 'I\'m sorry!', y: 'Biết xin lỗi', nen: 'nha', nv: [['🐶', 'Puppy'], ['🐱', 'Kitty']], loi: [[0, 'Oops! I\'m sorry.', 'Ối! Tớ xin lỗi.'], [1, 'It\'s okay!', 'Không sao đâu!']] },
+  { id: 'b4', cho: 'be', ten: 'Let\'s share!', y: 'Biết chia sẻ', nen: 'cong-vien', nv: [['🧸', 'Teddy'], ['🐰', 'Bunny']], loi: [[0, 'I have an apple. Let\'s share!', 'Tớ có quả táo. Mình cùng ăn nhé!'], [1, 'Yummy! Thank you!', 'Ngon quá! Cảm ơn bạn!']] },
+  { id: 'b5', cho: 'be', ten: 'Goodbye!', y: 'Chào tạm biệt', nen: 'lop-hoc', nv: [['🧸', 'Teddy'], ['🐰', 'Bunny']], loi: [[0, 'Goodbye, Bunny!', 'Tạm biệt Bunny!'], [1, 'Bye-bye! See you tomorrow!', 'Tạm biệt! Mai gặp lại nhé!']] },
+  // ---- Huyhero (lớp 6, 7): hội thoại đời sống, ngoài SGK ----
+  { id: 'h1', cho: 'Huyhero', ten: 'Keep our park clean', y: 'Giữ gìn công viên sạch đẹp', nen: 'cong-vien', nv: [['🦖', 'Dino'], ['🦉', 'Ollie']], loi: [[0, 'Look, Ollie! Someone left rubbish on the grass.', 'Nhìn kìa Ollie! Ai đó vứt rác trên cỏ.'], [1, 'That\'s not nice. Let\'s pick it up.', 'Thế không hay. Mình nhặt lên nhé.'], [0, 'Good idea! We should keep our park clean.', 'Ý hay! Mình nên giữ công viên sạch.'], [1, 'And put the bottles in the recycling bin!', 'Và bỏ chai vào thùng tái chế!']] },
+  { id: 'h2', cho: 'Huyhero', ten: 'A new friend', y: 'Giúp bạn mới hoà nhập', nen: 'san-bong', nv: [['🐧', 'Pingu'], ['🦖', 'Dino']], loi: [[0, 'Hi… I\'m new here. I don\'t know anyone.', 'Chào… mình mới đến. Mình chưa quen ai cả.'], [1, 'Welcome! I\'m Dino. Do you want to play football with us?', 'Chào mừng bạn! Mình là Dino. Bạn có muốn đá bóng cùng tụi mình không?'], [0, 'Really? Thank you so much!', 'Thật hả? Cảm ơn bạn nhiều!'], [1, 'No problem. Friends help each other.', 'Không có gì. Bạn bè thì giúp nhau mà.']] },
+  { id: 'h3', cho: 'Huyhero', ten: 'Sorry, Ollie!', y: 'Biết nhận lỗi và sửa lỗi', nen: 'lop-hoc', nv: [['🦖', 'Dino'], ['🦉', 'Ollie']], loi: [[0, 'Oh no! I knocked over your chess pieces. I\'m really sorry.', 'Ôi không! Mình làm đổ bàn cờ của bạn. Mình thật sự xin lỗi.'], [1, 'Don\'t worry. Accidents happen.', 'Đừng lo. Ai cũng có lúc sơ ý mà.'], [0, 'Let me help you set them up again.', 'Để mình giúp bạn xếp lại nhé.'], [1, 'Thanks, Dino. You\'re a good friend.', 'Cảm ơn Dino. Bạn tốt thật đấy.']] },
+  { id: 'h4', cho: 'Huyhero', ten: 'Fair play', y: 'Tinh thần thể thao', nen: 'san-bong', nv: [['🦊', 'Foxy'], ['🦖', 'Dino']], loi: [[0, 'Ouch! My leg!', 'Ối! Chân tớ!'], [1, 'Are you okay? Let me help you up.', 'Bạn có sao không? Để tớ đỡ bạn dậy.'], [0, 'Thanks. That was kind of you.', 'Cảm ơn. Bạn tốt bụng quá.'], [1, 'Winning isn\'t everything. Fair play is more important.', 'Thắng không phải là tất cả. Chơi đẹp quan trọng hơn.']] },
+  { id: 'h5', cho: 'Huyhero', ten: 'Every drop counts', y: 'Tiết kiệm nước', nen: 'nha', nv: [['🐢', 'Tommy'], ['🦖', 'Dino']], loi: [[0, 'Dino, the tap is still running!', 'Dino ơi, vòi nước vẫn đang chảy kìa!'], [1, 'Oops! I forgot to turn it off.', 'Ối! Mình quên khoá mất.'], [0, 'Every drop counts. Let\'s save water.', 'Giọt nước nào cũng quý. Mình tiết kiệm nước nhé.'], [1, 'You\'re right. I\'ll be more careful.', 'Bạn nói đúng. Mình sẽ cẩn thận hơn.']] },
+  // ---- Anpretty (lớp 6, 7): hội thoại đời sống, ngoài SGK ----
+  { id: 'a1', cho: 'Anpretty', ten: 'A cake for Grandma', y: 'Yêu thương ông bà', nen: 'bep', nv: [['🦜', 'Polly'], ['🐻', 'Benny']], loi: [[0, 'It\'s Grandma\'s birthday tomorrow.', 'Mai là sinh nhật bà rồi.'], [1, 'Let\'s bake a cake for her!', 'Mình nướng bánh tặng bà nhé!'], [0, 'We need flour, eggs and milk.', 'Mình cần bột mì, trứng và sữa.'], [1, 'And lots of love!', 'Và thật nhiều yêu thương!']] },
+  { id: 'a2', cho: 'Anpretty', ten: 'A warm scarf', y: 'Biết quan tâm, chia sẻ', nen: 'pho', nv: [['🦜', 'Polly'], ['🐱', 'Kitty']], loi: [[0, 'Why are you shivering, Kitty?', 'Sao bạn run thế, Kitty?'], [1, 'I left my scarf at home.', 'Mình để quên khăn ở nhà.'], [0, 'Take this one. I knitted it myself!', 'Lấy cái này nè. Mình tự đan đó!'], [1, 'It\'s so warm and soft. Thank you, Polly!', 'Ấm và mềm quá. Cảm ơn Polly!']] },
+  { id: 'a3', cho: 'Anpretty', ten: 'In the library', y: 'Giữ trật tự nơi công cộng', nen: 'thu-vien', nv: [['🦉', 'Ollie'], ['🦜', 'Polly']], loi: [[0, 'Shh! Please speak quietly in the library.', 'Suỵt! Bạn nói nhỏ thôi trong thư viện nhé.'], [1, 'Oh, sorry! I didn\'t know.', 'Ồ, xin lỗi! Mình không biết.'], [0, 'It\'s okay. Would you like to read this book about birds?', 'Không sao. Bạn có muốn đọc cuốn sách về các loài chim này không?'], [1, 'Yes, please! I love birds.', 'Có ạ! Mình thích chim lắm.']] },
+  { id: 'a4', cho: 'Anpretty', ten: 'From bottle to flower pot', y: 'Tái chế sáng tạo', nen: 'nha', nv: [['🦜', 'Polly'], ['🐢', 'Tommy']], loi: [[0, 'What can we do with these plastic bottles?', 'Mình làm gì với mấy chai nhựa này nhỉ?'], [1, 'We can recycle them.', 'Mình có thể tái chế chúng.'], [0, 'Or we can make a flower pot!', 'Hoặc làm chậu hoa!'], [1, 'What a creative idea!', 'Ý tưởng sáng tạo quá!']] },
+  { id: 'a5', cho: 'Anpretty', ten: 'Can you help me?', y: 'Giúp người hỏi đường', nen: 'pho', nv: [['🐰', 'Bunny'], ['🦜', 'Polly']], loi: [[0, 'Excuse me, how can I get to the post office?', 'Xin lỗi, đến bưu điện đi đường nào ạ?'], [1, 'Go straight and turn left at the bakery.', 'Bạn đi thẳng rồi rẽ trái ở tiệm bánh.'], [0, 'Is it far from here?', 'Có xa không bạn?'], [1, 'No, it\'s only five minutes on foot.', 'Không đâu, đi bộ chỉ năm phút thôi.']] }
+];
+const CANH = Object.fromEntries(CANH_LT.map(c => [c.id, c]));
+const canhCua = n => CANH_LT.filter(c => c.cho === (laBe(n) ? 'be' : n));
+// Lịch thời gian: mỗi câu kéo dài theo số từ (đủ cho con nói thong thả)
+function ltLich(c) { let t = 1.2; return c.loi.map(([ai, en, vi]) => { const d = Math.max(c.cho === 'be' ? 2.6 : 2.4, en.split(/\s+/).length * (c.cho === 'be' ? .75 : .5) + 1.2), x = { ai, en, vi, t0: t, t1: t + d }; t += d + .5; return x; }); }
+const ltTong = c => { const l = ltLich(c); return l[l.length - 1].t1 + .8; };
+const ltCuaCon = (n, id) => (CLOUD.longTieng || []).find(x => x.con === idCon(n) && x.canh === id);
+function ltSan(c) { // sân khấu cảnh hoạt hình
+  const [tren, duoi, trangTri] = NEN_LT[c.nen] || NEN_LT['cong-vien'];
+  return `<div class="lt-stage" id="ltStage" style="--tren:${tren};--duoi:${duoi}"><div class="lt-trang-tri" aria-hidden="true">${trangTri.split(' ').map((e, i) => `<span style="left:${8 + i * 34}%">${e}</span>`).join('')}</div>
+    ${c.nv.map(([ic, ten], i) => `<div class="lt-nv" data-nv="${i}" style="left:${i ? 62 : 14}%"><div class="lt-bong" hidden></div><div class="lt-hinh" aria-hidden="true">${ic}</div><b>${esc(ten)}</b></div>`).join('')}
+    <div class="lt-pd" id="ltPd"><span class="en">🎬 ${esc(c.ten)}</span><span class="vi">${esc(c.y)}</span></div><div class="lt-tg"><i id="ltTg"></i></div><div class="lt-rec" id="ltRec" hidden>🔴 Đang thu</div></div>`;
+}
+let LT = null; // { c, ky, raf, t0, audio, rec, ghi, url, chunks, stream }
+function ltDung() { if (!LT) return; cancelAnimationFrame(LT.raf); try { LT.audio && LT.audio.pause(); } catch (e) {} try { if (LT.rec && LT.rec.state !== 'inactive') LT.rec.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} LT.chay = null; }
+function ltChay(che, xong) { // che: 'mau' (máy đọc mẫu) | 'thu' (con nói) | 'nghe' (nghe lại bản thu)
+  const c = LT.c, lich = ltLich(c), tong = ltTong(c); LT.chay = che; let daNoi = -1; const bd = performance.now();
+  const khung = () => {
+    const t = (performance.now() - bd) / 1000, k = lich.findIndex(x => t >= x.t0 && t < x.t1);
+    $$('.lt-nv').forEach(el => { const i = +el.dataset.nv, noi = k >= 0 && lich[k].ai === i; el.classList.toggle('noi', noi); const b = $('.lt-bong', el); b.hidden = !noi; if (noi) b.textContent = lich[k].en; });
+    const pd = $('#ltPd'); if (pd) pd.innerHTML = k >= 0 ? `<span class="ai">${esc(c.nv[lich[k].ai][1])}${che === 'thu' ? ' · 🎤 con nói:' : ':'}</span><span class="en">${esc(lich[k].en)}</span><span class="vi">${esc(lich[k].vi)}</span>` : t < lich[0].t0 ? `<span class="en">${che === 'thu' ? '🎤 Chuẩn bị… con đọc khi chữ hiện ra nhé!' : '🎬 ' + esc(c.ten)}</span>` : '<span class="en">⭐ The end ⭐</span>';
+    const tg = $('#ltTg'); if (tg) tg.style.width = Math.min(100, t / tong * 100) + '%';
+    if (che === 'mau' && k >= 0 && k !== daNoi) { daNoi = k; beNoi([['en', lich[k].en]]); }
+    if (t < tong) LT.raf = requestAnimationFrame(khung); else { LT.chay = null; xong && xong(); }
+  };
+  LT.raf = requestAnimationFrame(khung);
+}
+async function ltThu() {
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Máy này chưa thu âm được. Con thử trên điện thoại hoặc Chrome nhé.'); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast('Con cần cho phép dùng micro (bấm "Cho phép" / "Allow") để lồng tiếng nhé.'); return; }
+  ltDung(); LT.ghi = null;
+  const loai = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+  const rec = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: 24000 }, loai ? { mimeType: loai } : {})), chunks = [];
+  rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: rec.mimeType || loai || 'audio/webm' }); const fr = new FileReader(); fr.onload = () => { LT.ghi = { am: fr.result, kieu: blob.type, dai: Math.round(ltTong(LT.c)) }; $('#ltRec') && ($('#ltRec').hidden = true); viewLongTieng(LT.c.id, true); toast('Xong rồi! Con bấm ▶ Nghe lại nhé. 🎉'); }; fr.readAsDataURL(blob); };
+  LT.rec = rec; const r = $('#ltRec'); if (r) r.hidden = false; rec.start(); ltChay('thu', () => { setTimeout(() => { try { rec.stop(); } catch (e) {} }, 300); });
+}
+function ltNghe(ban) { // ban: { am } — bản thu của con
+  if (!ban) return; ltDung(); const a = new Audio(ban.am); LT.audio = a; a.play().catch(() => {}); ltChay('nghe');
+}
+async function ltGui() {
+  if (!LT || !LT.ghi) return; const n = ROOT.current;
+  if (!(CLOUD.tt === 'san-sang' && CLOUD.vaiTro === 'con' && CLOUD.ten === n)) { toast('Con cần đăng nhập thì mới gửi được cho Má nhé.'); return; }
+  if (LT.ghi.am.length > 900000) { toast('Bản thu hơi dài, con thu lại ngắn hơn nhé.'); return; }
+  const { F, db } = CLOUD.fb, id = idCon(n) + '_' + LT.c.id, cu = ltCuaCon(n, LT.c.id);
+  try { await F.setDoc(F.doc(db, 'longTieng', id), { con: idCon(n), canh: LT.c.id, ten: LT.c.ten, am: LT.ghi.am, kieu: LT.ghi.kieu, dai: LT.ghi.dai, luc: Date.now(), tao: cu ? cu.tao : Date.now(), saoMa: cu ? cu.saoMa || 0 : 0, loiMa: cu ? cu.loiMa || '' : '' }); toast(cu ? 'Đã gửi bản mới cho Má 💌' : 'Đã gửi cho Má! Con được +1 ⭐ 💌'); LT.ghi = null; viewLongTieng(LT.c.id); }
+  catch (e) { toast('Chưa gửi được, con thử lại nhé.'); }
+}
+function viewLongTieng(id, giuGhi) {
+  const n = ROOT.current, ds = canhCua(n);
+  if (!id) {
+    ltDung(); LT = null;
+    app.innerHTML = `<div class="wrap${laBe(n) ? ' be-wrap' : ''}"><a class="btn sm ghost" href="#trang-chu">← Trang chủ</a>
+      <h1 style="margin-top:10px">🎬 Thử tài lồng tiếng</h1><p class="muted">Xem cảnh hoạt hình, rồi con làm người lồng tiếng bằng tiếng Anh. Gửi Má được <b>+1 ⭐</b>, Má nghe và thưởng thêm đến <b>5 ⭐</b>!</p>
+      <div class="be-grid">${ds.map(c => { const g = ltCuaCon(n, c.id); return `<a class="be-bai card lt-the" href="#long-tieng-${c.id}"><span class="ic" aria-hidden="true">${c.nv.map(x => x[0]).join('')}</span><b>${esc(c.ten)}</b><span class="small muted">${esc(c.y)}</span><span class="be-tien">${g ? `✅ Đã gửi${g.saoMa ? ` · Má tặng ${g.saoMa} ⭐` : ' · chờ Má nghe'}` : '🎤 Chưa lồng tiếng'}</span></a>`; }).join('')}</div>
+      <p class="small muted" style="margin-top:14px">Cảnh hoạt hình do trang tự làm. Bản thu của con chỉ Má và các anh chị em trong nhà (đã đăng nhập) nghe được.</p></div>`;
+    return;
+  }
+  const c = CANH[id]; if (!c || !ds.includes(c)) { location.hash = '#long-tieng'; return; }
+  if (!LT || LT.c !== c) { ltDung(); LT = { c }; } else if (!giuGhi) ltDung();
+  const g = ltCuaCon(n, c.id), lich = ltLich(c);
+  app.innerHTML = `<div class="wrap${laBe(n) ? ' be-wrap' : ''}"><a class="btn sm ghost" href="#long-tieng">← Các cảnh lồng tiếng</a>
+    <h1 style="margin:10px 0 4px">🎬 ${esc(c.ten)}</h1><p class="muted" style="margin:0 0 10px">${esc(c.y)} · khoảng ${Math.round(ltTong(c))} giây</p>
+    ${ltSan(c)}
+    <div class="row lt-nut" style="gap:8px;flex-wrap:wrap;margin:12px 0">
+      <button class="btn soft" data-lt="mau">▶ Xem mẫu</button>
+      <button class="btn pri" data-lt="thu">🎤 ${LT.ghi ? 'Thu lại' : 'Lồng tiếng'}</button>
+      ${LT.ghi ? '<button class="btn soft" data-lt="nghe">▶ Nghe lại bản của con</button><button class="btn pri" data-lt="gui">📤 Gửi Má</button>' : ''}
+      ${g && !LT.ghi ? '<button class="btn soft" data-lt="nghe-gui">▶ Nghe bản đã gửi</button>' : ''}
+      <button class="btn ghost" data-lt="dung">⏹ Dừng</button>
+    </div>
+    ${g ? `<p class="small">✅ Đã gửi Má lúc ${new Date(g.luc).toLocaleString('vi-VN')}${g.saoMa ? ` · Má tặng <b>${g.saoMa} ⭐</b>` : ' · chờ Má nghe'}${g.loiMa ? ` · 💌 “${esc(g.loiMa)}”` : ''}</p>` : ''}
+    <section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu này">🔊</button></li>`).join('')}</ol>
+      <p class="small muted">Mẹo: xem mẫu 1–2 lần, đọc to từng câu, rồi bấm 🎤 Lồng tiếng. Chữ hiện ra trên phụ đề là lúc con nói. Con có thể đổi giọng cho từng nhân vật thật vui nhé!</p></section></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lt]'); const cau = e.target.closest('[data-lt-cau]');
+  if (cau) { beNoi([['en', cau.dataset.ltCau]]); return; }
+  if (!b || !LT) return; const k = b.dataset.lt;
+  if (k === 'mau') { ltDung(); ltChay('mau'); }
+  if (k === 'thu') { let s = 3; ltDung(); const pd = $('#ltPd'); const dem = () => { if (pd) pd.innerHTML = `<span class="en">🎤 ${s}…</span>`; if (s-- > 0) setTimeout(dem, 700); else ltThu(); }; dem(); }
+  if (k === 'nghe') ltNghe(LT.ghi);
+  if (k === 'nghe-gui') ltNghe(ltCuaCon(ROOT.current, LT.c.id));
+  if (k === 'gui') ltGui();
+  if (k === 'dung') ltDung();
+});
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#long-tieng')) { ltDung(); } });
+// Góc Má: nghe bài lồng tiếng của các con, thưởng sao
+function ltMaHTML() {
+  const ds = (CLOUD.longTieng || []).slice().sort((a, b) => (b.luc || 0) - (a.luc || 0));
+  const ten = c => MEMBERS.find(n => idCon(n) === c) || c;
+  return `<section class="card ruled" id="ltMa" style="margin-top:18px"><h2>🎬 Bài lồng tiếng của các con</h2>
+    ${ds.length ? `<div class="lt-ma">${ds.map(x => { const c = CANH[x.canh]; return `<div class="lt-ma-dong"><div><b>${esc(ten(x.con))}</b> · ${esc(x.ten || (c && c.ten) || x.canh)}<br><span class="small muted">${new Date(x.luc).toLocaleString('vi-VN')}${x.saoMa ? ` · Má đã tặng ${x.saoMa} ⭐` : ' · chưa chấm'}</span></div>
+      <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm soft" data-lt-ma-nghe="${esc(x.id)}">▶ Nghe</button>${[1, 2, 3, 4, 5].map(s => `<button class="btn sm ${x.saoMa === s ? 'pri' : 'ghost'}" data-lt-sao="${esc(x.id)}|${s}" aria-label="Tặng ${s} sao">${s}⭐</button>`).join('')}</div></div>`; }).join('')}</div><div id="ltMaSan"></div>` : '<p class="muted">Các con chưa gửi bài lồng tiếng nào.</p>'}
+    <p class="small muted">Mỗi bài con gửi được +1 ⭐. Má nghe rồi bấm 1–5 ⭐ để thưởng thêm; bấm lại để đổi số sao.</p></section>`;
+}
+document.addEventListener('click', async e => {
+  const ng = e.target.closest('[data-lt-ma-nghe]'), sa = e.target.closest('[data-lt-sao]');
+  if (ng) { const x = (CLOUD.longTieng || []).find(y => y.id === ng.dataset.ltMaNghe), c = x && CANH[x.canh]; if (!c) return; const s = $('#ltMaSan'); if (s) { ltDung(); LT = { c }; s.innerHTML = `<h3>▶ ${esc(c.ten)}</h3>${ltSan(c)}`; s.scrollIntoView({ block: 'center' }); ltNghe(x); } }
+  if (sa && CLOUD.vaiTro === 'me') { const [id, so] = sa.dataset.ltSao.split('|'), x = (CLOUD.longTieng || []).find(y => y.id === id); if (!x) return; const { F, db } = CLOUD.fb;
+    try { await F.setDoc(F.doc(db, 'longTieng', id), Object.assign((({ id: _i, ...r }) => r)(x), { saoMa: +so, chamLuc: Date.now(), loiMa: +so >= 4 ? 'Con lồng tiếng hay lắm!' : +so >= 2 ? 'Con cố gắng lắm, Má thương!' : 'Con thử lại nhé, Má tin con!' })); toast(`Má đã tặng ${so} ⭐`); } catch (err) { toast('Chưa lưu được sao, Má thử lại nhé.'); } }
+});
+function ngheLongTieng() {
+  const { F, db } = CLOUD.fb, ai = CLOUD.user;
+  CLOUD.huy.push(F.onSnapshot(F.collection(db, 'longTieng'), qs => { if (CLOUD.user !== ai) return; const a = []; qs.forEach(d => a.push(Object.assign({}, d.data(), { id: d.id }))); CLOUD.longTieng = a;
+    const h = location.hash; if (h === '#long-tieng') viewLongTieng(); if (h === '#sao') route(); if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const m = $('#ltMa'); if (m && !(LT && LT.chay)) m.outerHTML = ltMaHTML(); } }, () => {}));
+}
+const ltTheHTML = () => `<a class="card lt-moi" href="#long-tieng"><span class="ic" aria-hidden="true">🎬</span><span><b>Thử tài lồng tiếng</b><br><span class="small muted">Xem hoạt hình rồi làm người lồng tiếng tiếng Anh · +⭐</span></span></a>`;
+
 /* ---------- TRANG CHỦ ---------- */
 
 function syncText() {
@@ -1164,6 +1323,7 @@ function viewHome() {
   </div>
   <section class="m-${S.mon}">
     <h2>${({ khtn: '🌿', toan: '🔢', anh: '🔤' })[S.mon] || '📘'} Lớp ${S.lop} · ${esc(D.mon[S.mon].ten)}</h2>
+    ${S.mon === 'anh' ? ltTheHTML() : ''}
     ${Object.entries(groups).map(([pm, arr]) => `<h3 class="group-h">${esc(pm)}</h3><div class="tlist">${arr.map(x => {
       if (x.id && T[x.id]) { const t = T[x.id], d = topicDone(t); return `<a class="topic" href="#bai-${t.id}"><span class="row"><span class="badge">Chủ đề mẫu</span>${srcBadge(t)}</span><b>${esc(t.ten)}</b>${x.sgk ? `<span class="small muted">${esc(x.sgk)}</span>` : ''}<span class="meter" aria-hidden="true"><i style="width:${d / t.cauHoi.length * 100}%"></i></span><span class="small muted">Đã làm đúng ${d}/${t.cauHoi.length} câu</span></a>`; }
       return `<div class="topic draft"><span class="badge plain">Đang biên soạn</span><b>${esc(x.ten)}</b>${x.sgk ? `<span class="small">${esc(x.sgk)}</span>` : ''}</div>`;
@@ -1796,6 +1956,8 @@ function saoCua(att, n) {
     if (g.loai === 'on-loi' && tienDoGiao(g, att || {}).xong) { const ts = (g.ids || []).filter(id => ALLQ[id]).map(id => Math.min(...((att[id] || {}).tries || []).filter(x => x.ok && (x.t || 0) >= (g.tao || 0)).map(x => x.t || 0))); xong = Math.max(...ts); }
     if (xong && (!g.han || xong <= g.han)) { ds.push({ s: 5, t: xong }); st.giaoXong++; }
   });
+  // Lồng tiếng: gửi bài +1 ⭐, Má thưởng thêm 1–5 ⭐
+  st.longTieng = 0; (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { st.longTieng++; ds.push({ s: 1, t: x.tao || x.luc || 0 }); if (+x.saoMa > 0) ds.push({ s: Math.min(5, +x.saoMa), t: x.chamLuc || x.luc || 0 }); });
   const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;
   days.forEach(d => { if (prev !== null && Math.round((d - prev) / NGAY) === 1) { run++; ds.push({ s: 2, t: d }); } else run = 1; maxChuoi = Math.max(maxChuoi, run); prev = d; });
   let chuoi = 0; const hn = dauNgay(); let d = ngay.has(hn) ? hn : hn - NGAY;
@@ -1903,6 +2065,7 @@ function viewTeacher() {
   <p class="row" style="gap:8px;margin:8px 0 4px">${MEMBERS.map(n => `<button class="btn sm soft" data-member="${esc(n)}">📒 Mở sổ tay của ${esc(n)}</button>`).join('')}</p>
   <section id="maStats">${statsHTML(maXem)}</section>
   ${quaMaHTML()}
+  ${ltMaHTML()}
   ${giaoMaHTML()}
   ${anhMaHTML()}
   <details style="margin-top:18px"><summary>📥 Nhận mã kết quả thủ công (chỉ cần khi con không đăng nhập được)</summary><div>

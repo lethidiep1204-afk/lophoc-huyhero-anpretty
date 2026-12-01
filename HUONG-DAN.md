@@ -285,3 +285,5 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
   - Anpretty: Inside Out 2, Elemental, Encanto, Moana 2, Turning Red, Coco, Frozen II, Wish, Sing 2, Trolls Band Together, Wonka, Paddington 2, Lilo & Stitch, Inside Out, Zootopia 2, Migration, Luca, Soul, Toy Story 5, Hoppers.
   - Trang không chép lời thoại gốc (thuộc bản quyền hãng phim); mỗi phim có 1–2 câu tiếng Việt giới thiệu nội dung.
 - **Bé An Nhiên**: giữ 20 đoạn ngắn, phim tắt tiếng, lời 2–4 từ. Đã xem lại từng khung hình và chỉnh mốc thời gian, lời cho khớp cảnh.
+
+- 1.22.1: phụ đề tiếng Anh của trailer (giọng thật) hiện cỡ lớn hơn.

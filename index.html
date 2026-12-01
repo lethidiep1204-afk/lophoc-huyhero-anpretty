@@ -471,7 +471,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=80a8f8e0"></script>
+<script src="hoc-lieu.js?v=101aa9aa"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -1272,7 +1272,7 @@ function ltSan(c) { // sân khấu cảnh hoạt hình
 const CM = 'https://upload.wikimedia.org/wikipedia/commons/transcoded/';
 const PHIM = window.PHIM_LT || {}, DOAN = window.DOAN_LT || [];
 const DOAN_ID = Object.fromEntries(DOAN.map(d => [d.id, d]));
-const doanCua = n => DOAN.filter(d => d.cho === (laBe(n) ? 'be' : n));
+const doanCua = n => DOAN.filter(d => !d.an && d.cho === (laBe(n) ? 'be' : n));
 function pLich(d) { return d.loi.map(([at, ai, en, vi], i) => { const sau = d.loi[i + 1], het = sau ? sau[0] - .3 : (d.t1 - d.t0) - .2; return { ai, en, vi, t0: at, t1: Math.max(at + 1.6, Math.min(het, at + Math.max(2.4, en.split(/\s+/).length * (d.cho === 'be' ? .8 : .55) + 1.4))) }; }); }
 function pSan(d) {
   const p = PHIM[d.phim];
@@ -1342,7 +1342,7 @@ function pChay(che, xong) {
   LT.raf = requestAnimationFrame(khung);
 }
 let LT = null; // { c, ky, raf, t0, audio, rec, ghi, url, chunks, stream }
-function ltDung() { if (!LT) return; cancelAnimationFrame(LT.raf); try { const v = pv(); if (v) { v.pause(); v.tieng(false); } } catch (e) {} try { LT.audio && LT.audio.pause(); } catch (e) {} try { if (LT.rec && LT.rec.state !== 'inactive') LT.rec.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} LT.chay = null; }
+function ltDung() { if (!LT) return; cancelAnimationFrame(LT.raf); try { const v = pv(); if (v) { v.pause(); v.tieng(false); } } catch (e) {} try { if (LT.audio) { LT.audio.dung = true; LT.audio.pause(); } } catch (e) {} try { if (LT.rec && LT.rec.state !== 'inactive') LT.rec.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} LT.chay = null; }
 function ltChay(che, xong) { // che: 'mau' (máy đọc mẫu) | 'thu' (con nói) | 'nghe' (nghe lại bản thu)
   if (LT.c.phim) return pChay(che, xong);
   const c = LT.c, lich = ltLich(c), tong = ltTong(c); LT.chay = che; let daNoi = -1; const bd = performance.now();
@@ -1368,7 +1368,12 @@ async function ltThu() {
   LT.rec = rec; const r = $('#ltRec'); if (r) r.hidden = false; rec.start(); ltChay('thu', () => { setTimeout(() => { try { rec.stop(); } catch (e) {} }, 300); });
 }
 async function ltNghe(ban) { // ban: { am } — bản thu của con
-  if (!ban) return; ltDung(); if (LT.c.phim && !(await pSanSang())) return; const a = new Audio(ban.am); LT.audio = a; a.play().catch(() => {}); ltChay('nghe');
+  if (!ban) return; ltDung();
+  // Tạo và "mở khoá" âm thanh ngay lúc bấm nút (trình duyệt chặn phát tiếng nếu chờ tải phim xong mới phát)
+  const a = new Audio(ban.am); a.muted = true; a.play().catch(() => {}); LT.audio = a;
+  const coPhim = !LT.c.phim || await pSanSang();
+  if (LT.audio !== a || a.dung) return; a.pause(); a.currentTime = 0; a.muted = false; a.play().catch(() => toast('Máy chưa phát được tiếng, bấm ▶ Nghe lần nữa nhé.'));
+  if (coPhim) ltChay('nghe'); else toast('Phim chưa tải được, chỉ phát giọng lồng tiếng.');
 }
 const ltSanCua = c => c.phim ? pSan(c) : ltSan(c);
 const ltTim = id => CANH[id] || DOAN_ID[id];
@@ -1438,14 +1443,15 @@ function ltMaHTML() {
 }
 document.addEventListener('click', async e => {
   const ng = e.target.closest('[data-lt-ma-nghe]'), sa = e.target.closest('[data-lt-sao]');
-  if (ng) { const x = (CLOUD.longTieng || []).find(y => y.id === ng.dataset.ltMaNghe), c = x && ltTim(x.canh); if (!c) return; const s = $('#ltMaSan'); if (s) { ltDung(); LT = { c }; s.innerHTML = `<h3>▶ ${esc(c.ten)}</h3>${ltSanCua(c)}`; s.scrollIntoView({ block: 'center' }); ltNghe(x); } }
+  if (ng) { const x = (CLOUD.longTieng || []).find(y => y.id === ng.dataset.ltMaNghe), c = x && ltTim(x.canh); if (!x) return;
+    if (!c) { ltDung(); const a = new Audio(x.am); LT = { c: null, audio: a }; a.play().catch(() => toast('Chưa phát được bản thu.')); const s = $('#ltMaSan'); if (s) s.innerHTML = `<p class="small muted">▶ Đang phát giọng lồng tiếng (đoạn phim này không còn trên trang).</p>`; return; } const s = $('#ltMaSan'); if (s) { ltDung(); LT = { c }; s.innerHTML = `<h3>▶ ${esc(c.ten)}</h3>${ltSanCua(c)}`; s.scrollIntoView({ block: 'center' }); ltNghe(x); } }
   if (sa && CLOUD.vaiTro === 'me') { const [id, so] = sa.dataset.ltSao.split('|'), x = (CLOUD.longTieng || []).find(y => y.id === id); if (!x) return; const { F, db } = CLOUD.fb;
     try { await F.setDoc(F.doc(db, 'longTieng', id), Object.assign((({ id: _i, ...r }) => r)(x), { saoMa: +so, chamLuc: Date.now(), loiMa: +so >= 4 ? 'Con lồng tiếng hay lắm!' : +so >= 2 ? 'Con cố gắng lắm, Má thương!' : 'Con thử lại nhé, Má tin con!' })); toast(`Má đã tặng ${so} ⭐`); } catch (err) { toast('Chưa lưu được sao, Má thử lại nhé.'); } }
 });
 function ngheLongTieng() {
   const { F, db } = CLOUD.fb, ai = CLOUD.user;
   CLOUD.huy.push(F.onSnapshot(F.collection(db, 'longTieng'), qs => { if (CLOUD.user !== ai) return; const a = []; qs.forEach(d => a.push(Object.assign({}, d.data(), { id: d.id }))); CLOUD.longTieng = a;
-    const h = location.hash; if (h === '#long-tieng') viewLongTieng(); if (h === '#sao') route(); if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const m = $('#ltMa'); if (m && !(LT && LT.chay)) m.outerHTML = ltMaHTML(); } }, () => {}));
+    const h = location.hash; if (h === '#long-tieng') viewLongTieng(); if (h === '#sao') route(); if (h === '#giao-vien' && CLOUD.vaiTro === 'me') { const m = $('#ltMa'); const sn = $('#ltMaSan'); if (m && !(LT && LT.chay) && !(sn && sn.childElementCount)) m.outerHTML = ltMaHTML(); } }, () => {}));
 }
 const ltTheHTML = () => `<a class="card lt-moi" href="#long-tieng"><span class="ic" aria-hidden="true">🎬</span><span><b>Thử tài lồng tiếng</b><br><span class="small muted">Xem hoạt hình rồi làm người lồng tiếng tiếng Anh · +⭐</span></span></a>`;
 

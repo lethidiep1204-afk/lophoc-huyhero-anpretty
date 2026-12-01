@@ -446,6 +446,9 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .yeu-cau{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#fff6d6;border-left:5px solid #f2b705;color:#4a3b00;font-size:15px;line-height:1.55}.yeu-cau .en-yc{display:inline-block;margin-top:4px;color:#1d3f73}.yeu-cau .dich{font-size:14px;color:#6b5a1a}
 .be-yc{margin:-4px 0 10px;font-size:18px;color:var(--ink-2,#555)}
 .p-stage{background:#000}.p-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-cho{position:absolute;top:40%;left:0;right:0;text-align:center;color:#fff;font-weight:700}.p-nguon{margin:6px 0 0}
+.be-lc-o{position:relative;display:flex}.be-lc-o>button[data-be-lc]{flex:1}
+.be-lc button.be-loa-nho,.be-loa-nho{position:absolute;top:-8px;right:-8px;min-height:0;width:38px;height:38px;padding:0;border-radius:50%;font-size:18px;line-height:1;border:2px solid var(--line);background:#fff;box-shadow:0 2px 0 var(--line)}
+.be-loa-nho.in{position:static;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:34px;height:34px;margin-left:4px}
 </style>
 </head>
 <body>
@@ -647,7 +650,7 @@ async function cloudInit() {
     const [A, Au, F] = window.__LH_FB_MOCK || await Promise.all([import(FB_URL('app')), import(FB_URL('auth')), import(FB_URL('firestore'))]);
     const app = A.initializeApp(FB_CFG), auth = Au.getAuth(app);
     let db; try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache() }); } catch (e) { db = F.getFirestore(app); }
-    CLOUD.fb = { Au, F, auth, db };
+    CLOUD.fb = { Au, F, auth, db }; gsNapDs();
     Au.onAuthStateChanged(auth, u => { clearTimeout(cham); khiDoiNguoi(u); });
   } catch (e) { clearTimeout(cham); CLOUD.tt = 'khong-ket-noi'; CLOUD.loi = 'Máy chưa kết nối mạng nên chưa đăng nhập được.'; veLai(); }
 }
@@ -991,10 +994,14 @@ function chonGiong() {
   GIONG.xong = true;
 }
 if ('speechSynthesis' in window) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { speechSynthesis.onvoiceschanged = chonGiong; } }
-function beNoi(x) {
+function beNoi(x, khongGs) {
   if (!('speechSynthesis' in window)) { toast('Máy này chưa đọc to được, con nhờ Má đọc giúp nhé.'); return; }
   if (!GIONG.xong) chonGiong();
   const parts = typeof x === 'string' ? [['vi', x]] : x || [];
+  { const vb = parts.map(p => p[1]).join(' ').trim(); if (!khongGs && parts.some(p => p[0] !== 'en') && gsCo(vb)) {
+    try { speechSynthesis.cancel(); } catch (e) {} const lan = ++ttsLan; try { ttsNguon && ttsNguon.stop(); } catch (e) {}
+    try { ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume(); } catch (e) {}
+    gsLay(vb).then(am => { if (lan !== ttsLan) return; if (am) ttsPhat(am); else beNoi(x, true); }).catch(() => { if (lan === ttsLan) beNoi(x, true); }); return; } }
   try {
     speechSynthesis.cancel(); ttsLan++; try { ttsNguon && ttsNguon.stop(); } catch (e) {} let thieuVi = false;
     parts.forEach(([l, t]) => {
@@ -1016,8 +1023,9 @@ async function ttsGhi(k, v) { ttsBo.set(k, v); const db = await ttsDb(); if (!db
 function ttsPhat(am) {
   try {
     ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume();
-    const bin = atob(am.data), n = bin.length >> 1, buf = ttsCtx.createBuffer(1, n, am.rate || 24000), ch = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 32768) v -= 65536; ch[i] = v / 32768; }
+    const bin = atob(am.data), ul = am.f === 'ulaw', n = ul ? bin.length : bin.length >> 1, buf = ttsCtx.createBuffer(1, n, am.rate || 24000), ch = buf.getChannelData(0);
+    if (ul) for (let i = 0; i < n; i++) { const u = ~bin.charCodeAt(i) & 0xff, e = (u >> 4) & 7, m = u & 15, v = ((m << 3) + 132 << e) - 132; ch[i] = (u & 0x80 ? -v : v) / 32768; }
+    else for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v >= 32768) v -= 65536; ch[i] = v / 32768; }
     try { ttsNguon && ttsNguon.stop(); } catch (e) {}
     ttsNguon = ttsCtx.createBufferSource(); ttsNguon.buffer = buf; ttsNguon.connect(ttsCtx.destination); ttsNguon.start();
   } catch (e) {}
@@ -1029,6 +1037,7 @@ function ttsTao(text) { // trả về âm thanh đã lưu, hoặc tạo mới (d
   if (ttsDang.has(k)) return ttsDang.get(k);
   const pr = (async () => {
     let am = await ttsLay(k); if (am) return am;
+    if (gsCo(text)) { try { am = await gsLay(text); if (am) return am; } catch (e) {} }
     const dk = 'lophoc-tts-' + new Date().toISOString().slice(0, 10); let n = 0; try { n = +localStorage.getItem(dk) || 0; } catch (e) {}
     if (n >= TTS_CFG.moiNgay) throw { code: 'het-luot' };
     try { localStorage.setItem(dk, n + 1); } catch (e) {}
@@ -1053,7 +1062,76 @@ async function docGemini(text) {
   try { const am = await ttsTao(text); clearTimeout(cho); if (lan === ttsLan) ttsPhat(am); }
   catch (e) { clearTimeout(cho); if (lan === ttsLan) { if (e && e.code === 'het-luot') toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); else beThieuGiong(); } }
 }
+// ===== 🎙️ Giọng thu sẵn (Gemini Leda, kiểu Dễ thương) lưu trên Firebase: bấm là nghe ngay, máy nào cũng như nhau =====
+const GS = { ds: null, dang: null }; // ds: Set mã các câu đã thu
+const gsMa = text => { const s = 'Leda|de-thuong|' + text; let a = 0x811c9dc5, b = 0x01000193 ^ 0x5bd1e995; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519) ^ (b >>> 13); } return ((a >>> 0).toString(16).padStart(8, '0') + (b >>> 0).toString(16).padStart(8, '0')); };
+const gsDungDuoc = () => (!CAI_GIONG.gem || CAI_GIONG.gem === 'Leda') && (!CAI_GIONG.kieu || CAI_GIONG.kieu === 'de-thuong');
+async function gsNapDs() { // danh sách câu đã thu (một tài liệu nhỏ)
+  if (GS.ds) return GS.ds; if (!CLOUD.fb) return null;
+  if (!GS.dang) GS.dang = (async () => { try { const { F, db } = CLOUD.fb; const d = await F.getDoc(F.doc(db, 'giong', '_ds')); GS.ds = new Set(d.exists() ? (d.data().ma || []) : []); } catch (e) { GS.ds = null; } GS.dang = null; return GS.ds; })();
+  return GS.dang;
+}
+const gsCo = text => !!(GS.ds && gsDungDuoc() && GS.ds.has(gsMa(String(text).trim())));
+async function gsLay(text) { // lấy âm thanh đã thu (Firebase → lưu vào máy)
+  const ma = gsMa(text), k = 'gs|' + ma; let am = await ttsLay(k); if (am) return am;
+  const { F, db } = CLOUD.fb; const d = await F.getDoc(F.doc(db, 'giong', ma)); if (!d.exists()) return null;
+  am = { data: d.data().am, rate: d.data().r || 16000, f: d.data().f || 'ulaw' }; ttsGhi(k, am); return am;
+}
+// Nén: PCM 16-bit 24 kHz → 16 kHz μ-law 8-bit (nhẹ gấp 3 lần, đủ rõ giọng nói)
+function gsNen(b64, rate) {
+  const bin = atob(b64), n = bin.length >> 1, ra = 16000, m = Math.floor(n * ra / rate), out = new Uint8Array(m);
+  const s = i => { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); return v >= 32768 ? v - 65536 : v; };
+  for (let j = 0; j < m; j++) { const x = j * rate / ra, i = Math.floor(x), f = x - i, v = s(Math.min(i, n - 1)) * (1 - f) + s(Math.min(i + 1, n - 1)) * f;
+    let p = Math.max(-32635, Math.min(32635, Math.round(v))), sg = p < 0 ? 0x80 : 0; if (sg) p = -p; p += 132; let e = 7; for (let mk = 0x4000; (p & mk) === 0 && e > 0; mk >>= 1) e--; out[j] = ~(sg | (e << 4) | ((p >> (e + 3)) & 0x0f)) & 0xff; }
+  let t = ''; for (let i = 0; i < m; i += 8192) t += String.fromCharCode.apply(null, out.subarray(i, i + 8192)); return btoa(t);
+}
+// Danh sách mọi câu bé cần nghe (tiếng Việt)
+function gsDanhSach() {
+  const ds = new Set(), them = t => { t = String(t || '').trim(); if (t && /\p{L}/u.test(t)) ds.add(t); };
+  BE.forEach(t => {
+    if (t.doc) { t.doc.forEach(them); them(t.doc.join('. ')); }
+    t.cau.forEach(q => { const x = q.noi || q.de; if (typeof x === 'string' || x.some(p => p[0] !== 'en')) them(beTextNoi(q)); (q.goiY || []).forEach(g => them('Chưa đúng rồi. ' + g)); them(q.giai); q.lc.forEach(o => { if (beCoChu(o)) { const g = beGhep(o); if (typeof g === 'string') them(g); } }); });
+  });
+  KHEN.forEach(x => them(x.replace(/[^\p{L}\p{N}\s,!.]/gu, '')));
+  ['Không sao đâu con. Mình xem đáp án nhé.', 'Hoan hô! Con học xong bài rồi.', 'Chào con! Mình cùng học thật vui nhé.', 'Chào con! Hôm nay mình cùng học thật vui nhé.', 'Chào con! Đây là giọng mới nè.'].forEach(them);
+  [...CANH_LT, ...DOAN].filter(c => c.cho === 'be').forEach(c => c.loi.forEach(l => them(c.phim ? l[3] : l[2])));
+  return [...ds];
+}
+// Má bấm để thu sẵn (chạy tiếp được nhiều lần, chỉ thu câu còn thiếu)
+async function gsThu(bao) {
+  if (CLOUD.vaiTro !== 'me') { toast('Má cần đăng nhập để thu giọng.'); return; }
+  const { F, db } = CLOUD.fb; await gsNapDs(); GS.ds ??= new Set();
+  const can = gsDanhSach().filter(t => !GS.ds.has(gsMa(t))); let xong = 0, loi = 0, dung = false; GS.dungThu = () => { dung = true; };
+  bao(`Còn ${can.length} câu cần thu…`);
+  for (const t of can) {
+    if (dung) break;
+    try {
+      const r = await (await napGemini()).tts('Leda').generateContent(TTS_KIEU['de-thuong'] + t);
+      const p = r.response.candidates[0].content.parts.find(x => x.inlineData); if (!p) throw new Error('rong');
+      const rate = +((String(p.inlineData.mimeType).match(/rate=(\d+)/) || [])[1] || 24000), am = gsNen(p.inlineData.data, rate);
+      if (am.length > 950000) throw new Error('dai');
+      const ma = gsMa(t); await F.setDoc(F.doc(db, 'giong', ma), { t, am, r: 16000, f: 'ulaw', luc: Date.now() });
+      GS.ds.add(ma); xong++; if (xong % 10 === 0) await F.setDoc(F.doc(db, 'giong', '_ds'), { ma: [...GS.ds], luc: Date.now() });
+      bao(`Đã thu ${xong}/${can.length} câu… (lỗi ${loi})`);
+    } catch (e) { loi++; const s = String(e && (e.message || e)); bao(`Đã thu ${xong}/${can.length} câu, lỗi ${loi}: ${s.slice(0, 120)}`); if (/quota|429|RESOURCE_EXHAUSTED|billing/i.test(s)) { bao(`⛔ Hết lượt Gemini (gói miễn phí chỉ khoảng 10 câu/ngày). Đã thu ${xong} câu. Má bật gói trả phí rồi bấm thu tiếp nhé.`); break; } await new Promise(r => setTimeout(r, 3000)); }
+  }
+  try { await F.setDoc(F.doc(db, 'giong', '_ds'), { ma: [...GS.ds], luc: Date.now() }); } catch (e) {}
+  return { xong, loi, con: can.length - xong };
+}
+window.__gs = { gsMa: t => gsMa(t), gsNen: (a, r) => gsNen(a, r), gsDanhSach: () => gsDanhSach() };
+const gsMaHTML = () => `<section class="card ruled" id="gsMa" style="margin-top:18px"><h2>🎙️ Giọng đọc thu sẵn cho bé</h2>
+  <p class="small">Thu sẵn giọng cô Leda (Gemini) cho mọi câu ở Góc của bé, lưu lên Firebase. Bé bấm 🔊 là nghe ngay, máy nào cũng như nhau. Cần bật gói trả phí Gemini (gói miễn phí chỉ khoảng 10 câu/ngày).</p>
+  <p class="small" id="gsTinh">${GS.ds ? `Đã thu <b>${GS.ds.size}</b> câu.` : 'Đang xem đã thu bao nhiêu câu…'}</p>
+  <p class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-gs="thu">🎙️ Thu các câu còn thiếu</button><button class="btn ghost" data-gs="dung">⏹ Dừng</button></p></section>`;
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-gs]'); if (!b) return;
+  if (b.dataset.gs === 'dung') { GS.dungThu && GS.dungThu(); return; }
+  const tinh = $('#gsTinh'), bao = s => { if (tinh) tinh.textContent = s; }; b.disabled = true;
+  try { const r = await gsThu(bao); if (r) bao(`Xong lượt này: thu thêm ${r.xong} câu, còn ${r.con} câu, lỗi ${r.loi}. Tổng đã thu: ${GS.ds.size} câu.`); } finally { b.disabled = false; }
+});
 // Văn bản máy sẽ đọc cho một câu hỏi (giống nút 🔊 Nghe)
+const beCoChu = o => /\s/.test(String(o).trim()) && !/^\[/.test(String(o)) && /\p{L}/u.test(String(o));
+const beGhep = o => { const t = String(o).replace(/[^\p{L}\p{N}\s,!.?'’]/gu, ' ').replace(/\s+/g, ' ').trim(); return /^[A-Za-z\s,!.?'’]+$/.test(t) ? [['en', t]] : t; };
 const beTextNoi = q => { const x = q.noi || q.de; return typeof x === 'string' ? x : x.map(p => p[1]).join(' '); };
 
 function beThieuGiong() {
@@ -1076,7 +1154,7 @@ function viewBe() {
   const n = ROOT.current, mon = S.beMon && BE_MON.some(m => m[0] === S.beMon) ? S.beMon : 'toan', x = saoCua(S.att, n);
   const loi = loiNhanMa(n), ds = BE.filter(t => beNhom(t) === mon), gau = BE.reduce((a, t) => a + beXong(t), 0);
   app.innerHTML = `<div class="wrap be-wrap">
-    <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)}</p>
+    <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)} <button class="be-loa-nho in" data-be-chao aria-label="Nghe lời chào">🔊</button></p>
       <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p></div></section>
     <div class="be-mon" role="group" aria-label="Chọn môn">${BE_MON.map(([k, ic, ten]) => `<button data-bemon="${k}" aria-pressed="${k === mon}"><span aria-hidden="true">${ic}</span>${ten}</button>`).join('')}</div>
     ${mon === 'anh' ? ltTheHTML() : ''}
@@ -1110,13 +1188,14 @@ function viewBeBai(t) {
       <p class="be-de">${esc(q.de)}</p>
       <p class="be-yc">👆 Con bấm chọn <b>1</b> đáp án nhé!</p>
       ${q.hinh ? `<div class="be-hinh${q.hinhChu ? ' chu' : ''}">${beHinh(q.hinh)}</div>` : ''}
-      <div class="be-lc">${q.lc.map((o, k) => { const cls = hien && k === q.dapAn ? 'dung' : nutSai.has(k) ? 'sai' : ''; return `<button data-be-lc="${k}" class="${cls}${String(o).length > 9 && !/^\[/.test(o) ? ' dai' : ''}"${hien || nutSai.has(k) ? ' disabled' : ''}>${beHinh(o)}</button>`; }).join('')}</div>
-      <div class="be-fb" id="beFb" aria-live="polite">${hien === 'dung' ? `<p class="ok">🧸 ${esc(khen())}</p><p>${esc(q.giai || '')}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])}</p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
+      <div class="be-lc">${q.lc.map((o, k) => { const cls = hien && k === q.dapAn ? 'dung' : nutSai.has(k) ? 'sai' : ''; return `<div class="be-lc-o"><button data-be-lc="${k}" class="${cls}${String(o).length > 9 && !/^\[/.test(o) ? ' dai' : ''}"${hien || nutSai.has(k) ? ' disabled' : ''}>${beHinh(o)}</button>${beCoChu(o) ? `<button class="be-loa-nho" data-be-nghe-lc="${k}" aria-label="Nghe đáp án này">🔊</button>` : ''}</div>`; }).join('')}</div>
+      <div class="be-fb" id="beFb" aria-live="polite">${hien === 'dung' ? `<p class="ok">🧸 ${esc(khen())}</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])} <button class="be-loa-nho in" data-be="nghe-goi" aria-label="Nghe gợi ý">🔊</button></p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
       ${hien ? `<p class="row" style="justify-content:flex-end"><button class="btn pri" data-be="tiep">${b.i < t.cau.length - 1 ? 'Câu tiếp ➜' : 'Xong bài 🎉'}</button></p>` : ''}
     </section></div>`;
   beChuanBi(t);
 }
 function beChuanBi(t) { // chuẩn bị trước giọng đọc: câu đang làm, câu kế tiếp, bài thơ/truyện
+  if (V.be && GS.ds) { const q = t.cau[V.be.i]; [beTextNoi(q), q.giai, ...(q.goiY || []).map(g => 'Chưa đúng rồi. ' + g), ...q.lc.filter(beCoChu).map(beGhep).filter(g => typeof g === 'string'), t.doc && t.doc.join('. '), ...(t.doc || [])].filter(Boolean).forEach(x => { if (gsCo(x)) gsLay(String(x).trim()).catch(() => {}); }); }
   if (!dungGemini() || !V.be) return; const i = V.be.i;
   ttsChuanBi([beTextNoi(t.cau[i]), t.cau[i].goiY && t.cau[i].goiY[0] && 'Chưa đúng rồi. ' + t.cau[i].goiY[0], t.doc && t.doc.join('. '), t.cau[i + 1] && beTextNoi(t.cau[i + 1])]);
 }
@@ -1132,9 +1211,11 @@ function beChon(k) {
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-bemon]'); if (m) { S.beMon = m.dataset.bemon; save(); return viewBe(); }
   const kb = e.target.closest('[data-be-kieu]'); if (kb) { CAI_GIONG.kieu = kb.dataset.beKieu; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi('Chào con! Mình cùng học thật vui nhé.'); return; }
+  if (e.target.closest('[data-be-chao]')) { beNoi('Chào ' + ROOT.current.replace(/CUTE$/, '').replace(/^AN(?=N)/, 'An ') + '! ' + loiNhanMa(ROOT.current).chinh.replace(/[^\p{L}\p{N}\s,!.?]/gu, '')); return; }
   if (e.target.closest('[data-be-thu]')) { e.preventDefault(); chonGiong(); beNoi('Chào con! Hôm nay mình cùng học thật vui nhé.'); return; }
   if (!V.be || !BT[V.be.tid] || !location.hash.startsWith('#be-')) return;
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
+  const nl = e.target.closest('[data-be-nghe-lc]'); if (nl) return beNoi(beGhep(q.lc[+nl.dataset.beNgheLc]));
   const lc = e.target.closest('[data-be-lc]'); if (lc) return beChon(+lc.dataset.beLc);
   const go = e.target.closest('[data-be-go]'); if (go) { Object.assign(b, { i: +go.dataset.beGo, sai: 0, hien: null, lan: null }); return viewBeBai(t); }
   const dg = e.target.closest('[data-be-dong]'); if (dg) return beNoi(t.doc[+dg.dataset.beDong]);
@@ -1142,6 +1223,8 @@ document.addEventListener('click', e => {
   const k = a.dataset.be;
   if (k === 'noi') beNoi(q.noi || q.de);
   if (k === 'doc-ca') beNoi(t.doc.join('. '));
+  if (k === 'nghe-giai') beNoi(q.giai || '');
+  if (k === 'nghe-goi') beNoi('Chưa đúng rồi. ' + q.goiY[Math.min(b.sai, q.goiY.length) - 1]);
   if (k === 'tiep') { if (b.i < t.cau.length - 1) Object.assign(b, { i: b.i + 1, sai: 0, hien: null, lan: null }); else b.xong = true; viewBeBai(t); scrollTo(0, 0); }
   if (k === 'lai') { V.be = null; viewBeBai(t); }
 });
@@ -1284,13 +1367,14 @@ function viewLongTieng(id, giuGhi) {
       <button class="btn ghost" data-lt="dung">⏹ Dừng</button>
     </div>
     ${g ? `<p class="small">✅ Đã gửi Má lúc ${new Date(g.luc).toLocaleString('vi-VN')}${g.saoMa ? ` · Má tặng <b>${g.saoMa} ⭐</b>` : ' · chờ Má nghe'}${g.loiMa ? ` · 💌 “${esc(g.loiMa)}”` : ''}</p>` : ''}
-    <section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu này">🔊</button></li>`).join('')}</ol>
+    <section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu tiếng Anh">🔊</button>${laBe(ROOT.current) ? ` <button class="btn sm ghost" data-lt-vi="${esc(x.vi)}" aria-label="Nghe nghĩa tiếng Việt">🇻🇳🔊</button>` : ''}</li>`).join('')}</ol>
       <p class="small muted">Mẹo: xem mẫu 1–2 lần, đọc to từng câu, rồi bấm 🎤 Lồng tiếng. Chữ hiện ra trên phụ đề là lúc con nói. Con có thể đổi giọng cho từng nhân vật thật vui nhé!</p></section></div>`;
   if (c.phim) pSanSang();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lt]'); const cau = e.target.closest('[data-lt-cau]');
   if (cau) { beNoi([['en', cau.dataset.ltCau]]); return; }
+  const lvi = e.target.closest('[data-lt-vi]'); if (lvi) { beNoi(lvi.dataset.ltVi); return; }
   if (!b || !LT) return; const k = b.dataset.lt;
   if (k === 'mau') { ltDung(); (LT.c.phim ? pSanSang() : Promise.resolve(true)).then(ok => ok && ltChay('mau')); }
   if (k === 'thu') { let s = 3; ltDung(); const pd = $('#ltPd'); const dem = () => { if (pd) pd.innerHTML = `<span class="en">🎤 ${s}…</span>`; if (s-- > 0) setTimeout(dem, 700); else ltThu(); }; dem(); }
@@ -2158,6 +2242,7 @@ function viewTeacher() {
   <section id="maStats">${statsHTML(maXem)}</section>
   ${quaMaHTML()}
   ${ltMaHTML()}
+  ${gsMaHTML()}
   ${giaoMaHTML()}
   ${anhMaHTML()}
   <details style="margin-top:18px"><summary>📥 Nhận mã kết quả thủ công (chỉ cần khi con không đăng nhập được)</summary><div>

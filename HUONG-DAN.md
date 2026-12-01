@@ -261,3 +261,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
   - Anpretty: Charlie Chaplin – The Kid (1921, hai bố con làm bữa sáng), The Gold Rush (1925, tiệc năm mới, điệu nhảy bánh mì), The Circus (1928, chia sẻ bữa ăn).
   - Chỉ chọn các đoạn vui, nhẹ nhàng; đã bỏ các phim, đoạn có cảnh đánh nhau, đáng sợ hoặc hình ảnh không phù hợp.
 - Góc bé – Thơ và truyện: thêm 20 bài (10 ca dao, đồng dao; 10 truyện cổ tích, ngụ ngôn kể lại ngắn), mỗi bài 3 câu hỏi.
+
+## Bản 1.19 — 🔊 Giọng đọc cho bé An Nhiên (01/12/2026)
+- Thêm nút 🔊 ở mọi chỗ bé cần nghe: từng đáp án có chữ, lời giải sau khi làm, gợi ý khi làm sai, lời chào ở trang chủ, nghĩa tiếng Việt trong phần lồng tiếng.
+- 🎙️ Giọng thu sẵn: Góc Má → "Giọng đọc thu sẵn cho bé" → bấm "Thu các câu còn thiếu". Trang thu giọng cô Leda (Gemini) cho khoảng 1 140 câu của Góc bé và lưu lên Firebase; từ đó bé bấm 🔊 là nghe ngay trên mọi máy. Bấm lại nhiều lần được, chỉ thu câu còn thiếu.
+  - Cần bật gói trả phí (Blaze) cho dự án Firebase: gói miễn phí của Gemini chỉ cho khoảng 10 câu mỗi ngày.
+- Máy tính Windows chưa thu xong giọng: mở trang bằng Microsoft Edge để có giọng nữ tiếng Việt Hoài My.

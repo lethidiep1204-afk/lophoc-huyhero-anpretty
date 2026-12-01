@@ -445,7 +445,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .lt-ma{display:flex;flex-direction:column;gap:10px}.lt-ma-dong{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
 .yeu-cau{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#fff6d6;border-left:5px solid #f2b705;color:#4a3b00;font-size:15px;line-height:1.55}.yeu-cau .en-yc{display:inline-block;margin-top:4px;color:#1d3f73}.yeu-cau .dich{font-size:14px;color:#6b5a1a}
 .be-yc{margin:-4px 0 10px;font-size:18px;color:var(--ink-2,#555)}
-.p-stage{background:#000}.p-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-cho{position:absolute;top:40%;left:0;right:0;text-align:center;color:#fff;font-weight:700}.p-nguon{margin:6px 0 0}.p-stage #pYt,.p-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.p-che{position:absolute;inset:0;z-index:1}.p-stage .lt-pd,.p-stage .lt-tg,.p-stage .lt-rec,.p-stage .p-cho{z-index:2}
+.p-stage{background:#000}.p-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-cho{position:absolute;top:40%;left:0;right:0;text-align:center;color:#fff;font-weight:700}.p-nguon{margin:6px 0 0}.p-stage #pYt,.p-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.p-che{position:absolute;inset:0;z-index:1}.p-cc .lt-pd{top:0;bottom:auto;padding:5px 10px}.p-cc .lt-pd .en{font-size:clamp(12px,2.4vw,16px)}.p-stage .lt-pd,.p-stage .lt-tg,.p-stage .lt-rec,.p-stage .p-cho{z-index:2}
 .be-lc-o{position:relative;display:flex}.be-lc-o>button[data-be-lc]{flex:1}
 .be-lc button.be-loa-nho,.be-loa-nho{position:absolute;top:-8px;right:-8px;min-height:0;width:38px;height:38px;padding:0;border-radius:50%;font-size:18px;line-height:1;border:2px solid var(--line);background:#fff;box-shadow:0 2px 0 var(--line)}
 .be-loa-nho.in{position:static;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:34px;height:34px;margin-left:4px}
@@ -471,7 +471,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=55938b04"></script>
+<script src="hoc-lieu.js?v=80a8f8e0"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -1276,10 +1276,10 @@ const doanCua = n => DOAN.filter(d => d.cho === (laBe(n) ? 'be' : n));
 function pLich(d) { return d.loi.map(([at, ai, en, vi], i) => { const sau = d.loi[i + 1], het = sau ? sau[0] - .3 : (d.t1 - d.t0) - .2; return { ai, en, vi, t0: at, t1: Math.max(at + 1.6, Math.min(het, at + Math.max(2.4, en.split(/\s+/).length * (d.cho === 'be' ? .8 : .55) + 1.4))) }; }); }
 function pSan(d) {
   const p = PHIM[d.phim];
-  if (p.yt) return `<div class="lt-stage p-stage" id="ltStage"><div id="pYt"></div><div class="p-che"></div>
+  if (p.yt) return `<div class="lt-stage p-stage${d.cc ? ' p-cc' : ''}" id="ltStage"><div id="pYt"></div><div class="p-che"></div>
     <div class="p-cho" id="pCho">⏳ Đang tải trailer…</div>
     <div class="lt-pd" id="ltPd"><span class="en">🎬 ${esc(d.ten)}</span><span class="vi">${esc(d.y)}</span></div><div class="lt-tg"><i id="ltTg"></i></div><div class="lt-rec" id="ltRec" hidden>🔴 Đang thu</div></div>
-    <p class="small muted p-nguon">Phim: <b>${esc(p.ten)}</b> (${p.nam}) – ${esc(p.tacGia)}. Trailer chính thức của ${esc(p.kenh)} trên <a href="${esc(p.trang)}" target="_blank" rel="noopener">YouTube</a>, phát bằng trình phát YouTube và đã tắt tiếng. Lời thoại tiếng Anh do trang tự viết cho con lồng tiếng.</p>`;
+    <p class="small muted p-nguon">Phim: <b>${esc(p.ten)}</b> (${p.nam}) – ${esc(p.tacGia)}. Trailer chính thức của ${esc(p.kenh)} trên <a href="${esc(p.trang)}" target="_blank" rel="noopener">YouTube</a>, phát bằng trình phát YouTube. ${d.cc ? 'Giọng và phụ đề tiếng Anh là của chính trailer (YouTube hiển thị).' : 'Phim đã tắt tiếng; lời thoại tiếng Anh do trang tự viết cho con lồng tiếng.'}</p>`;
   return `<div class="lt-stage p-stage" id="ltStage"><video id="pVid" muted playsinline preload="metadata" disablepictureinpicture>
       ${p.webm ? `<source src="${p.webm}" type="video/webm">` : ''}${p.mov ? `<source src="${p.mov}" type="video/mp4">` : ''}</video>
     <div class="p-cho" id="pCho">⏳ Đang tải phim…</div>
@@ -1295,8 +1295,8 @@ function ytApi() {
 }
 function pv() {
   if (!LT || !LT.c || !LT.c.phim) return null;
-  if (PHIM[LT.c.phim].yt) { const pl = LT.yt; return pl && pl.getCurrentTime ? { t: () => pl.getCurrentTime() || 0, play: () => pl.playVideo(), pause: () => pl.pauseVideo(), seek: x => pl.seekTo(x, true), het: () => pl.getPlayerState() === 0 } : null; }
-  const v = $('#pVid'); return v && { t: () => v.currentTime, play: () => v.play().catch(() => {}), pause: () => v.pause(), seek: x => { v.currentTime = x; }, het: () => v.ended };
+  if (PHIM[LT.c.phim].yt) { const pl = LT.yt; return pl && pl.getCurrentTime ? { tieng: on => { try { if (on) { pl.unMute(); pl.setVolume(100); } else pl.mute(); } catch (e) {} }, t: () => pl.getCurrentTime() || 0, play: () => pl.playVideo(), pause: () => pl.pauseVideo(), seek: x => pl.seekTo(x, true), het: () => pl.getPlayerState() === 0 } : null; }
+  const v = $('#pVid'); return v && { tieng: () => {}, t: () => v.currentTime, play: () => v.play().catch(() => {}), pause: () => v.pause(), seek: x => { v.currentTime = x; }, het: () => v.ended };
 }
 async function ytSanSang() {
   const d = LT.c, p = PHIM[d.phim], cho = $('#pCho'), loi = m => { if (cho) { cho.hidden = false; cho.textContent = m; } return false; };
@@ -1305,7 +1305,7 @@ async function ytSanSang() {
   if (!ifr || !document.body.contains(ifr)) {
     if (!$('#pYt')) return false; let hong = false;
     await new Promise(r => { LT.yt = new YT.Player('pYt', { videoId: p.yt, width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com',
-      playerVars: { start: Math.floor(d.t0), mute: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, origin: location.origin },
+      playerVars: Object.assign({ start: Math.floor(d.t0), mute: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, origin: location.origin }, d.cc ? { cc_load_policy: 1, cc_lang_pref: 'en', hl: 'en' } : {}),
       events: { onReady: () => r(), onError: () => { hong = true; r(); } } }); setTimeout(r, 20000); });
     if (hong || !LT.yt.getCurrentTime) return loi('😢 Trailer này tạm thời không xem được ở đây. Con chọn đoạn khác nhé.');
   }
@@ -1328,18 +1328,19 @@ async function vidSanSang() { // tua đến đầu đoạn, chờ đủ dữ li�
 }
 function pChay(che, xong) {
   const d = LT.c, v = pv(), lich = pLich(d), tong = d.t1 - d.t0; LT.chay = che; let daNoi = -1;
-  if (!v) return; v.seek(d.t0); v.play();
+  if (!v) return; v.tieng(d.cc && che === 'mau'); v.seek(d.t0); v.play();
+  if (d.cc) { const pd = $('#ltPd'); if (pd) pd.innerHTML = `<span class="en">${che === 'mau' ? '🔊 Giọng thật của phim – con nghe và nhìn phụ đề tiếng Anh nhé' : che === 'thu' ? '🎤 Phim đã tắt tiếng – con đọc theo phụ đề tiếng Anh!' : '▶ Đang nghe giọng lồng tiếng của con'}</span>`; }
   const khung = () => {
     const t = v.t() - d.t0, k = lich.findIndex(x => t >= x.t0 && t < x.t1);
-    const pd = $('#ltPd'); if (pd) pd.innerHTML = k >= 0 ? `<span class="ai">${esc(lich[k].ai)}${che === 'thu' ? ' · 🎤 con nói:' : ':'}</span><span class="en">${esc(lich[k].en)}</span><span class="vi">${esc(lich[k].vi)}</span>` : t < (lich[0] ? lich[0].t0 : 0) ? `<span class="en">${che === 'thu' ? '🎤 Chuẩn bị… con đọc khi chữ hiện ra nhé!' : '🎞️ ' + esc(d.ten)}</span>` : '<span class="en">…</span>';
+    const pd = $('#ltPd'); if (pd && !d.cc) pd.innerHTML = k >= 0 ? `<span class="ai">${esc(lich[k].ai)}${che === 'thu' ? ' · 🎤 con nói:' : ':'}</span><span class="en">${esc(lich[k].en)}</span><span class="vi">${esc(lich[k].vi)}</span>` : t < (lich[0] ? lich[0].t0 : 0) ? `<span class="en">${che === 'thu' ? '🎤 Chuẩn bị… con đọc khi chữ hiện ra nhé!' : '🎞️ ' + esc(d.ten)}</span>` : '<span class="en">…</span>';
     const tg = $('#ltTg'); if (tg) tg.style.width = Math.max(0, Math.min(100, t / tong * 100)) + '%';
     if (che === 'mau' && k >= 0 && k !== daNoi) { daNoi = k; beNoi([['en', lich[k].en]]); }
-    if (t < tong && LT.chay === che && !v.het()) LT.raf = requestAnimationFrame(khung); else { v.pause(); LT.chay = null; const pd2 = $('#ltPd'); if (pd2) pd2.innerHTML = '<span class="en">⭐ The end ⭐</span>'; xong && xong(); }
+    if (t < tong && LT.chay === che && !v.het()) LT.raf = requestAnimationFrame(khung); else { v.pause(); v.tieng(false); LT.chay = null; const pd2 = $('#ltPd'); if (pd2) pd2.innerHTML = '<span class="en">⭐ The end ⭐</span>'; xong && xong(); }
   };
   LT.raf = requestAnimationFrame(khung);
 }
 let LT = null; // { c, ky, raf, t0, audio, rec, ghi, url, chunks, stream }
-function ltDung() { if (!LT) return; cancelAnimationFrame(LT.raf); try { const v = pv(); if (v) v.pause(); } catch (e) {} try { LT.audio && LT.audio.pause(); } catch (e) {} try { if (LT.rec && LT.rec.state !== 'inactive') LT.rec.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} LT.chay = null; }
+function ltDung() { if (!LT) return; cancelAnimationFrame(LT.raf); try { const v = pv(); if (v) { v.pause(); v.tieng(false); } } catch (e) {} try { LT.audio && LT.audio.pause(); } catch (e) {} try { if (LT.rec && LT.rec.state !== 'inactive') LT.rec.stop(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} LT.chay = null; }
 function ltChay(che, xong) { // che: 'mau' (máy đọc mẫu) | 'thu' (con nói) | 'nghe' (nghe lại bản thu)
   if (LT.c.phim) return pChay(che, xong);
   const c = LT.c, lich = ltLich(c), tong = ltTong(c); LT.chay = che; let daNoi = -1; const bd = performance.now();
@@ -1359,7 +1360,7 @@ async function ltThu() {
   ltDung(); LT.ghi = null;
   if (LT.c.phim && !(await pSanSang())) { stream.getTracks().forEach(t => t.stop()); return; }
   const loai = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
-  const rec = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: 24000 }, loai ? { mimeType: loai } : {})), chunks = [];
+  const rec = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: ltTong(LT.c) > 100 ? 16000 : 24000 }, loai ? { mimeType: loai } : {})), chunks = [];
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
   rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: rec.mimeType || loai || 'audio/webm' }); const fr = new FileReader(); fr.onload = () => { LT.ghi = { am: fr.result, kieu: blob.type, dai: Math.round(ltTong(LT.c)) }; $('#ltRec') && ($('#ltRec').hidden = true); viewLongTieng(LT.c.id, true); toast('Xong rồi! Con bấm ▶ Nghe lại nhé. 🎉'); }; fr.readAsDataURL(blob); };
   LT.rec = rec; const r = $('#ltRec'); if (r) r.hidden = false; rec.start(); ltChay('thu', () => { setTimeout(() => { try { rec.stop(); } catch (e) {} }, 300); });
@@ -1384,8 +1385,8 @@ function viewLongTieng(id, giuGhi) {
     app.innerHTML = `<div class="wrap${laBe(n) ? ' be-wrap' : ''}"><a class="btn sm ghost" href="#trang-chu">← Trang chủ</a>
       <h1 style="margin-top:10px">🎬 Thử tài lồng tiếng</h1><p class="muted">Xem cảnh hoạt hình, rồi con làm người lồng tiếng bằng tiếng Anh. Gửi Má được <b>+1 ⭐</b>, Má nghe và thưởng thêm đến <b>5 ⭐</b>!</p>
       <div class="be-grid">${ds.map(c => { const g = ltCuaCon(n, c.id); return `<a class="be-bai card lt-the" href="#long-tieng-${c.id}"><span class="ic" aria-hidden="true">${c.nv.map(x => x[0]).join('')}</span><b>${esc(c.ten)}</b><span class="small muted">${esc(c.y)}</span><span class="be-tien">${g ? `✅ Đã gửi${g.saoMa ? ` · Má tặng ${g.saoMa} ⭐` : ' · chờ Má nghe'}` : '🎤 Chưa lồng tiếng'}</span></a>`; }).join('')}</div>
-      ${doanCua(n).some(c => PHIM[c.phim].yt) ? `<h2 style="margin-top:22px">🎬 Trailer phim hiện đại</h2><p class="muted">Đoạn ngắn trong trailer chính thức của các phim hoạt hình gia đình (Pixar, Disney, DreamWorks…). Phim đã tắt tiếng, con lồng tiếng theo lời thoại tiếng Anh trang viết sẵn.</p>
-      <div class="be-grid">${doanCua(n).filter(c => PHIM[c.phim].yt).map(c => { const g = ltCuaCon(n, c.id); return `<a class="be-bai card lt-the" href="#long-tieng-${c.id}"><span class="ic" aria-hidden="true">${c.icon || '🎬'}</span><b>${esc(c.ten)}</b><span class="small muted">${esc(PHIM[c.phim].ten)} (${PHIM[c.phim].nam})</span><span class="be-tien">${g ? `✅ Đã gửi${g.saoMa ? ` · Má tặng ${g.saoMa} ⭐` : ' · chờ Má nghe'}` : '🎤 Chưa lồng tiếng'}</span></a>`; }).join('')}</div>` : ''}
+      ${doanCua(n).some(c => PHIM[c.phim].yt) ? `<h2 style="margin-top:22px">🎬 Trailer phim hiện đại</h2><p class="muted">${laBe(n) ? 'Đoạn ngắn trong trailer chính thức của các phim hoạt hình (Pixar, Disney, DreamWorks…). Phim đã tắt tiếng, con lồng tiếng theo lời tiếng Anh ngắn trang viết sẵn.' : 'Cả trailer chính thức của các phim gia đình (Pixar, Disney, DreamWorks, Illumination…). Con nghe <b>giọng thật</b> của diễn viên với phụ đề tiếng Anh, rồi lồng tiếng lại cả trailer!'}</p>
+      <div class="be-grid">${doanCua(n).filter(c => PHIM[c.phim].yt).map(c => { const g = ltCuaCon(n, c.id); return `<a class="be-bai card lt-the" href="#long-tieng-${c.id}"><span class="ic" aria-hidden="true">${c.icon || '🎬'}</span><b>${esc(c.ten)}</b><span class="small muted">${c.cc ? `Cả trailer · ${PHIM[c.phim].nam} · ${Math.round((c.t1 - c.t0) / 60 * 10) / 10} phút` : `${esc(PHIM[c.phim].ten)} (${PHIM[c.phim].nam})`}</span><span class="be-tien">${g ? `✅ Đã gửi${g.saoMa ? ` · Má tặng ${g.saoMa} ⭐` : ' · chờ Má nghe'}` : '🎤 Chưa lồng tiếng'}</span></a>`; }).join('')}</div>` : ''}
       ${doanCua(n).some(c => !PHIM[c.phim].yt) ? `<h2 style="margin-top:22px">🎞️ Phim kinh điển</h2><p class="muted">Những bộ phim nổi tiếng thế giới ngày xưa (phim câm, đã hết bản quyền). Con xem đoạn phim rồi lồng tiếng theo lời thoại tiếng Anh.</p>
       <div class="be-grid">${doanCua(n).filter(c => !PHIM[c.phim].yt).map(c => { const g = ltCuaCon(n, c.id); return `<a class="be-bai card lt-the" href="#long-tieng-${c.id}"><span class="ic" aria-hidden="true">${c.icon || '🎞️'}</span><b>${esc(c.ten)}</b><span class="small muted">${esc(PHIM[c.phim].ten)} (${PHIM[c.phim].nam})</span><span class="be-tien">${g ? `✅ Đã gửi${g.saoMa ? ` · Má tặng ${g.saoMa} ⭐` : ' · chờ Má nghe'}` : '🎤 Chưa lồng tiếng'}</span></a>`; }).join('')}</div>` : ''}
       <p class="small muted" style="margin-top:14px">Cảnh hoạt hình do trang tự làm; phim kinh điển phát từ thư viện phim công cộng Wikimedia Commons; trailer phát bằng trình phát YouTube từ kênh chính thức của hãng phim. Bản thu của con chỉ Má và các anh chị em trong nhà (đã đăng nhập) nghe được.</p></div>`;
@@ -1405,8 +1406,10 @@ function viewLongTieng(id, giuGhi) {
       <button class="btn ghost" data-lt="dung">⏹ Dừng</button>
     </div>
     ${g ? `<p class="small">✅ Đã gửi Má lúc ${new Date(g.luc).toLocaleString('vi-VN')}${g.saoMa ? ` · Má tặng <b>${g.saoMa} ⭐</b>` : ' · chờ Má nghe'}${g.loiMa ? ` · 💌 “${esc(g.loiMa)}”` : ''}</p>` : ''}
-    <section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu tiếng Anh">🔊</button>${laBe(ROOT.current) ? ` <button class="btn sm ghost" data-lt-vi="${esc(x.vi)}" aria-label="Nghe nghĩa tiếng Việt">🇻🇳🔊</button>` : ''}</li>`).join('')}</ol>
-      <p class="small muted">Mẹo: xem mẫu 1–2 lần, đọc to từng câu, rồi bấm 🎤 Lồng tiếng. Chữ hiện ra trên phụ đề là lúc con nói. Con có thể đổi giọng cho từng nhân vật thật vui nhé!</p></section></div>`;
+    ${c.cc ? `<section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">🎬 Phim kể về</h3><p>${esc(c.y)}</p>
+      <h3>🎙️ Cách lồng tiếng</h3><ol><li>Bấm <b>▶ Xem mẫu</b>: nghe giọng thật của diễn viên, phụ đề tiếng Anh hiện ở cuối khung phim.</li><li>Xem 1–2 lần, đọc to theo phụ đề cho quen.</li><li>Bấm <b>🎤 Lồng tiếng</b>: phim tắt tiếng, phụ đề vẫn hiện – con nói theo đúng lúc nhân vật nói. Câu nào nhanh quá thì nói những từ con nghe được.</li><li>Bấm <b>▶ Nghe lại</b> rồi <b>📤 Gửi Má</b>.</li></ol>
+      <p class="small muted">Trailer dài khoảng ${Math.round(ltTong(c))} giây. Lời thoại thuộc bản quyền hãng phim nên trang không chép lại; phụ đề do YouTube hiển thị.</p></section>` : `<section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu tiếng Anh">🔊</button>${laBe(ROOT.current) ? ` <button class="btn sm ghost" data-lt-vi="${esc(x.vi)}" aria-label="Nghe nghĩa tiếng Việt">🇻🇳🔊</button>` : ''}</li>`).join('')}</ol>
+      <p class="small muted">Mẹo: xem mẫu 1–2 lần, đọc to từng câu, rồi bấm 🎤 Lồng tiếng. Chữ hiện ra trên phụ đề là lúc con nói. Con có thể đổi giọng cho từng nhân vật thật vui nhé!</p></section>`}</div>`;
   if (c.phim) pSanSang();
 }
 document.addEventListener('click', e => {

@@ -278,3 +278,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Trailer phát bằng trình phát YouTube (không sao chép phim), **tắt tiếng**, có lớp che để con không bấm sang video khác. Lời thoại tiếng Anh + nghĩa tiếng Việt do trang tự viết; bé An Nhiên câu 2–4 từ.
 - Cần có mạng để xem trailer. Nếu YouTube bị chặn, trang báo "Trailer này tạm thời không xem được".
 - Cách thêm đoạn: mở `hoc-lieu.js`, tìm `TRAILER PHIM HIỆN ĐẠI`, chép một dòng `{ id: 'ta01', … }`, đổi id, `t0`–`t1` (giây trong trailer) và lời thoại.
+
+## Phiên bản 1.22 – Trailer giọng thật cho lớp 6–7
+- **Huyhero và Anpretty**: mỗi con 20 **trailer đầy đủ** (khoảng 1,5–3,5 phút). Bấm **▶ Xem mẫu** nghe giọng thật của diễn viên, phụ đề tiếng Anh do YouTube hiện ở cuối khung phim. Khi **🎤 Lồng tiếng**, phim tắt tiếng, phụ đề vẫn hiện để con đọc theo.
+  - Huyhero: Kung Fu Panda 4, The Wild Robot, Luca, Despicable Me 4, Inside Out 2, Incredibles 2, Toy Story 4, Super Mario Bros., Minions: The Rise of Gru, Onward, Lightyear, Zootopia 2, The Bad Guys 2, Dog Man, Elio, Soul, Migration, Ice Age: Collision Course, Toy Story 5, Hoppers.
+  - Anpretty: Inside Out 2, Elemental, Encanto, Moana 2, Turning Red, Coco, Frozen II, Wish, Sing 2, Trolls Band Together, Wonka, Paddington 2, Lilo & Stitch, Inside Out, Zootopia 2, Migration, Luca, Soul, Toy Story 5, Hoppers.
+  - Trang không chép lời thoại gốc (thuộc bản quyền hãng phim); mỗi phim có 1–2 câu tiếng Việt giới thiệu nội dung.
+- **Bé An Nhiên**: giữ 20 đoạn ngắn, phim tắt tiếng, lời 2–4 từ. Đã xem lại từng khung hình và chỉnh mốc thời gian, lời cho khớp cảnh.

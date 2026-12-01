@@ -427,7 +427,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .be-doc{padding:16px 18px;margin-bottom:14px;background:light-dark(#fffaf0,#262019)}
 .be-doc p{margin:6px 0}.be-dong{all:unset;cursor:pointer;font-size:24px;line-height:1.6;border-radius:8px;padding:0 4px}.be-dong:hover,.be-dong:focus-visible{background:var(--blue-soft);outline:2px solid var(--blue)}
 .be-xong{text-align:center;padding:24px}
-.be-giong{margin-top:18px;padding:12px 16px}.be-giong summary{cursor:pointer;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.be-giong li{margin:6px 0}
+.be-giong{margin-top:18px;padding:12px 16px}.be-giong summary{cursor:pointer;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.be-giong li{margin:6px 0}.be-chon-giong{min-height:40px;border-radius:10px;border:2px solid var(--line);padding:4px 8px;font-size:16px;max-width:100%}
 @media (max-width:520px){.be-de{font-size:24px}.be-lc{grid-template-columns:1fr 1fr}.be-lc button{font-size:26px;min-height:84px}.be-hero{flex-direction:column;text-align:center}.be-kpi{justify-content:center}.be-hinh{font-size:38px}.be-hinh.chu{font-size:54px}}
 </style>
 </head>
@@ -451,7 +451,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=dfe44e25"></script>
+<script src="hoc-lieu.js?v=bdd5700a"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -942,7 +942,11 @@ const beHinh = s => String(s ?? '').split(/(\[(?:tron|vuong|tamgiac|chunhat)\])/
 const BE_MON = [['toan', '🔢', 'Toán'], ['tv', '🔤', 'Tiếng Việt'], ['doc', '📚', 'Thơ và truyện'], ['anh', '🔠', 'Tiếng Anh']];
 const beNhom = t => t.docThem ? 'doc' : t.mon;
 // Chọn giọng: tiếng Việt ưu tiên giọng NỮ (Hoài My trên Edge, Linh trên iPhone, Google tiếng Việt trên Android); tiếng Anh ưu tiên giọng nữ.
-const GIONG = { vi: null, en: null, xong: false };
+const GIONG = { vi: null, en: null, xong: false, dsVi: [] };
+// Kiểu giọng (lưu trên máy này): dễ thương = cao hơn, chậm hơn; Má đổi được ở mục 🔊 Giọng đọc.
+const KIEU_GIONG = { 'de-thuong': { ten: '🧸 Dễ thương', pitch: 1.45, rate: .78 }, 'nhe-nhang': { ten: '🌸 Nhẹ nhàng', pitch: 1.15, rate: .82 }, 'binh-thuong': { ten: '🙂 Bình thường', pitch: 1, rate: .9 } };
+const CAI_GIONG = (() => { try { return Object.assign({ kieu: 'de-thuong', vi: '' }, JSON.parse(localStorage.getItem('lophoc-giong') || '{}')); } catch (e) { return { kieu: 'de-thuong', vi: '' }; } })();
+const luuGiong = () => { try { localStorage.setItem('lophoc-giong', JSON.stringify(CAI_GIONG)); } catch (e) {} };
 function chonGiong() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices(); if (!vs.length) return;
@@ -950,7 +954,8 @@ function chonGiong() {
   const nu = /hoaimy|hoài my|hoai my|linh|female|nữ|sonia|libby|maisie|hazel|serena|kate|stephanie|martha|zira|jenny|aria|samantha|google/i, nam = /namminh|nam minh|\ban\b|male|david|mark|guy|daniel|alex|fred|ryan|thomas|george|oliver|arthur/i;
   const diem = v => (nu.test(v.name) ? 5 : 0) + (/natural|online|neural|enhanced|premium/i.test(v.name) ? 3 : 0) - (nam.test(v.name) && !/female/i.test(v.name) ? 8 : 0);
   const tot = arr => arr.sort((a, b) => diem(b) - diem(a))[0] || null;
-  GIONG.vi = tot(vs.filter(v => lg(v).startsWith('vi')));
+  GIONG.dsVi = vs.filter(v => lg(v).startsWith('vi'));
+  GIONG.vi = GIONG.dsVi.find(v => v.name === CAI_GIONG.vi) || tot(GIONG.dsVi.slice());
   GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-gb'))) || tot(vs.filter(v => lg(v).startsWith('en'))); // tiếng Anh: giọng Anh – Anh (UK)
   GIONG.xong = true;
 }
@@ -965,7 +970,7 @@ function beNoi(x) {
       const v = l === 'en' ? GIONG.en : GIONG.vi;
       if (l !== 'en' && !v) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây
       const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? (v && v.lang ? v.lang.replace('_', '-') : 'en-GB') : 'vi-VN'; if (v) u.voice = v;
-      u.rate = l === 'en' ? .8 : .82; u.pitch = 1.1; speechSynthesis.speak(u);
+      const kg = KIEU_GIONG[CAI_GIONG.kieu] || KIEU_GIONG['de-thuong']; u.rate = l === 'en' ? Math.min(kg.rate, .8) : kg.rate; u.pitch = kg.pitch; speechSynthesis.speak(u);
     });
     if (thieuVi) beThieuGiong();
   } catch (e) {}
@@ -975,7 +980,10 @@ function beThieuGiong() {
   const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
 }
 const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
-  <p class="small">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
+  <p class="small" style="margin:10px 0 6px"><b>Kiểu giọng:</b></p>
+  <div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(KIEU_GIONG).map(([k, g]) => `<button type="button" class="btn sm ${CAI_GIONG.kieu === k ? 'pri' : 'soft'}" data-be-kieu="${k}" aria-pressed="${CAI_GIONG.kieu === k}">${g.ten}</button>`).join('')}</div>
+  ${GIONG.dsVi.length > 1 ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng tiếng Việt:</b></p><select id="beChonGiong" class="be-chon-giong">${GIONG.dsVi.map(v => `<option value="${esc(v.name)}"${GIONG.vi && GIONG.vi.name === v.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</option>`).join('')}</select>` : ''}
+  <p class="small" style="margin-top:12px">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
   <ul class="small"><li><b>Máy tính Windows:</b> mở trang này bằng trình duyệt <b>Microsoft Edge</b> (có sẵn trên Windows) — Edge có giọng nữ <b>Hoài My</b> rất tự nhiên. Chrome trên Windows không có giọng tiếng Việt.</li>
   <li><b>Điện thoại Android:</b> Cài đặt → Quản lý chung (hoặc Hệ thống) → Ngôn ngữ → <b>Chuyển văn bản thành giọng nói</b> → Công cụ ưu tiên: <b>Google</b> → bấm ⚙️ → Cài đặt dữ liệu giọng nói → <b>Tiếng Việt</b> → chọn một giọng nữ.</li>
   <li><b>iPhone, iPad:</b> Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → <b>Tiếng Việt</b> → tải giọng <b>Linh</b>.</li></ul>
@@ -1033,6 +1041,7 @@ function beChon(k) {
 }
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-bemon]'); if (m) { S.beMon = m.dataset.bemon; save(); return viewBe(); }
+  const kb = e.target.closest('[data-be-kieu]'); if (kb) { CAI_GIONG.kieu = kb.dataset.beKieu; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi('Chào con! Mình cùng học thật vui nhé.'); return; }
   if (e.target.closest('[data-be-thu]')) { e.preventDefault(); chonGiong(); beNoi('Chào con! Hôm nay mình cùng học thật vui nhé.'); return; }
   if (!V.be || !BT[V.be.tid] || !location.hash.startsWith('#be-')) return;
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
@@ -1046,6 +1055,7 @@ document.addEventListener('click', e => {
   if (k === 'tiep') { if (b.i < t.cau.length - 1) Object.assign(b, { i: b.i + 1, sai: 0, hien: null, lan: null }); else b.xong = true; viewBeBai(t); scrollTo(0, 0); }
   if (k === 'lai') { V.be = null; viewBeBai(t); }
 });
+document.addEventListener('change', e => { if (e.target.id === 'beChonGiong') { CAI_GIONG.vi = e.target.value; luuGiong(); chonGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } });
 addEventListener('hashchange', () => { if (!location.hash.startsWith('#be-')) { V.be = null; try { speechSynthesis.cancel(); } catch (e) {} } });
 
 /* ---------- TRANG CHỦ ---------- */

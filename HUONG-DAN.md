@@ -272,3 +272,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Thêm Unit 5–16 (phỏng theo Tiếng Anh 1 Global Success, chờ đối chiếu SGK): mỗi unit 7 câu nghe – chọn hình, từ – hình, chữ cái đầu.
 - Thêm 6 chủ đề vui ngoài SGK: Màu sắc, Số đếm 1–10, Con vật, Gia đình, Đồ ăn, Cơ thể (mỗi chủ đề 8 câu).
 - Mục Tiếng Anh của bé có 22 bài, 162 câu; câu nào cũng có nghĩa tiếng Việt và nút 🔊.
+
+## Phiên bản 1.21 – 🎬 Trailer phim hiện đại để lồng tiếng
+- Mục **🎬 Thử tài lồng tiếng** có thêm phần **Trailer phim hiện đại**: 20 đoạn cho mỗi con (60 đoạn), lấy từ trailer chính thức trên YouTube của Pixar, Disney, DreamWorks/Universal, Sony, Illumination: Inside Out 2, The Wild Robot, Kung Fu Panda 4, Paddington in Peru, Moana 2, Elemental, Luca, Despicable Me 4, Encanto. Chỉ chọn cảnh vui, gần gũi đời sống; bỏ cảnh đánh nhau, bão tố, cảnh tối đáng sợ.
+- Trailer phát bằng trình phát YouTube (không sao chép phim), **tắt tiếng**, có lớp che để con không bấm sang video khác. Lời thoại tiếng Anh + nghĩa tiếng Việt do trang tự viết; bé An Nhiên câu 2–4 từ.
+- Cần có mạng để xem trailer. Nếu YouTube bị chặn, trang báo "Trailer này tạm thời không xem được".
+- Cách thêm đoạn: mở `hoc-lieu.js`, tìm `TRAILER PHIM HIỆN ĐẠI`, chép một dòng `{ id: 'ta01', … }`, đổi id, `t0`–`t1` (giây trong trailer) và lời thoại.

@@ -976,7 +976,7 @@ function beNoi(x) {
   } catch (e) {}
 }
 // ===== Giọng Gemini (khi máy không có giọng tiếng Việt, ví dụ Chrome trên Windows) =====
-const TTS_CFG = { model: 'gemini-3.1-flash-tts-preview', ds: { Leda: 'Leda – trẻ trung', Zephyr: 'Zephyr – trong sáng', Aoede: 'Aoede – nhẹ nhàng', Kore: 'Kore – rõ ràng' }, moiNgay: 150 };
+const TTS_CFG = { model: 'gemini-3.1-flash-tts-preview', ds: { Leda: 'Leda – trẻ trung', Zephyr: 'Zephyr – trong sáng', Aoede: 'Aoede – nhẹ nhàng', Kore: 'Kore – rõ ràng' }, moiNgay: 300 };
 const TTS_KIEU = { 'de-thuong': 'Đọc bằng giọng cô giáo mầm non dễ thương, vui tươi, chậm rãi, rõ từng chữ: ', 'nhe-nhang': 'Đọc nhẹ nhàng, ấm áp, chậm rãi: ', 'binh-thuong': 'Đọc rõ ràng, tốc độ vừa phải: ' };
 const ttsBo = new Map(); let ttsCtx = null, ttsNguon = null, ttsLan = 0;
 const ttsDb = () => new Promise(ok => { try { const r = indexedDB.open('lophoc-giong', 1); r.onupgradeneeded = () => r.result.createObjectStore('am'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } });
@@ -991,27 +991,40 @@ function ttsPhat(am) {
     ttsNguon = ttsCtx.createBufferSource(); ttsNguon.buffer = buf; ttsNguon.connect(ttsCtx.destination); ttsNguon.start();
   } catch (e) {}
 }
+const ttsDang = new Map(); // câu đang tạo (tránh tạo trùng)
+const ttsKhoa = text => { const giong = TTS_CFG.ds[CAI_GIONG.gem] ? CAI_GIONG.gem : 'Leda', kieu = TTS_KIEU[CAI_GIONG.kieu] ? CAI_GIONG.kieu : 'de-thuong'; return { giong, kieu, k: giong + '|' + kieu + '|' + text }; };
+function ttsTao(text) { // trả về âm thanh đã lưu, hoặc tạo mới (dùng chung cho đọc ngay và chuẩn bị trước)
+  const { giong, kieu, k } = ttsKhoa(text);
+  if (ttsDang.has(k)) return ttsDang.get(k);
+  const pr = (async () => {
+    let am = await ttsLay(k); if (am) return am;
+    const dk = 'lophoc-tts-' + new Date().toISOString().slice(0, 10); let n = 0; try { n = +localStorage.getItem(dk) || 0; } catch (e) {}
+    if (n >= TTS_CFG.moiNgay) throw { code: 'het-luot' };
+    try { localStorage.setItem(dk, n + 1); } catch (e) {}
+    const r = window.__LH_TTS_MOCK ? await window.__LH_TTS_MOCK(giong, TTS_KIEU[kieu] + text) : await (await napGemini()).tts(giong).generateContent(TTS_KIEU[kieu] + text);
+    const p = r.response.candidates[0].content.parts.find(x => x.inlineData); if (!p) throw new Error('khong co am thanh');
+    am = { data: p.inlineData.data, rate: +((String(p.inlineData.mimeType).match(/rate=(\d+)/) || [])[1] || 24000) };
+    ttsGhi(k, am); return am;
+  })();
+  ttsDang.set(k, pr); pr.finally(() => ttsDang.delete(k)).catch(() => {});
+  return pr;
+}
+const dungGemini = () => { if (!GIONG.xong) chonGiong(); return !GIONG.vi && coGemini() && 'speechSynthesis' in window; };
+function ttsChuanBi(ds) { // chuẩn bị trước giọng đọc cho các câu sắp nghe, lần lượt từng câu
+  if (!dungGemini()) return;
+  let c = Promise.resolve(); [...new Set(ds.filter(Boolean).map(t => String(t).trim()))].forEach(t => { c = c.then(() => ttsTao(t)).catch(() => {}); });
+}
 async function docGemini(text) {
   text = String(text || '').trim(); if (!text) return;
-  const giong = TTS_CFG.ds[CAI_GIONG.gem] ? CAI_GIONG.gem : 'Leda', kieu = TTS_KIEU[CAI_GIONG.kieu] ? CAI_GIONG.kieu : 'de-thuong', k = giong + '|' + kieu + '|' + text, lan = ++ttsLan;
+  const lan = ++ttsLan;
   try { ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume(); } catch (e) {}
-  try {
-    let am = await ttsLay(k);
-    if (!am) {
-      const dk = 'lophoc-tts-' + new Date().toISOString().slice(0, 10); let n = 0; try { n = +localStorage.getItem(dk) || 0; } catch (e) {}
-      if (n >= TTS_CFG.moiNgay) { toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); return; }
-      try { localStorage.setItem(dk, n + 1); } catch (e) {}
-      const cho = setTimeout(() => { if (lan === ttsLan) toast('🧸 Cô đang chuẩn bị đọc…'); }, 700);
-      const r = window.__LH_TTS_MOCK ? await window.__LH_TTS_MOCK(giong, TTS_KIEU[kieu] + text) : await (await napGemini()).tts(giong).generateContent(TTS_KIEU[kieu] + text);
-      clearTimeout(cho);
-      const p = r.response.candidates[0].content.parts.find(x => x.inlineData);
-      if (!p) throw new Error('khong co am thanh');
-      am = { data: p.inlineData.data, rate: +((String(p.inlineData.mimeType).match(/rate=(\d+)/) || [])[1] || 24000) };
-      ttsGhi(k, am);
-    }
-    if (lan === ttsLan) ttsPhat(am);
-  } catch (e) { if (lan === ttsLan) beThieuGiong(); }
+  const cho = setTimeout(() => { if (lan === ttsLan) toast('🧸 Cô đang chuẩn bị đọc…'); }, 600);
+  try { const am = await ttsTao(text); clearTimeout(cho); if (lan === ttsLan) ttsPhat(am); }
+  catch (e) { clearTimeout(cho); if (lan === ttsLan) { if (e && e.code === 'het-luot') toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); else beThieuGiong(); } }
 }
+// Văn bản máy sẽ đọc cho một câu hỏi (giống nút 🔊 Nghe)
+const beTextNoi = q => { const x = q.noi || q.de; return typeof x === 'string' ? x : x.map(p => p[1]).join(' '); };
+
 function beThieuGiong() {
   toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
   const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
@@ -1028,6 +1041,7 @@ const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>�
   <p class="small muted">Cài xong, Má tải lại trang. Trang tự chọn giọng nữ tiếng Việt và đọc chậm cho bé.</p></details>`;
 const beXong = t => t.cau.filter(q => S.att[q.id]?.solved).length;
 function viewBe() {
+  if (dungGemini()) { napGemini().catch(() => {}); setTimeout(() => ttsChuanBi(KHEN.map(x => x.replace(/[^\p{L}\p{N}\s,!.]/gu, '')).concat(['Không sao đâu con. Mình xem đáp án nhé.', 'Hoan hô! Con học xong bài rồi.'])), 1500); }
   const n = ROOT.current, mon = S.beMon && BE_MON.some(m => m[0] === S.beMon) ? S.beMon : 'toan', x = saoCua(S.att, n);
   const loi = loiNhanMa(n), ds = BE.filter(t => beNhom(t) === mon), gau = BE.reduce((a, t) => a + beXong(t), 0);
   app.innerHTML = `<div class="wrap be-wrap">
@@ -1067,6 +1081,11 @@ function viewBeBai(t) {
       <div class="be-fb" id="beFb" aria-live="polite">${hien === 'dung' ? `<p class="ok">🧸 ${esc(khen())}</p><p>${esc(q.giai || '')}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])}</p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
       ${hien ? `<p class="row" style="justify-content:flex-end"><button class="btn pri" data-be="tiep">${b.i < t.cau.length - 1 ? 'Câu tiếp ➜' : 'Xong bài 🎉'}</button></p>` : ''}
     </section></div>`;
+  beChuanBi(t);
+}
+function beChuanBi(t) { // chuẩn bị trước giọng đọc: câu đang làm, câu kế tiếp, bài thơ/truyện
+  if (!dungGemini() || !V.be) return; const i = V.be.i;
+  ttsChuanBi([beTextNoi(t.cau[i]), t.cau[i].goiY && t.cau[i].goiY[0] && 'Chưa đúng rồi. ' + t.cau[i].goiY[0], t.doc && t.doc.join('. '), t.cau[i + 1] && beTextNoi(t.cau[i + 1])]);
 }
 function beChon(k) {
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i]; if (b.hien) return;

@@ -267,3 +267,8 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - 🎙️ Giọng thu sẵn: Góc Má → "Giọng đọc thu sẵn cho bé" → bấm "Thu các câu còn thiếu". Trang thu giọng cô Leda (Gemini) cho khoảng 1 140 câu của Góc bé và lưu lên Firebase; từ đó bé bấm 🔊 là nghe ngay trên mọi máy. Bấm lại nhiều lần được, chỉ thu câu còn thiếu.
   - Cần bật gói trả phí (Blaze) cho dự án Firebase: gói miễn phí của Gemini chỉ cho khoảng 10 câu mỗi ngày.
 - Máy tính Windows chưa thu xong giọng: mở trang bằng Microsoft Edge để có giọng nữ tiếng Việt Hoài My.
+
+## Bản 1.20 — Tiếng Anh cho bé An Nhiên (01/12/2026)
+- Thêm Unit 5–16 (phỏng theo Tiếng Anh 1 Global Success, chờ đối chiếu SGK): mỗi unit 7 câu nghe – chọn hình, từ – hình, chữ cái đầu.
+- Thêm 6 chủ đề vui ngoài SGK: Màu sắc, Số đếm 1–10, Con vật, Gia đình, Đồ ăn, Cơ thể (mỗi chủ đề 8 câu).
+- Mục Tiếng Anh của bé có 22 bài, 162 câu; câu nào cũng có nghĩa tiếng Việt và nút 🔊.

@@ -1314,8 +1314,11 @@ async function ytSanSang() {
   await new Promise(r => { const bd = Date.now(), xem = () => { if (pl.getPlayerState() === 1 || Date.now() - bd > 15000) r(); else setTimeout(xem, 150); }; xem(); });
   pl.pauseVideo(); pl.seekTo(d.t0, true); if (cho) cho.hidden = true; return true;
 }
-async function pSanSang() { // tua đến đầu đoạn, chờ đủ dữ liệu
-  if (LT && LT.c && PHIM[LT.c.phim] && PHIM[LT.c.phim].yt) return ytSanSang();
+function pSanSang() { // gọi nhiều lần cùng lúc thì dùng chung một lần chuẩn bị
+  if (!LT) return Promise.resolve(false); const lt = LT;
+  return lt.dang || (lt.dang = (PHIM[lt.c.phim] && PHIM[lt.c.phim].yt ? ytSanSang() : vidSanSang()).finally(() => { lt.dang = null; }));
+}
+async function vidSanSang() { // tua đến đầu đoạn, chờ đủ dữ liệu
   const v = $('#pVid'); if (!v) return false; const d = LT.c, cho = $('#pCho');
   if (v.readyState < 1) await new Promise(r => { v.addEventListener('loadedmetadata', r, { once: true }); v.addEventListener('error', r, { once: true }); setTimeout(r, 20000); });
   if (v.readyState < 1) { if (cho) { cho.hidden = false; cho.textContent = '😢 Máy này chưa phát được phim. Con thử lại khi có mạng, hoặc dùng Chrome nhé.'; } return false; }

@@ -289,3 +289,12 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - 1.22.1: phụ đề tiếng Anh của trailer (giọng thật) hiện cỡ lớn hơn.
 - 1.22.2: sửa lỗi Má không nghe được bài lồng tiếng con gửi (trình duyệt chặn tiếng khi phải chờ tải phim; 10 đoạn cũ của Anpretty được giữ lại, ẩn khỏi danh sách, để Má vẫn nghe và chấm được).
 - 1.22.3: tắt phụ đề tự động của YouTube ở các đoạn đã có phụ đề riêng của trang (đoạn của bé và đoạn cũ).
+
+## Phiên bản 1.23 – Lớp 8 đủ danh mục (đợt 1 của lớp 8, 9)
+- Thêm **17 chủ đề lớp 8**, mỗi chủ đề có bài học (mục tiêu, khởi động, trọng tâm, ví dụ) và **10 câu + 10 câu tương tự** (170 câu chính, 340 câu kể cả câu tương tự):
+  - Toán 8 (tập hai): Phân thức đại số; Phương trình bậc nhất một ẩn; Hàm số bậc nhất.
+  - KHTN 8: Khối lượng riêng và áp suất; Tác dụng làm quay của lực; Điện; Nhiệt; Phản ứng hoá học; Mol và tính theo phương trình hoá học; Acid – base – muối; Cơ thể người; Sinh vật và môi trường.
+  - Tiếng Anh 8: Động từ chỉ sở thích + V-ing / to V (Unit 1); Câu đơn và câu ghép (Unit 3); Câu điều kiện loại 1 (Unit 6); Đọc hiểu bài báo ngắn; Viết đoạn văn nêu ý kiến.
+- Đối chiếu: Toán 8 tập hai và chủ điểm ngữ pháp Tiếng Anh 8 đối chiếu mục lục qua trang tra cứu; KHTN 8 và hai chủ đề kĩ năng Tiếng Anh ghi "Chờ đối chiếu SGK" (Drive chưa có sách).
+- Kiểm tra: mọi câu nhập số được giải lại độc lập; toàn bộ 5060 phép kiểm tra tự động đạt.
+- Sửa câu lớp 8: mở `hoc-lieu.js`, tìm `LỚP 8 — BỔ SUNG`.

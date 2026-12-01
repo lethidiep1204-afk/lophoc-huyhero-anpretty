@@ -443,6 +443,8 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .lt-rec{position:absolute;top:10px;right:12px;background:#d32f2f;color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:13px;animation:lt-noi .6s infinite alternate}
 .lt-loi li{margin:8px 0}.lt-loi .en{font-weight:700}
 .lt-ma{display:flex;flex-direction:column;gap:10px}.lt-ma-dong{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.yeu-cau{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#fff6d6;border-left:5px solid #f2b705;color:#4a3b00;font-size:15px;line-height:1.55}.yeu-cau .en-yc{display:inline-block;margin-top:4px;color:#1d3f73}.yeu-cau .dich{font-size:14px;color:#6b5a1a}
+.be-yc{margin:-4px 0 10px;font-size:18px;color:var(--ink-2,#555)}
 </style>
 </head>
 <body>
@@ -465,7 +467,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=bdd5700a"></script>
+<script src="hoc-lieu.js?v=f98aee16"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -498,7 +500,9 @@ function chuCaCau(q, n, N) {
   const de = String(q.de || '').replace(/<span class="note">[\s\S]*?<\/span>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
   const cho = de.split(/_{3,}|…{2,}|\.{4,}/); if (cho.length !== 2) return false;
   const truoc = N(cho[0]).split(' ').filter(Boolean), sau = N(cho[1].replace(/^\s*\([^)]*\)/, '')).split(' ').filter(Boolean);
-  return (q.chapNhan || []).some(a => { const aw = N(a); if (!aw || !n.includes(aw)) return false;
+  return (q.chapNhan || []).some(a => { const aw = N(a); if (!aw) return false;
+    for (let i = 0; i < truoc.length; i++) if (truoc.slice(i).join(' ') + ' ' + n === aw) return true; // đáp án là cả câu, con chỉ gõ phần sau chỗ trống
+    if (!n.includes(aw)) return false;
     for (let i = 0; i <= truoc.length; i++) { const X = truoc.slice(i).join(' '); for (let j = 0; j <= sau.length; j++) { const Y = sau.slice(0, j).join(' ');
       if ((X || Y) && [X, aw, Y].filter(Boolean).join(' ') === n) return true; } } return false; });
 }
@@ -1103,6 +1107,7 @@ function viewBeBai(t) {
     <section class="card ruled be-q">
       <div class="row" style="justify-content:space-between;align-items:center"><span class="badge">Câu ${b.i + 1}/${t.cau.length}</span><button class="btn soft be-loa" data-be="noi" aria-label="Nghe đọc câu hỏi">🔊 Nghe</button></div>
       <p class="be-de">${esc(q.de)}</p>
+      <p class="be-yc">👆 Con bấm chọn <b>1</b> đáp án nhé!</p>
       ${q.hinh ? `<div class="be-hinh${q.hinhChu ? ' chu' : ''}">${beHinh(q.hinh)}</div>` : ''}
       <div class="be-lc">${q.lc.map((o, k) => { const cls = hien && k === q.dapAn ? 'dung' : nutSai.has(k) ? 'sai' : ''; return `<button data-be-lc="${k}" class="${cls}${String(o).length > 9 && !/^\[/.test(o) ? ' dai' : ''}"${hien || nutSai.has(k) ? ' disabled' : ''}>${beHinh(o)}</button>`; }).join('')}</div>
       <div class="be-fb" id="beFb" aria-live="polite">${hien === 'dung' ? `<p class="ok">🧸 ${esc(khen())}</p><p>${esc(q.giai || '')}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])}</p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
@@ -1407,6 +1412,7 @@ function renderQ(t, i, tt) {
       ${maNhac ? '<span class="badge" style="background:var(--blue-soft);color:var(--blue)">📢 Má nhắc ôn câu này</span> ' : ''}${dangOn && oq && !oq.xong && oq.hen <= Date.now() ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue)">🔁 Ôn lại lần ${(oq.b || 0) + 1}/3</span>` : status(q.id) === 'ok' ? '<span class="badge ok">✓ Đã làm đúng</span>' : status(q.id) === 'bad' ? '<span class="badge bad">✗ Cần sửa</span>' : ''}</div>
     <div class="de">${q.de}</div>
     ${q.bang ? tableHTML(q.bang) : ''}
+    ${yeuCau(q, t)}
     <div class="ans">${inputHTML(q, draft)}</div>
     <div class="acts">
       <button class="btn pri" data-act="check" id="checkBtn">${q.loai === 'mo' ? 'Kiểm tra sơ bộ' : r?.tries?.some(x => !x.ok) ? 'Nộp lại' : 'Kiểm tra'}</button>
@@ -1425,10 +1431,53 @@ function renderQ(t, i, tt) {
   if (V.tutorOpen) renderTutor();
 }
 function tableHTML(b) { return `<div class="scroll"><table class="dt stack"><thead><tr>${b.tieuDe.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.dong.map(r => `<tr>${r.map((c, k) => `<td data-l="${esc(strip(b.tieuDe[k]))}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.ghiChu ? `<p class="tnote">⚑ ${esc(b.ghiChu)}</p>` : ''}`; }
+/* ---------- 📝 YÊU CẦU RÕ RÀNG CHO TỪNG CÂU (tự sinh theo dạng bài) ---------- */
+const LENH_ANH = [
+  [/^choose the correct answer/i, 'Chọn đáp án đúng'], [/^choose\b/i, 'Chọn đáp án đúng'],
+  [/^find and correct the mistake,? then write the correct sentence/i, 'Tìm lỗi sai, rồi viết lại cả câu đúng'], [/^find and correct the mistake/i, 'Tìm lỗi sai và sửa lại'],
+  [/^make a yes\/no question/i, 'Đặt câu hỏi Có/Không (Yes/No)'], [/^make the sentence negative/i, 'Chuyển câu sang thể phủ định'],
+  [/^write the correct form of the verb/i, 'Viết dạng đúng của động từ trong ngoặc'], [/^write the correct form/i, 'Viết dạng đúng của từ trong ngoặc'],
+  [/^complete with one personality adjective/i, 'Hoàn thành câu bằng 1 tính từ chỉ tính cách'], [/^complete with ([^:]+?)\s*:/i, m => `Hoàn thành câu, dùng ${m[1].replace(/\bor\b/g, 'hoặc')}`],
+  [/^complete/i, 'Hoàn thành câu'], [/^(make|write) a question for the underlined part/i, 'Đặt câu hỏi cho phần được gạch chân'],
+  [/^write a question for the answer/i, 'Đặt câu hỏi cho câu trả lời đã cho'], [/^make a question/i, 'Đặt câu hỏi'], [/^write the past form/i, 'Viết dạng quá khứ'],
+  [/^rewrite( the sentence)? so that it means the same,? beginning with the given words/i, 'Viết lại câu cho nghĩa không đổi, bắt đầu bằng các từ cho sẵn'],
+  [/^rewrite( the sentence)? so that it means the same/i, 'Viết lại câu sao cho nghĩa không đổi'], [/^rewrite,? beginning with the given words/i, 'Viết lại câu, bắt đầu bằng các từ cho sẵn'],
+  [/^rewrite the sentence with the adverb in brackets/i, 'Viết lại câu, thêm trạng từ trong ngoặc vào đúng chỗ'], [/^rewrite( the sentence)? using the possessive/i, "Viết lại câu, dùng sở hữu cách ('s)"],
+  [/^rewrite using possessive pronouns/i, 'Viết lại câu, dùng đại từ sở hữu (mine, yours, his, hers…)'], [/^rewrite/i, 'Viết lại câu'],
+  [/^combine using (\w+)/i, m => `Nối hai câu thành một, dùng từ "${m[1]}"`], [/^write a sentence with (\w+)/i, m => `Viết một câu có dùng "${m[1]}"`],
+  [/^write (?:a short paragraph|a paragraph)?\s*\(?\s*(\d+)\s*[–-]\s*(\d+)\s*words\s*\)?/i, m => `Viết đoạn văn tiếng Anh khoảng ${m[1]}–${m[2]} từ`],
+  [/^describe .*?(\d+)\s*[–-]\s*(\d+) words/i, m => `Miêu tả bằng tiếng Anh, khoảng ${m[1]}–${m[2]} từ`], [/^compare .*?(\d+)\s*[–-]\s*(\d+) words/i, m => `So sánh bằng tiếng Anh, khoảng ${m[1]}–${m[2]} từ`],
+  [/^read( the text| the paragraph)?/i, 'Đọc đoạn văn rồi trả lời'], [/^find the odd one out/i, 'Tìm từ khác nhóm'],
+  [/write one sentence/i, 'Viết một câu (bằng tiếng Anh) theo yêu cầu']
+];
+function lenhAnh(de) { const s = strip(de).replace(/\s+/g, ' ').trim(); for (const [re, vi] of LENH_ANH) { const m = s.match(re); if (m) return typeof vi === 'function' ? vi(m) : vi; } return ''; }
+const soTu = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+function yeuCau(q, t) {
+  const de = strip(q.de || ''), trong = /_{3,}|…{2,}|\.{4,}/.test(q.de || ''), anh = t && t.mon === 'anh', ds = [], en = [];
+  const them = (vi, e) => { ds.push(vi); if (e) en.push(e); };
+  if (q.loai === 'chon1') trong ? them('🔘 Bấm chọn <b>1</b> đáp án để điền vào chỗ trống.', 'Choose <b>one</b> answer to fill in the blank.') : them('🔘 Bấm chọn <b>1</b> đáp án đúng nhất, rồi bấm <b>Kiểm tra</b>.', 'Choose the <b>one</b> best answer, then press <b>Kiểm tra</b> (Check).');
+  if (q.loai === 'chonNhieu') them('☑️ Chọn <b>TẤT CẢ</b> đáp án đúng (có thể nhiều hơn 1), rồi bấm <b>Kiểm tra</b>.', 'Choose <b>ALL</b> the correct answers (there may be more than one), then press <b>Kiểm tra</b> (Check).');
+  if (q.loai === 'so') { let x = '🔢 Chỉ nhập <b>số</b>'; x += q.donVi ? `, không gõ đơn vị (${esc(q.donVi)} đã có sẵn).` : ', không ghi đơn vị.';
+    if (q.canPhanSo) x += ' Viết dạng <b>phân số</b>, ví dụ 2/3.'; else if (q.choPhanSo) x += ' Có thể viết phân số (ví dụ −1/4) hoặc số thập phân (−0,25).'; else if (!Number.isInteger(+q.dapAn)) x += ' Số thập phân dùng dấu phẩy, ví dụ 10,8.'; them(x, 'Type a <b>number</b> only.'); }
+  if (q.loai === 'chu') { const a = (q.chapNhan || [])[0] || '', n = soTu(a), goiY = trong && /_{3,}\s*\(([^)]+)\)/.test(q.de || '');
+    const truocCho = trong ? normVN(strip((q.de || '').split(/_{3,}|…{2,}|\.{4,}/)[0])).split(' ').filter(w => /[a-z0-9]/i.test(w)).slice(-3) : [];
+    const tu = n === 1 ? 'word' : 'words';
+    if (trong && n >= 4 && [1, 2, 3].some(k => truocCho.length >= k && normVN(a).startsWith(truocCho.slice(-k).join(' ') + ' '))) them('✏️ Viết <b>cả câu hoàn chỉnh</b>, bắt đầu bằng các từ cho sẵn trước chỗ trống; có dấu chấm cuối câu.', 'Write the <b>full sentence</b>, starting with the given words. End it with a full stop.');
+    else if (trong) them(`✏️ Gõ <b>từ cần điền</b> vào chỗ trống${n ? ` (khoảng <b>${n} từ</b>)` : ''}${goiY ? ', dùng dạng đúng của từ trong ngoặc' : ''}. Chép cả câu cũng được.`, `Type the <b>missing ${tu}</b>${n ? (n === 1 ? ' (just <b>1 word</b>)' : ` (about <b>${n} words</b>)`) : ''}${goiY ? ', using the correct form of the word in brackets' : ''}. You may also copy the whole sentence.`);
+    else if (n >= 4) them('✏️ Viết lại <b>cả câu hoàn chỉnh</b>: viết hoa chữ đầu câu, có dấu chấm (hoặc dấu chấm hỏi) cuối câu.', 'Write the <b>full sentence</b>: start with a capital letter and end with a full stop (or a question mark).');
+    else them(`✏️ Gõ câu trả lời ngắn${n ? ` (khoảng <b>${n} từ</b>)` : ''}.`, `Type a short answer${n ? ` (about <b>${n} ${tu}</b>)` : ''}.`);
+    if (q.nhieuCachDung) them('💡 Câu này có nhiều cách viết đúng, con viết một cách là được.', 'There is more than one correct answer. Write one of them.'); }
+  if (q.loai === 'mo') { const m = de.match(/(\d+)\s*[–-]\s*(\d+)\s*(từ|words)/i);
+    anh ? them(`📄 Viết bằng <b>tiếng Anh</b>${m ? `, khoảng <b>${m[1]}–${m[2]} từ</b>` : ''}; viết đủ ý đề hỏi, kiểm tra chính tả trước khi nộp.`, `Write in <b>English</b>${m ? `, about <b>${m[1]}–${m[2]} words</b>` : ''}. Answer every part of the task and check your spelling before you submit.`)
+      : t && t.mon === 'toan' ? them('📄 Trình bày <b>lời giải từng bước</b> (viết phép tính, giải thích), cuối cùng ghi <b>kết luận</b>.') : them(`📄 Trả lời <b>đủ ý</b>${m ? `, khoảng ${m[1]}–${m[2]} từ` : ''}, giải thích ngắn gọn bằng lời của con.`); }
+  if (!ds.length) return '';
+  const l = anh ? lenhAnh(q.de) : '';
+  return `<div class="yeu-cau" role="note"><b>📝 Yêu cầu:</b> ${ds.join(' ')}${anh && en.length ? `<br><span class="en-yc" lang="en"><b>📝 Task:</b> ${en.join(' ')}</span>` : ''}${l ? `<br><span class="dich">🔤 Lệnh đề nghĩa là: <i>${esc(l)}</i></span>` : ''}</div>`;
+}
 function inputHTML(q, d) {
   if (q.loai === 'so') return `<label class="f" for="inp">Đáp án của em</label><div class="in"><input type="text" id="inp" inputmode="text" autocomplete="off" spellcheck="false" value="${esc(d)}" placeholder="${q.choPhanSo ? 'Ví dụ: -1/4 hoặc -0,25' : 'Ví dụ: 12 hoặc 10,8'}">${q.donVi ? `<span class="unit">${esc(q.donVi)}</span>` : ''}</div>${q.choPhanSo ? '<span class="note">Có thể gõ phân số dạng a/b; số thập phân dùng dấu phẩy hoặc dấu chấm.</span>' : ''}`;
   if (q.loai === 'chon1') return `<div class="opts" role="radiogroup">${q.phuongAn.map((o, k) => `<label class="opt" data-k="${k}"><input type="radio" name="opt" value="${k}" ${String(d) === String(k) ? 'checked' : ''}><span class="k">${'ABCDE'[k]}.</span><span>${o.t}<span class="why"></span></span></label>`).join('')}</div>`;
-  if (q.loai === 'chonNhieu') return `<p class="note" style="margin-top:0">☑ Câu này có thể có <b>nhiều</b> đáp án đúng.</p><div class="opts">${q.phuongAn.map((o, k) => `<label class="opt" data-k="${k}"><input type="checkbox" name="opt" value="${k}" ${(d || []).map(String).includes(String(k)) ? 'checked' : ''}><span class="k">${'ABCDE'[k]}.</span><span>${o.t}<span class="why"></span></span></label>`).join('')}</div>`;
+  if (q.loai === 'chonNhieu') return `<div class="opts">${q.phuongAn.map((o, k) => `<label class="opt" data-k="${k}"><input type="checkbox" name="opt" value="${k}" ${(d || []).map(String).includes(String(k)) ? 'checked' : ''}><span class="k">${'ABCDE'[k]}.</span><span>${o.t}<span class="why"></span></span></label>`).join('')}</div>`;
   if (q.loai === 'chu') return `<label class="f" for="inp">Câu trả lời của em</label><textarea id="inp" rows="2" spellcheck="false" style="min-height:56px">${esc(d)}</textarea>`;
   if (q.loai === 'mo') return `<label class="f" for="inp">Bài viết của em</label><textarea id="inp" rows="7">${esc(d.main || '')}</textarea><div class="wc" id="wc">${countWords(d.main || '')} từ</div>${q.oPhu ? `<label class="f" for="inp2" style="margin-top:10px">${esc(q.oPhu.nhan)}</label><textarea id="inp2" rows="2" style="min-height:64px" placeholder="${esc(q.oPhu.goiY || '')}">${esc(d.phu || '')}</textarea>` : ''}`;
   return '';

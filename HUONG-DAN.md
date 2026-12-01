@@ -244,3 +244,12 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Má vào **Góc Má → 🎬 Bài lồng tiếng của các con**: bấm ▶ Nghe, rồi bấm 1–5 ⭐ để thưởng thêm.
 - Cần đăng nhập mới gửi được; bản thu chỉ người trong nhà đã đăng nhập nghe được.
 - Sửa lỗi chấm: câu điền từ, nếu con chép lại cả câu có điền đúng từ (ví dụ "My town is noisier than Anpretty's village.") thì được tính đúng.
+
+## Bản 1.17 — 📝 Yêu cầu rõ ràng cho từng câu + rà soát đáp án (01/12/2026)
+- Mọi câu luyện tập có khung vàng "📝 Yêu cầu" ngay trên ô trả lời, nói rõ cách làm theo dạng bài: chọn 1 đáp án / chọn tất cả đáp án đúng / chỉ nhập số / gõ từ cần điền (khoảng mấy từ) / viết cả câu hoàn chỉnh / bài tự luận.
+- Câu tiếng Anh: thêm dòng "📝 Task" (yêu cầu bằng tiếng Anh) và dòng "🔤 Lệnh đề nghĩa là…" dịch lệnh đề sang tiếng Việt.
+- Góc bé: thêm dòng "👆 Con bấm chọn 1 đáp án nhé!".
+- Câu viết lại bắt đầu bằng từ cho sẵn: con gõ cả câu hay chỉ gõ phần còn lại đều được tính đúng.
+- Rà soát toàn bộ 1 596 câu (kể cả câu tương tự và bài mẫu tự luận). Đã sửa:
+  - Bài ca dao "Con mèo mà trèo cây cau" (góc bé): "đi chợ đường xa", "giỗ cha chú mèo"; đáp án câu 3 là "Đi chợ đường xa".
+  - Câu TA7B-02-TT: bỏ phương án "brought" (cũng hợp nghĩa), thêm gợi ý (buy) để chỉ còn một đáp án đúng.

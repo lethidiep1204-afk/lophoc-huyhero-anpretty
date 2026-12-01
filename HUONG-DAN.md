@@ -298,3 +298,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Đối chiếu: Toán 8 tập hai và chủ điểm ngữ pháp Tiếng Anh 8 đối chiếu mục lục qua trang tra cứu; KHTN 8 và hai chủ đề kĩ năng Tiếng Anh ghi "Chờ đối chiếu SGK" (Drive chưa có sách).
 - Kiểm tra: mọi câu nhập số được giải lại độc lập; toàn bộ 5060 phép kiểm tra tự động đạt.
 - Sửa câu lớp 8: mở `hoc-lieu.js`, tìm `LỚP 8 — BỔ SUNG`.
+
+## Phiên bản 1.24 – Lớp 9 đủ danh mục (đợt 2)
+- Thêm **16 chủ đề lớp 9**, mỗi chủ đề có bài học và **10 câu + 10 câu tương tự** (160 câu chính, 320 câu kể cả câu tương tự):
+  - Toán 9: Phương trình và hệ hai phương trình bậc nhất hai ẩn; Bất phương trình bậc nhất một ẩn; Căn bậc hai và căn bậc ba; Hàm số y = ax² và phương trình bậc hai một ẩn.
+  - KHTN 9: Năng lượng cơ học; Ánh sáng: khúc xạ và thấu kính; Điện; Kim loại; Hợp chất hữu cơ và hydrocarbon; Di truyền; Tiến hoá.
+  - Tiếng Anh 9: Câu bị động (Unit 11); Câu tường thuật (Unit 3, 7); Mệnh đề quan hệ (Unit 9, 10); Đọc hiểu văn bản dài; Viết thư / bài luận ngắn.
+- Đối chiếu: tên bài Toán 9 và chủ điểm ngữ pháp Tiếng Anh 9 đối chiếu mục lục qua trang tra cứu; KHTN 9 và hai chủ đề kĩ năng Tiếng Anh ghi "Chờ đối chiếu SGK".
+- Kiểm tra: mọi câu nhập số lớp 9 được giải lại độc lập; toàn bộ 6000 phép kiểm tra tự động đạt.

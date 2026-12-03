@@ -306,3 +306,8 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
   - Tiếng Anh 9: Câu bị động (Unit 11); Câu tường thuật (Unit 3, 7); Mệnh đề quan hệ (Unit 9, 10); Đọc hiểu văn bản dài; Viết thư / bài luận ngắn.
 - Đối chiếu: tên bài Toán 9 và chủ điểm ngữ pháp Tiếng Anh 9 đối chiếu mục lục qua trang tra cứu; KHTN 9 và hai chủ đề kĩ năng Tiếng Anh ghi "Chờ đối chiếu SGK".
 - Kiểm tra: mọi câu nhập số lớp 9 được giải lại độc lập; toàn bộ 6000 phép kiểm tra tự động đạt.
+
+## Phiên bản 1.24.1 – Thu giọng đọc thơ, truyện cho bé An Nhiên
+- Góc Má → mục **🎙️ Giọng đọc thu sẵn cho bé** có thêm nút **📖 Thu thơ, truyện của bé trước**: chỉ thu 139 đoạn (110 câu thơ, truyện + 29 bài đọc liền cả bài), giọng nữ Gemini "Leda", kiểu dễ thương.
+- Thu xong, bé bấm **🔊 Nghe cả bài** hoặc bấm từng câu là nghe giọng thu sẵn trên mọi máy (không còn giọng nam máy móc).
+- Gói Gemini miễn phí chỉ thu được khoảng 10 đoạn mỗi ngày; muốn thu một lần cho xong, Má bật gói trả phí Blaze của Firebase rồi bấm nút. Bấm lại nhiều lần được, chỉ thu đoạn còn thiếu.

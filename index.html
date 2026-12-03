@@ -1068,7 +1068,7 @@ const gsMa = text => { const s = 'Leda|de-thuong|' + text; let a = 0x811c9dc5, b
 const gsDungDuoc = () => (!CAI_GIONG.gem || CAI_GIONG.gem === 'Leda') && (!CAI_GIONG.kieu || CAI_GIONG.kieu === 'de-thuong');
 async function gsNapDs() { // danh sách câu đã thu (một tài liệu nhỏ)
   if (GS.ds) return GS.ds; if (!CLOUD.fb) return null;
-  if (!GS.dang) GS.dang = (async () => { try { const { F, db } = CLOUD.fb; const d = await F.getDoc(F.doc(db, 'giong', '_ds')); GS.ds = new Set(d.exists() ? (d.data().ma || []) : []); } catch (e) { GS.ds = null; } GS.dang = null; return GS.ds; })();
+  if (!GS.dang) GS.dang = (async () => { try { const { F, db } = CLOUD.fb; const d = await F.getDoc(F.doc(db, 'giong', '_ds')); GS.ds = new Set(d.exists() ? (d.data().ma || []) : []); } catch (e) { GS.ds = null; } GS.dang = null; try { const g = document.getElementById('gsTinh'); if (g && GS.ds) { const dt = gsDemTho(); g.innerHTML = `Đã thu <b>${GS.ds.size}</b> câu; riêng thơ, truyện: <b>${dt.co}/${dt.tong}</b> đoạn.`; } } catch (e) {} return GS.ds; })();
   return GS.dang;
 }
 const gsCo = text => !!(GS.ds && gsDungDuoc() && GS.ds.has(gsMa(String(text).trim())));
@@ -1097,11 +1097,13 @@ function gsDanhSach() {
   [...CANH_LT, ...DOAN].filter(c => c.cho === 'be').forEach(c => c.loi.forEach(l => them(c.phim ? l[3] : l[2])));
   return [...ds];
 }
+// Riêng thơ, truyện của bé: từng câu + cả bài (thu trước)
+function gsDanhSachTho() { const ds = new Set(); BE.forEach(t => { if (t.doc) { t.doc.forEach(x => { x = String(x).trim(); if (x) ds.add(x); }); ds.add(t.doc.join('. ').trim()); } }); return [...ds]; }
 // Má bấm để thu sẵn (chạy tiếp được nhiều lần, chỉ thu câu còn thiếu)
-async function gsThu(bao) {
+async function gsThu(bao, chiTho) {
   if (CLOUD.vaiTro !== 'me') { toast('Má cần đăng nhập để thu giọng.'); return; }
   const { F, db } = CLOUD.fb; await gsNapDs(); GS.ds ??= new Set();
-  const can = gsDanhSach().filter(t => !GS.ds.has(gsMa(t))); let xong = 0, loi = 0, dung = false; GS.dungThu = () => { dung = true; };
+  const can = (chiTho ? gsDanhSachTho() : gsDanhSach()).filter(t => !GS.ds.has(gsMa(t))); let xong = 0, loi = 0, dung = false; GS.dungThu = () => { dung = true; };
   bao(`Còn ${can.length} câu cần thu…`);
   for (const t of can) {
     if (dung) break;
@@ -1118,16 +1120,17 @@ async function gsThu(bao) {
   try { await F.setDoc(F.doc(db, 'giong', '_ds'), { ma: [...GS.ds], luc: Date.now() }); } catch (e) {}
   return { xong, loi, con: can.length - xong };
 }
-window.__gs = { gsMa: t => gsMa(t), gsNen: (a, r) => gsNen(a, r), gsDanhSach: () => gsDanhSach() };
+window.__gs = { gsMa: t => gsMa(t), gsNen: (a, r) => gsNen(a, r), gsDanhSach: () => gsDanhSach(), gsDanhSachTho: () => gsDanhSachTho() };
+const gsDemTho = () => { const ds = gsDanhSachTho(); return { co: GS.ds ? ds.filter(t => GS.ds.has(gsMa(t))).length : 0, tong: ds.length }; };
 const gsMaHTML = () => `<section class="card ruled" id="gsMa" style="margin-top:18px"><h2>🎙️ Giọng đọc thu sẵn cho bé</h2>
   <p class="small">Thu sẵn giọng cô Leda (Gemini) cho mọi câu ở Góc của bé, lưu lên Firebase. Bé bấm 🔊 là nghe ngay, máy nào cũng như nhau. Cần bật gói trả phí Gemini (gói miễn phí chỉ khoảng 10 câu/ngày).</p>
-  <p class="small" id="gsTinh">${GS.ds ? `Đã thu <b>${GS.ds.size}</b> câu.` : 'Đang xem đã thu bao nhiêu câu…'}</p>
-  <p class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-gs="thu">🎙️ Thu các câu còn thiếu</button><button class="btn ghost" data-gs="dung">⏹ Dừng</button></p></section>`;
+  <p class="small" id="gsTinh">${GS.ds ? `Đã thu <b>${GS.ds.size}</b> câu; riêng thơ, truyện: <b>${gsDemTho().co}/${gsDemTho().tong}</b> đoạn.` : 'Đang xem đã thu bao nhiêu câu…'}</p>
+  <p class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-gs="tho">📖 Thu thơ, truyện của bé trước</button><button class="btn soft" data-gs="thu">🎙️ Thu các câu còn thiếu</button><button class="btn ghost" data-gs="dung">⏹ Dừng</button></p></section>`;
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-gs]'); if (!b) return;
   if (b.dataset.gs === 'dung') { GS.dungThu && GS.dungThu(); return; }
   const tinh = $('#gsTinh'), bao = s => { if (tinh) tinh.textContent = s; }; b.disabled = true;
-  try { const r = await gsThu(bao); if (r) bao(`Xong lượt này: thu thêm ${r.xong} câu, còn ${r.con} câu, lỗi ${r.loi}. Tổng đã thu: ${GS.ds.size} câu.`); } finally { b.disabled = false; }
+  try { const r = await gsThu(bao, b.dataset.gs === 'tho'); if (r) { const d = gsDemTho(); bao(`Xong lượt này: thu thêm ${r.xong} câu, còn ${r.con} câu, lỗi ${r.loi}. Tổng đã thu: ${GS.ds.size} câu; thơ, truyện: ${d.co}/${d.tong} đoạn.`); } } finally { b.disabled = false; }
 });
 // Văn bản máy sẽ đọc cho một câu hỏi (giống nút 🔊 Nghe)
 const beCoChu = o => /\s/.test(String(o).trim()) && !/^\[/.test(String(o)) && /\p{L}/u.test(String(o));

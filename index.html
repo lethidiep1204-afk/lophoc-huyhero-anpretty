@@ -149,6 +149,9 @@ details>div{padding-bottom:12px}
 .lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:14px}
 .lv button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.de-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;margin:10px 0;position:sticky;top:6px;z-index:5}
+.de-diem{text-align:center;padding:18px}.de-diem .big{font-size:56px;font-weight:800;margin:0;color:var(--m)}.de-diem .big small{font-size:22px;color:var(--muted)}
+.de-luat{margin:0 0 12px;padding-left:20px}.de-luat li{margin:4px 0}
 .dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
 .dots button.cur{border-color:var(--m);color:var(--m)}
 .dots button.d-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
@@ -883,6 +886,7 @@ function route() {
   if (h === 'long-tieng') return viewLongTieng();
   if (h.startsWith('long-tieng-')) return viewLongTieng(h.slice(11));
   if (h.startsWith('bai-') && T[h.slice(4)] && !BT[h.slice(4)]) return viewTopic(T[h.slice(4)]);
+  if (h.startsWith('de-') && DE[h]) return viewDe(DE[h]);
   if (h === 'on-loi') { $('[data-nav=review]').setAttribute('aria-current', 'page'); return viewReview(); }
   if (h === 'sao') { $('[data-nav=sao]').setAttribute('aria-current', 'page'); return viewSao(); }
   if (h === 'giao-vien') { $('[data-nav=teacher]').setAttribute('aria-current', 'page'); return viewTeacher(); }
@@ -953,6 +957,7 @@ function statsHTML(n) {
   </div>
   <p class="small muted">Dữ liệu: ${imp && imp.mang ? `kết quả trên mạng của ${esc(n)}, cập nhật lúc ${fmtTime(imp.xuat)}` : `tiến độ của ${esc(n)} trên máy này${imp ? ` + kết quả nhập từ máy khác (xuất lúc ${fmtTime(imp.xuat)})` : ''}`}.</p>
   ${tuLuanHTML(att)}
+  ${deMaHTML(att)}
   <h3>Những vấn đề nên ôn luyện thêm cho con</h3>
   <ul class="recs">${recsFor(n, st).map(r => `<li class="${r.good ? 'good' : ''}">${r.t}</li>`).join('')}</ul>
   ${loi.length ? `<h3>Lỗi con hay mắc</h3>${loi.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${Math.round(v.n / maxL * 100)}%"></i></span><span class="n">${v.n}</span></div>`).join('')}` : ''}
@@ -1638,6 +1643,7 @@ function viewHome() {
       if (x.id && T[x.id]) { const t = T[x.id], d = topicDone(t); return `<a class="topic" href="#bai-${t.id}"><span class="row"><span class="badge">Chủ đề mẫu</span>${srcBadge(t)}</span><b>${esc(t.ten)}</b>${x.sgk ? `<span class="small muted">${esc(x.sgk)}</span>` : ''}<span class="meter" aria-hidden="true"><i style="width:${d / t.cauHoi.length * 100}%"></i></span><span class="small muted">Đã làm đúng ${d}/${t.cauHoi.length} câu</span></a>`; }
       return `<div class="topic draft"><span class="badge plain">Đang biên soạn</span><b>${esc(x.ten)}</b>${x.sgk ? `<span class="small">${esc(x.sgk)}</span>` : ''}</div>`;
     }).join('')}</div>`).join('') || '<p class="muted">Chưa có chủ đề.</p>'}
+    ${['toan', 'khtn'].includes(S.mon) ? deTheHTML(S.lop, S.mon) : ''}
     <p class="note">Chủ đề có ghi số bài, số trang đã được đối chiếu với mục lục SGK (lớp 7, 8) hoặc sách giáo viên — SGV (lớp 6). Các chủ đề còn lại là tên dự kiến theo mạch nội dung, chưa đối chiếu.</p>
   </section>
   <details style="margin-top:24px"><summary>📤 Gửi mã kết quả cho Má (chỉ cần khi không đăng nhập được)</summary><div>
@@ -2092,6 +2098,123 @@ function viewReview() {
 }
 app.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (!a) return; const [tid, i, tt] = a.dataset.open.split('|'); S.pos[tid] = { i: +i, tt: tt === '1' }; S.tab[tid] = 'luyen'; save(); });
 
+/* ---------- ĐỀ ÔN TẬP THEO CHƯƠNG (05/12/2026) ----------
+   Mỗi chương SGK một đề 12 câu, bốc ngẫu nhiên mỗi lần làm: 6 cơ bản, 4 vận dụng, 2 nâng cao (lấy đều các chủ đề trong chương).
+   Có đồng hồ (gợi ý 20 phút, không ép nộp); nộp cả đề rồi mới chấm (thang 10).
+   Kết quả lưu vào sổ tiến độ với mã "de|<đề>|<thời điểm>" nên tự gửi cho Má; câu sai được hẹn ôn ở mục Ôn lỗi; từ 8 điểm được cộng sao. */
+const DE_CHUONG = [
+  [6, 'toan', 'Chương I', ['toan6-so-tu-nhien']], [6, 'toan', 'Chương II', ['toan6-chia-het']], [6, 'toan', 'Chương III', ['toan6-so-nguyen']], [6, 'toan', 'Chương VI', ['toan6-phan-so']], [6, 'toan', 'Chương VII', ['toan6-so-thap-phan']],
+  [6, 'khtn', 'Chương I', ['kh6-mo-dau']], [6, 'khtn', 'Chương II', ['hh6-the-chat', 'hh6-oxygen-khong-khi']], [6, 'khtn', 'Chương III', ['hh6-vat-lieu']], [6, 'khtn', 'Chương IV', ['hh6-hon-hop']], [6, 'khtn', 'Chương V', ['sh6-te-bao']],
+  [6, 'khtn', 'Chương VI', ['sh6-co-the']], [6, 'khtn', 'Chương VII', ['sh6-da-dang-song']], [6, 'khtn', 'Chương VIII', ['vl6-luc']], [6, 'khtn', 'Chương IX', ['vl6-nang-luong']], [6, 'khtn', 'Chương X', ['vl6-trai-dat-bau-troi']],
+  [7, 'toan', 'Chương I', ['toan7-so-huu-ti']], [7, 'toan', 'Chương II', ['toan7-so-thuc']], [7, 'toan', 'Chương VI', ['toan7-ti-le-thuc']], [7, 'toan', 'Chương VII', ['toan7-da-thuc']],
+  [7, 'khtn', 'Chương I', ['hh7-nguyen-tu', 'hh7-bang-tuan-hoan']], [7, 'khtn', 'Chương II', ['hh7-phan-tu']], [7, 'khtn', 'Chương III', ['vl7-toc-do', 'vl7-do-thi']], [7, 'khtn', 'Chương IV', ['vl7-am-thanh']], [7, 'khtn', 'Chương V', ['vl7-anh-sang']],
+  [7, 'khtn', 'Chương VI', ['vl7-tu']], [7, 'khtn', 'Chương VII', ['sh7-quang-hop', 'sh7-ho-hap', 'sh7-nuoc-dinh-duong']], [7, 'khtn', 'Chương VIII', ['sh7-cam-ung']], [7, 'khtn', 'Chương IX', ['sh7-sinh-truong']], [7, 'khtn', 'Chương X', ['sh7-sinh-san']],
+  [8, 'toan', 'Chương I', ['toan8-da-thuc']], [8, 'toan', 'Chương II', ['toan8-hang-dang-thuc']], [8, 'toan', 'Chương VI', ['toan8-phan-thuc']], [8, 'toan', 'Chương VII', ['toan8-phuong-trinh', 'toan8-ham-so']],
+  [8, 'khtn', 'Chương 1', ['hh8-phan-ung', 'hh8-mol']], [8, 'khtn', 'Chương 2', ['hh8-acid-base']], [8, 'khtn', 'Chương 3', ['vl8-ap-suat']], [8, 'khtn', 'Chương 4', ['vl8-moment']], [8, 'khtn', 'Chương 5', ['vl8-dien']],
+  [8, 'khtn', 'Chương 6', ['vl8-nhiet']], [8, 'khtn', 'Chương 7', ['sh8-co-the']], [8, 'khtn', 'Chương 8', ['sh8-moi-truong']],
+  [9, 'toan', 'Chương I', ['toan9-he-phuong-trinh']], [9, 'toan', 'Chương II', ['toan9-bat-phuong-trinh']], [9, 'toan', 'Chương III', ['toan9-can-bac-hai']], [9, 'toan', 'Chương VI', ['toan9-bac-hai']],
+  [9, 'khtn', 'Chương 1', ['vl9-co-nang']], [9, 'khtn', 'Chương 2', ['vl9-anh-sang']], [9, 'khtn', 'Chương 3–4', ['vl9-dien']], [9, 'khtn', 'Chương 6', ['hh9-kim-loai']], [9, 'khtn', 'Chương 7–8', ['hh9-huu-co']],
+  [9, 'khtn', 'Chương 11–13', ['sh9-di-truyen']], [9, 'khtn', 'Chương 14', ['sh9-tien-hoa']]
+];
+const DE = {}, DE_DS = [];
+DE_CHUONG.forEach(([lop, mon, ch, ids]) => { const tids = ids.filter(id => T[id]); if (!tids.length) return;
+  const id = 'de-' + lop + mon + '-' + ch.replace(/^Chương\s*/, '').replace(/[^0-9A-Za-z]+/g, '-').toLowerCase();
+  DE[id] = { id, lop, mon, ch, tids, ten: tids.map(t => T[t].ten).join(' · ') }; DE_DS.push(DE[id]); });
+const DE_CO_CAU = { 'co-ban': 6, 'van-dung': 4, 'nang-cao': 2 }, DE_PHUT = 20;
+const deDung = q => q && ['so', 'chon1', 'chonNhieu', 'chu'].includes(q.loai) && DE_CO_CAU[q.muc] && !q.dot;
+const tronDs = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function deBoc(d) {
+  const kho = {}; d.tids.forEach(tid => T[tid].cauHoi.filter(deDung).forEach(q => ((kho[q.muc] ??= {})[tid] ??= []).push(q)));
+  Object.values(kho).forEach(o => Object.keys(o).forEach(k => { o[k] = tronDs(o[k]); }));
+  const chon = [];
+  const lay = (muc, n) => { const o = kho[muc] || {}, ks = tronDs(Object.keys(o)); while (n > 0 && ks.some(k => o[k].length)) for (const k of ks) { if (n <= 0) break; const q = o[k].pop(); if (q) { chon.push(q); n--; } } return n; };
+  let thieu = 0; Object.entries(DE_CO_CAU).forEach(([m, n]) => { thieu += lay(m, n); });
+  ['van-dung', 'co-ban', 'nang-cao'].forEach(m => { if (thieu > 0) thieu = lay(m, thieu); });
+  return chon.map(q => (q.tuongTu && deDung(q.tuongTu) && Math.random() < .5 ? q.tuongTu : q).id);
+}
+const deKqCua = (att, did) => Object.entries(att || {}).filter(([k, r]) => k.startsWith('de|') && r.de && (!did || r.de.id === did)).map(([k, r]) => r.de).sort((a, b) => b.t - a.t);
+const diemVN = x => String(Math.round(x * 10) / 10).replace('.', ',');
+const gioVN = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const deTrong = (q, a) => a == null || a === '' || (Array.isArray(a) && !a.length);
+function deDapAn(q) {
+  if (q.loai === 'so') return String(q.dapAn).replace('.', ',') + (q.donVi ? ' ' + q.donVi : '');
+  if (q.loai === 'chon1' || q.loai === 'chonNhieu') return q.phuongAn.map((o, k) => o.dung ? 'ABCDE'[k] + '. ' + strip(o.t) : '').filter(Boolean).join('; ');
+  if (q.loai === 'chu') return (q.chapNhan || [])[0] || '';
+  return '';
+}
+function deTheHTML(lop, mon) {
+  const ds = DE_DS.filter(d => d.lop === lop && d.mon === mon); if (!ds.length) return '';
+  return `<h3 class="group-h">📝 Đề ôn chương <span class="small muted">— 12 câu, bốc ngẫu nhiên mỗi lần, chấm điểm 10</span></h3><div class="tlist">${ds.map(d => { const kq = deKqCua(S.att, d.id), tot = kq.length ? Math.max(...kq.map(x => x.diem)) : null, dang = S.deLam && S.deLam[d.id] && !S.deLam[d.id].kq;
+    return `<a class="topic de-the" href="#${d.id}"><span class="row"><span class="badge">${esc(d.ch)}</span>${dang ? '<span class="badge wait">Đang làm dở</span>' : ''}${tot != null ? `<span class="badge ok">Cao nhất ${diemVN(tot)} điểm</span>` : ''}</span><b>${esc(d.ten)}</b><span class="small muted">${kq.length ? `Đã làm ${kq.length} lần · lần gần nhất ${diemVN(kq[0].diem)} điểm` : 'Chưa làm lần nào'}</span></a>`; }).join('')}</div>`;
+}
+function viewDe(d) {
+  V.q = null; V.de = d.id; S.deLam ??= {};
+  const L = S.deLam[d.id], cu = deKqCua(S.att, d.id);
+  const dau = `<p class="small"><a href="#trang-chu" data-de-ve="${d.lop}|${d.mon}">← Về Lớp ${d.lop} · ${esc(D.mon[d.mon].ten)}</a></p><p class="washi">📝 Đề ôn chương · Lớp ${d.lop} · ${esc(D.mon[d.mon].ten)}</p><h1>${esc(d.ch)}: ${esc(d.ten)}</h1>`;
+  if (!L) { app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
+    <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề có <b>12 câu</b> lấy ngẫu nhiên từ các chủ đề của chương: 6 câu cơ bản, 4 câu vận dụng, 2 câu nâng cao. Mỗi lần làm là một đề mới.</li><li>Thời gian gợi ý: <b>${DE_PHUT} phút</b>. Đồng hồ chỉ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>Trong lúc làm <b>không có gợi ý, không chấm từng câu</b>. Con làm xong cả đề rồi bấm <b>Nộp bài</b> để xem điểm và lời giải.</li><li>Điểm được gửi cho Má. Câu sai sẽ được hẹn ôn lại ở mục 🔁 Ôn lỗi. Đạt từ <b>8 điểm</b> được cộng ⭐ (mỗi đề, mỗi ngày tính một lần).</li></ul>
+    <button class="btn pri" data-de="batDau">▶ Bắt đầu làm đề</button></div>
+    ${cu.length ? `<h2 style="margin-top:22px">Các lần con đã làm</h2><div class="card" style="padding:6px 16px">${cu.slice(0, 8).map(x => `<div class="giao-li"><span>${fmtTime(x.t)} · đúng ${x.dung}/${x.tong} câu · ${gioVN(x.giay)}</span><b class="tay">${diemVN(x.diem)} điểm</b></div>`).join('')}</div>` : ''}</div>`; return; }
+  if (L.kq) return deKetQua(d, L, dau);
+  const i = Math.min(L.i || 0, L.qs.length - 1), x = ALLQ[L.qs[i]];
+  if (!x) { delete S.deLam[d.id]; save(); return viewDe(d); }
+  const q = x.q, daLam = L.qs.filter(id => !deTrong(ALLQ[id] && ALLQ[id].q, L.ans[id])).length;
+  app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
+  <div class="de-top card"><span>⏱ <b id="deGio">${gioVN((Date.now() - L.t0) / 1000)}</b> / ${DE_PHUT}:00</span><span>Đã làm <b>${daLam}/${L.qs.length}</b> câu</span><button class="btn sm pri" data-de="nop">📤 Nộp bài</button></div>
+  <div id="deCanh" role="status"></div>
+  <div class="dots" aria-label="Các câu trong đề">${L.qs.map((id, k) => `<button data-de-go="${k}" class="${k === i ? 'cur ' : ''}${deTrong(ALLQ[id] && ALLQ[id].q, L.ans[id]) ? '' : 'd-ok'}" aria-label="Câu ${k + 1}${deTrong(ALLQ[id] && ALLQ[id].q, L.ans[id]) ? ', chưa làm' : ', đã làm'}">${k + 1}</button>`).join('')}</div>
+  <article class="q" id="deCard"><div class="qh"><span class="n">Câu ${i + 1}/${L.qs.length}</span><span class="badge">${MUC_ICON[q.muc]} ${MUC[q.muc]}</span><span class="badge plain">${esc(x.t.ten)}</span></div>
+    <div class="de">${q.de}</div>${q.bang ? tableHTML(q.bang) : ''}
+    <p class="small muted">${q.loai === 'chonNhieu' ? '☑️ Chọn TẤT CẢ đáp án đúng.' : q.loai === 'chon1' ? '🔘 Chọn 1 đáp án đúng nhất.' : q.loai === 'so' ? '🔢 Chỉ nhập số' + (q.donVi ? ' (đơn vị ' + esc(q.donVi) + ' đã có sẵn)' : '') + '; số thập phân dùng dấu phẩy.' : '✏️ Gõ câu trả lời ngắn.'} Câu trả lời được lưu ngay, con có thể quay lại sửa trước khi nộp.</p>
+    <div class="de-ans">${inputHTML(q, L.ans[q.id] ?? (q.loai === 'chonNhieu' ? [] : ''))}</div></article>
+  <div class="qnav"><button class="btn" data-de-go="${i - 1}" ${i <= 0 ? 'disabled' : ''}>← Câu trước</button>${i < L.qs.length - 1 ? `<button class="btn pri" data-de-go="${i + 1}">Câu tiếp →</button>` : '<button class="btn pri" data-de="nop">📤 Nộp bài</button>'}</div></div>`;
+}
+function deLuu() { const d = DE[V.de], L = d && S.deLam && S.deLam[d.id]; if (!L || L.kq) return; const id = L.qs[Math.min(L.i || 0, L.qs.length - 1)], x = ALLQ[id]; if (!x || !$('.de-ans')) return; L.ans[id] = readAns(x.q); saveSoon(); }
+function deNop(d, chacChan) {
+  const L = S.deLam[d.id]; deLuu();
+  const trong = L.qs.filter(id => deTrong(ALLQ[id].q, L.ans[id])).length;
+  if (trong && !chacChan) { const c = $('#deCanh'); if (c) c.innerHTML = `<div class="card ruled" style="padding:12px 16px;margin:8px 0;border-color:var(--bad)">Còn <b>${trong}</b> câu con chưa làm. Con quay lại làm, hoặc <button class="btn sm" data-de="nopLuon">Vẫn nộp bài</button></div>`; c && c.scrollIntoView({ block: 'center' }); return; }
+  const truoc = saoCua(S.att, ROOT.current), t = Date.now(), giay = Math.round((t - L.t0) / 1000);
+  const ct = L.qs.map(id => { const q = ALLQ[id].q, a = L.ans[id]; let g = deTrong(q, a) ? { dung: false, boTrong: true } : grade(q, a); if (g.hopLe === false) g = { dung: false, boTrong: true }; return { id, a: a ?? '', dung: !!g.dung, boTrong: !!g.boTrong, g }; });
+  const dung = ct.filter(c => c.dung).length, diem = Math.round(dung / ct.length * 100) / 10;
+  ct.filter(c => !c.dung).forEach(c => { const q = ALLQ[c.id].q; record(q, c.a, c.boTrong ? { dung: false, loi: { nhan: 'Bỏ trống trong đề ôn chương' } } : c.g); const r = att(q.id); if (!r.on || r.on.xong || r.on.hen > dauNgay() + NGAY) r.on = { b: 0, hen: dauNgay() + NGAY }; });
+  const kq = { id: d.id, ten: d.ch + ': ' + d.ten, lop: d.lop, mon: d.mon, diem, dung, tong: ct.length, giay, t, sai: ct.filter(c => !c.dung).map(c => c.id) };
+  S.att['de|' + d.id + '|' + t] = { de: kq, tries: [{ t, ok: diem >= 8 }] };
+  L.kq = kq; L.ct = ct.map(({ id, dung, boTrong }) => ({ id, dung, boTrong })); save();
+  const sau = saoCua(S.att, ROOT.current); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, `🎉 Đề ôn chương được ${diemVN(diem)} điểm!`), 300);
+  viewDe(d); scrollTo(0, 0);
+}
+function deKetQua(d, L, dau) {
+  const k = L.kq, ct = L.ct || [];
+  const loiKhen = k.diem >= 9 ? 'Xuất sắc! Con nắm chương này rất chắc.' : k.diem >= 8 ? 'Giỏi lắm! Con được cộng sao rồi đó.' : k.diem >= 6.5 ? 'Khá tốt! Con xem lại các câu sai rồi làm đề mới nhé.' : k.diem >= 5 ? 'Con đã nắm phần cơ bản. Ôn lại các câu sai rồi thử đề mới nha.' : 'Con mở lại các chủ đề của chương, ôn kiến thức rồi làm lại đề nhé. Má tin con!';
+  app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
+  <div class="card ruled de-diem"><p class="big">${diemVN(k.diem)}<small>/10</small></p><p>Đúng <b>${k.dung}/${k.tong}</b> câu · làm trong <b>${gioVN(k.giay)}</b>${k.giay > DE_PHUT * 60 ? ' (quá thời gian gợi ý)' : ''}</p><p>${loiKhen} ${stkOf(ROOT.current)[0]}</p>
+  <div class="row" style="justify-content:center"><button class="btn pri" data-de="moi">🔄 Làm đề mới</button><a class="btn soft" href="#on-loi">🔁 Ôn lỗi</a></div></div>
+  <h2 style="margin-top:22px">Xem lại từng câu</h2><div class="rv">${ct.map((c, n) => { const x = ALLQ[c.id]; if (!x) return ''; const q = x.q, a = L.ans[c.id];
+    return `<div class="card item m-${d.mon}"><div class="row"><span class="badge ${c.dung ? 'ok' : 'bad'}">Câu ${n + 1} · ${c.dung ? '✓ Đúng' : c.boTrong ? '— Bỏ trống' : '✗ Sai'}</span><span class="badge plain">${esc(x.t.ten)} · ${MUC[q.muc]}</span></div>
+    <div class="de" style="margin-top:8px">${q.de}</div>${q.bang ? tableHTML(q.bang) : ''}
+    <div class="cols"><div><b>Con trả lời</b>${c.boTrong ? '<span class="muted">(bỏ trống)</span>' : esc(ansText(q, a))}${q.loai === 'so' && q.donVi && !c.boTrong ? ' ' + esc(q.donVi) : ''}</div><div><b>Đáp án đúng</b>${esc(deDapAn(q))}</div></div>
+    ${c.dung ? '' : `<details style="margin-top:6px"><summary>📖 Xem lời giải</summary><div class="box">${q.loiGiai || q.viSaoDung || ''}</div></details><a class="btn sm" href="#bai-${x.t.id}" data-open="${x.t.id}|${x.i}|${x.tt ? 1 : 0}" style="margin-top:6px">Mở câu này trong chủ đề</a>`}</div>`; }).join('')}</div></div>`;
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-de],[data-de-go],[data-de-ve]'); if (!b) return;
+  if (b.dataset.deVe) { const [l, m] = b.dataset.deVe.split('|'); S.lop = +l; S.mon = m; save(); return; }
+  const d = DE[V.de]; if (!d) return; S.deLam ??= {};
+  if (b.dataset.deGo != null) { deLuu(); const L = S.deLam[d.id]; if (!L) return; L.i = Math.max(0, Math.min(L.qs.length - 1, +b.dataset.deGo)); save(); viewDe(d); $('#deCard')?.scrollIntoView({ block: 'start' }); return; }
+  const k = b.dataset.de;
+  if (k === 'batDau' || k === 'moi') { S.deLam[d.id] = { qs: deBoc(d), ans: {}, t0: Date.now(), i: 0 }; save(); viewDe(d); scrollTo(0, 0); }
+  if (k === 'nop') deNop(d, false);
+  if (k === 'nopLuon') deNop(d, true);
+});
+app.addEventListener('input', e => { if (e.target.closest('.de-ans')) deLuu(); });
+app.addEventListener('change', e => { if (e.target.closest('.de-ans')) deLuu(); });
+setInterval(() => { const el = $('#deGio'), d = DE[V.de], L = d && S.deLam && S.deLam[d.id]; if (!el || !L || L.kq) return; const s = (Date.now() - L.t0) / 1000; el.textContent = gioVN(s); el.style.color = s > DE_PHUT * 60 ? 'var(--bad)' : ''; }, 1000);
+window.__de = { DE_DS, deBoc, deMaHTML: a => deMaHTML(a), ALLQ, saoCua: (a, n) => saoCua(a, n), get S() { return S; }, get ten() { return ROOT.current; } }; // cho kiểm thử tự động
+function deMaHTML(att) {
+  const ds = deKqCua(att).slice(0, 15); if (!ds.length) return '';
+  return `<h3>📝 Đề ôn chương con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">Lớp ${x.lop} · ${esc(D.mon[x.mon] ? D.mon[x.mon].ten : x.mon)} · ${esc(x.ten)}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.dung}/${x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 /* ---------- GIÁO VIÊN ---------- */
 function inventory() {
   return TOPICS.map(t => {
@@ -2282,7 +2405,7 @@ async function luuAnh(n, dataUrl) {
 /* ---------- THƯỞNG SAO, HUY HIỆU, QUÀ ĐỔI SAO ----------
    Sao được TÍNH LẠI từ kết quả làm bài (không lưu riêng), nên con không tự cộng được; mỗi câu chỉ tính một lần.
    Quà (qua) do Má đặt; con xin đổi (doiQua, trạng thái "cho"); Má đồng ý/từ chối. */
-const SAO_LUAT = [['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
+const SAO_LUAT = [['+5⭐', 'Đề ôn chương đạt từ 8 điểm (10 điểm: +10⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
 function saoCua(att, n) {
   const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0, thucTe: 0, tuLuan: 0, thuThach: 0, thang: 0, dung: 0, xongMon: 0 };
   const okT = r => { const k = (r.tries || []).find(x => x.ok); return k ? k.t || 0 : 0; };
@@ -2311,6 +2434,9 @@ function saoCua(att, n) {
     if (g.loai === 'on-loi' && tienDoGiao(g, att || {}).xong) { const ts = (g.ids || []).filter(id => ALLQ[id]).map(id => Math.min(...((att[id] || {}).tries || []).filter(x => x.ok && (x.t || 0) >= (g.tao || 0)).map(x => x.t || 0))); xong = Math.max(...ts); }
     if (xong && (!g.han || xong <= g.han)) { ds.push({ s: 5, t: xong }); st.giaoXong++; }
   });
+  { // Đề ôn chương: từ 8 điểm +5 ⭐, 10 điểm +10 ⭐ — mỗi đề, mỗi ngày tính lần cao nhất
+    const tot = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || !(r.de.diem >= 8)) return; const kk = r.de.id + '|' + dauNgay(r.de.t); if (!tot[kk] || r.de.diem > tot[kk].diem) tot[kk] = r.de; });
+    st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; }); }
   // Lồng tiếng: gửi bài +1 ⭐, Má thưởng thêm 1–5 ⭐
   st.longTieng = 0; (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { st.longTieng++; ds.push({ s: 1, t: x.tao || x.luc || 0 }); if (+x.saoMa > 0) ds.push({ s: Math.min(5, +x.saoMa), t: x.chamLuc || x.luc || 0 }); });
   const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;

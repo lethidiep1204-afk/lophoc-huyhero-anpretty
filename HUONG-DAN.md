@@ -359,3 +359,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
   - Vị trí: trên – dưới, trái – phải, trước – sau, ở giữa.
   - Ôn tập học kì 1.
 - Theo các chủ đề 3, 4, 5 của SGK Toán 1 Kết nối tri thức tập một (tên chủ đề đối chiếu qua vietjack.com). Môn Toán của bé nay có 16 bài, 121 câu.
+
+## Bản 1.31 — 05/12/2026: đề ôn tập theo chương
+- Ở trang chủ, khi chọn lớp 6–9 và môn Toán hoặc KHTN, cuối danh sách chủ đề có thêm mục **📝 Đề ôn chương**: 52 đề, mỗi chương SGK một đề.
+- Mỗi lần làm, máy bốc ngẫu nhiên 12 câu từ các chủ đề của chương: 6 câu cơ bản, 4 câu vận dụng, 2 câu nâng cao. Hai câu "gốc" và "luyện lại" của cùng một bài không vào chung một đề.
+- Có đồng hồ (gợi ý 20 phút), quá giờ vẫn làm tiếp được. Trong lúc làm không có gợi ý, không chấm từng câu. Câu trả lời được lưu ngay, tắt máy mở lại vẫn còn.
+- Nộp bài: chấm thang điểm 10, hiện đáp án đúng và lời giải từng câu. Nếu còn câu bỏ trống, máy nhắc một lần trước khi nộp.
+- Kết quả: điểm, số câu đúng, thời gian làm tự gửi cho Má (Góc Má → bảng "Đề ôn chương con đã làm"). Câu sai hoặc bỏ trống được hẹn ôn ở mục 🔁 Ôn lỗi. Đạt từ 8 điểm được +5 ⭐, 10 điểm được +10 ⭐ (mỗi đề, mỗi ngày tính một lần).
+- Đề chỉ dùng câu chấm được tự động (nhập số, chọn đáp án, điền từ); câu tự luận và câu thang leo không đưa vào đề.

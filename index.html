@@ -474,7 +474,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=e857c6b7"></script>
+<script src="hoc-lieu.js?v=abd518d3"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -824,7 +824,7 @@ function diffIdx(raw, q) {
 function showWork(raw, idx) { return toks(raw).map((w, i) => (idx || []).includes(i) ? `<mark>${esc(w)}</mark>` : esc(w)).join(''); }
 function ansText(q, a) {
   if (a == null) return '';
-  if (q.loai === 'be') return q.lc && q.lc[+a] != null ? String(q.lc[+a]).replace(/^\[(\w+)\]$/, (m, h) => ({ tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật' })[h] || h) : '';
+  if (q.loai === 'be') return q.lc && q.lc[+a] != null ? String(q.lc[+a]).replace(/^\[(\w+)\]$/, (m, h) => ({ tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hopcn: 'khối hộp chữ nhật' })[h] || h) : '';
   if (q.loai === 'chon1') return q.phuongAn[+a] ? strip(q.phuongAn[+a].t) : '';
   if (q.loai === 'chonNhieu') return (a || []).map(i => strip(q.phuongAn[i]?.t)).join('; ');
   if (q.loai === 'mo') return (a.main || '').slice(0, 160) + ((a.main || '').length > 160 ? '…' : '');
@@ -975,9 +975,11 @@ const HINH = { // hình phẳng vẽ bằng SVG (Toán 1)
   tron: '<svg viewBox="0 0 80 80" width="70" height="70" aria-label="hình tròn"><circle cx="40" cy="40" r="32" fill="#f7a8c4" stroke="#c2185b" stroke-width="3"/></svg>',
   vuong: '<svg viewBox="0 0 80 80" width="70" height="70" aria-label="hình vuông"><rect x="10" y="10" width="60" height="60" fill="#a8d8f7" stroke="#1565c0" stroke-width="3"/></svg>',
   tamgiac: '<svg viewBox="0 0 80 80" width="70" height="70" aria-label="hình tam giác"><polygon points="40,8 74,70 6,70" fill="#ffe08a" stroke="#e08a00" stroke-width="3"/></svg>',
-  chunhat: '<svg viewBox="0 0 100 80" width="90" height="70" aria-label="hình chữ nhật"><rect x="6" y="20" width="88" height="44" fill="#b9e6b0" stroke="#2e7d32" stroke-width="3"/></svg>'
+  chunhat: '<svg viewBox="0 0 100 80" width="90" height="70" aria-label="hình chữ nhật"><rect x="6" y="20" width="88" height="44" fill="#b9e6b0" stroke="#2e7d32" stroke-width="3"/></svg>',
+  lapphuong: '<svg viewBox="0 0 80 80" width="70" height="70" aria-label="khối lập phương"><polygon points="10,26 26,10 70,10 54,26" fill="#ffd3a8" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/><polygon points="54,26 70,10 70,54 54,70" fill="#f4a261" stroke="#e65100" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="26" width="44" height="44" fill="#ffb877" stroke="#e65100" stroke-width="3"/></svg>',
+  hopcn: '<svg viewBox="0 0 110 80" width="96" height="70" aria-label="khối hộp chữ nhật"><polygon points="8,36 24,20 102,20 86,36" fill="#cfe8ff" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/><polygon points="86,36 102,20 102,54 86,70" fill="#7fb8ec" stroke="#1565c0" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="36" width="78" height="34" fill="#a8d0f7" stroke="#1565c0" stroke-width="3"/></svg>'
 };
-const beHinh = s => String(s ?? '').split(/(\[(?:tron|vuong|tamgiac|chunhat)\])/).map(p => { const m = p.match(/^\[(\w+)\]$/); return m ? HINH[m[1]] : esc(p); }).join('');
+const beHinh = s => String(s ?? '').split(/(\[(?:tron|vuong|tamgiac|chunhat|lapphuong|hopcn)\])/).map(p => { const m = p.match(/^\[(\w+)\]$/); return m ? HINH[m[1]] : esc(p); }).join('');
 const BE_MON = [['toan', '🔢', 'Toán'], ['tv', '🔤', 'Tiếng Việt'], ['doc', '📚', 'Thơ và truyện'], ['anh', '🔠', 'Tiếng Anh'], ['trung', '🀄', 'Tiếng Trung']];
 const beNhom = t => t.docThem ? 'doc' : t.mon;
 // Chọn giọng: tiếng Việt ưu tiên giọng NỮ (Hoài My trên Edge, Linh trên iPhone, Google tiếng Việt trên Android); tiếng Anh ưu tiên giọng nữ.

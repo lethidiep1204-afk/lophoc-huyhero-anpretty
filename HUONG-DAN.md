@@ -351,3 +351,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Dòng "SGK" của các chủ đề KHTN 9 và Toán 9 (căn thức, phương trình bậc hai) đã ghi rõ chương, số bài theo mục lục SGK Kết nối tri thức (KHTN 9: 51 bài, 14 chương).
 - Câu về ảnh qua thấu kính chỉ dùng cách vẽ tia và tam giác đồng dạng như SGK, không dùng công thức thấu kính.
 - Kiểm thử tự động: 10 207 phép, không lỗi. Câu mới vẫn ghi "bản nháp, chưa được giáo viên duyệt".
+
+## Bản 1.30 — 05/12/2026: bé Nhiên thêm 4 bài Toán học kì 1
+- Thêm 4 bài (mỗi bài 8 câu, có tranh, nút 🔊 nghe, gợi ý), xếp ngay sau bài "Phép trừ trong phạm vi 10":
+  - Bảng cộng, bảng trừ trong phạm vi 10 (điền số còn thiếu, so sánh kết quả với số).
+  - Khối lập phương, khối hộp chữ nhật (có hình vẽ khối).
+  - Vị trí: trên – dưới, trái – phải, trước – sau, ở giữa.
+  - Ôn tập học kì 1.
+- Theo các chủ đề 3, 4, 5 của SGK Toán 1 Kết nối tri thức tập một (tên chủ đề đối chiếu qua vietjack.com). Môn Toán của bé nay có 16 bài, 121 câu.

@@ -322,3 +322,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Câu mới nối tiếp sau câu cũ; bài làm, sao, tiến độ cũ giữ nguyên.
 - Đáp án mọi câu nhập số được giải lại độc lập và kiểm thử tự động (6989/6989 phép kiểm tra đạt). Giáo viên chưa duyệt.
 - Mã nguồn dễ đọc của phần thêm: thư mục ma-nguon (tệp them6-*.part.js).
+
+## Bản 1.26 — 05/12/2026: môn Tiếng Trung
+- Huyhero, Anpretty: môn mới "Tiếng Trung" (hiện ở mọi lớp 6–9), 12 chủ đề: HSK 1 (6 chủ đề) và HSK 2 (6 chủ đề). Mỗi chủ đề có bảng từ vựng (chữ Hán, pinyin, nghĩa, nút 🔊), mẫu câu, ngữ pháp, 10 câu + 10 câu tương tự (240 câu).
+- Bé Nhiên: mục "🀄 Tiếng Trung" trong Góc của bé, 8 bài (số đếm, gia đình, màu sắc, con vật, hoa quả, cơ thể, ăn uống), 48 câu. Học bằng hình và nghe; giọng đọc, lời khen chỉ bằng tiếng Trung.
+- Giọng đọc: ưu tiên giọng phổ thông tự nhiên có sẵn trên máy (Xiaoxiao, Google 普通话…); máy không có thì dùng giọng thu sẵn, rồi tới Gemini (lời nhắc yêu cầu đọc chuẩn phổ thông, ngữ điệu bản xứ). Góc Má có nút "🀄 Thu tiếng Trung" (384 câu).
+- Sửa lỗi: trên điện thoại, đáp án chữ dài ở Góc bé (ví dụ "🐘 elephant") bị ẩn — nay đã hiện.
+- Từ vựng, ngữ pháp chọn theo HSK 3.0 cấp 1–2, chờ đối chiếu danh mục chính thức; giáo viên chưa duyệt.

@@ -344,3 +344,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Dòng "SGK" của 9 chủ đề KHTN 8 đã ghi rõ chương và số bài theo mục lục SGK KHTN 8 Kết nối tri thức (47 bài, 8 chương).
 - Thể tích khí dùng điều kiện chuẩn 25 °C, 1 bar (24,79 L/mol) đúng như SGK mới.
 - Đáp án mọi câu tính số được giải lại độc lập và kiểm thử tự động (9472 phép thử, không lỗi). Câu mới vẫn ghi "bản nháp, chưa được giáo viên duyệt" để Má xem lại.
+
+## Bản 1.29 — 05/12/2026: lớp 9 thêm bài tập Toán, KHTN
+- **Toán 9** (4 chủ đề: hệ phương trình, bất phương trình, căn thức, phương trình bậc hai): mỗi chủ đề thêm 10 câu (mã T9A…T9D -21 đến -30), mỗi câu có câu tương tự. Số bài ghi theo SGK Toán 9 Kết nối tri thức (Bài 1–10, 18–21), đối chiếu qua vietjack.com, loigiaihay.com.
+- **KHTN 9** (7 chủ đề): mỗi chủ đề thêm 10 câu (mã K9A…K9G -21 đến -30): năng lượng cơ học, ánh sáng – thấu kính, điện và cảm ứng điện từ, kim loại, hợp chất hữu cơ (kể cả ethylic alcohol, acetic acid), di truyền, tiến hoá.
+- Dòng "SGK" của các chủ đề KHTN 9 và Toán 9 (căn thức, phương trình bậc hai) đã ghi rõ chương, số bài theo mục lục SGK Kết nối tri thức (KHTN 9: 51 bài, 14 chương).
+- Câu về ảnh qua thấu kính chỉ dùng cách vẽ tia và tam giác đồng dạng như SGK, không dùng công thức thấu kính.
+- Kiểm thử tự động: 10 207 phép, không lỗi. Câu mới vẫn ghi "bản nháp, chưa được giáo viên duyệt".

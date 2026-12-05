@@ -445,6 +445,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .lt-ma{display:flex;flex-direction:column;gap:10px}.lt-ma-dong{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
 .yeu-cau{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#fff6d6;border-left:5px solid #f2b705;color:#4a3b00;font-size:15px;line-height:1.55}.yeu-cau .en-yc{display:inline-block;margin-top:4px;color:#1d3f73}.yeu-cau .dich{font-size:14px;color:#6b5a1a}
 .be-yc{margin:-4px 0 10px;font-size:18px;color:var(--ink-2,#555)}
+.be-vi{display:block;font-size:15px;font-weight:400;color:var(--ink-2,#666);margin:-6px 0 8px}.be-fb .be-vi,.be-yc .be-vi{display:inline;margin:0}
 .p-stage{background:#000}.p-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.p-cho{position:absolute;top:40%;left:0;right:0;text-align:center;color:#fff;font-weight:700}.p-nguon{margin:6px 0 0}.p-stage #pYt,.p-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.p-che{position:absolute;inset:0;z-index:1}.p-cc .lt-pd{top:0;bottom:auto;padding:5px 10px}.p-cc .lt-pd .en{font-size:clamp(12px,2.4vw,16px)}.p-stage .lt-pd,.p-stage .lt-tg,.p-stage .lt-rec,.p-stage .p-cho{z-index:2}
 .be-lc-o{position:relative;display:flex}.be-lc-o>button[data-be-lc]{flex:1}
 .be-lc button.be-loa-nho,.be-loa-nho{position:absolute;top:-8px;right:-8px;min-height:0;width:38px;height:38px;padding:0;border-radius:50%;font-size:18px;line-height:1;border:2px solid var(--line);background:#fff;box-shadow:0 2px 0 var(--line)}
@@ -1090,6 +1091,7 @@ function gsDanhSach() {
   const ds = new Set(), them = t => { t = String(t || '').trim(); if (t && /\p{L}/u.test(t)) ds.add(t); };
   BE.forEach(t => {
     if (t.doc) { t.doc.forEach(them); them(t.doc.join('. ')); }
+    if (laAnhBe(t)) return; // bài Tiếng Anh: đọc bằng giọng tiếng Anh có sẵn, không cần thu
     t.cau.forEach(q => { const x = q.noi || q.de; if (typeof x === 'string' || x.some(p => p[0] !== 'en')) them(beTextNoi(q)); (q.goiY || []).forEach(g => them('Chưa đúng rồi. ' + g)); them(q.giai); q.lc.forEach(o => { if (beCoChu(o)) { const g = beGhep(o); if (typeof g === 'string') them(g); } }); });
   });
   KHEN.forEach(x => them(x.replace(/[^\p{L}\p{N}\s,!.]/gu, '')));
@@ -1136,6 +1138,47 @@ document.addEventListener('click', async e => {
 const beCoChu = o => /\s/.test(String(o).trim()) && !/^\[/.test(String(o)) && /\p{L}/u.test(String(o));
 const beGhep = o => { const t = String(o).replace(/[^\p{L}\p{N}\s,!.?'’]/gu, ' ').replace(/\s+/g, ' ').trim(); return /^[A-Za-z0-9\s,!.?'’]+$/.test(t) ? [['en', t]] : t; };
 const beTextNoi = q => { const x = q.noi || q.de; return typeof x === 'string' ? x : x.map(p => p[1]).join(' '); };
+// ===== Bài Tiếng Anh của bé: giọng đọc chỉ dùng tiếng Anh (chữ trên màn hình: tiếng Anh + nghĩa Việt nhỏ) =====
+const laAnhBe = t => !!t && t.mon === 'anh';
+const KHEN_EN = [['Great job!', 'Giỏi quá!'], ['Well done!', 'Con làm tốt lắm!'], ['Excellent!', 'Tuyệt vời!'], ['Super!', 'Siêu quá!'], ['You got it!', 'Con làm đúng rồi!'], ['Hooray! Good work!', 'Hoan hô! Con làm tốt lắm!']];
+const khenEn = () => KHEN_EN[Math.floor(Math.random() * KHEN_EN.length)];
+const EN_LOI = { thuLai: ['Try again!', 'Con thử lại nhé!'], dapAn: ["That's okay. Let's look at the answer.", 'Không sao đâu con. Mình xem đáp án nhé.'], xong: ['Hooray! You finished the lesson!', 'Hoan hô! Con học xong bài rồi.'], chon: ['Choose one answer.', 'Con bấm chọn 1 đáp án nhé!'] };
+const enSach = s => String(s || '').replace(/[“”"]/g, '').replace(/[^\p{L}\p{N}\s,!.?'’:]/gu, ' ').replace(/\s+/g, ' ').trim();
+const beNoiEn = s => { s = enSach(s); if (s) beNoi([['en', s]]); };
+const viNho = s => s ? ` <span class="be-vi">(${esc(s)})</span>` : '';
+function enTu(q) {
+  const n = Array.isArray(q.noi) ? q.noi.filter(p => p[0] === 'en').map(p => p[1]).join(' ').trim() : ''; if (n) return n;
+  const m = String(q.giai || '').match(/“([A-Za-z][A-Za-z !']*)”/); return m ? m[1].replace(/!$/, '') : '';
+}
+const EN_HOI = { 'B1A1-01': 'What do you say when you meet a friend?', 'B1A1-08': 'What do you say when you leave?', 'B1A4-07': 'Which animal starts with the letter D?' };
+function enHoi(q) { // { hien: chữ trên màn hình, noi: giọng đọc }
+  const d = q.de, w = (d.match(/“([^”]*)”/) || [])[1] || '';
+  if (EN_HOI[q.id]) return { hien: EN_HOI[q.id], noi: EN_HOI[q.id] };
+  if (/^Listen and choose/.test(d)) return { hien: 'Listen and choose.', noi: 'Listen and choose. ' + enTu(q) };
+  if (/là hình nào/.test(d)) return { hien: `Which picture is “${w}”?`, noi: `Which picture is ${w}?` };
+  if (/bắt đầu bằng chữ nào/.test(d)) return { hien: `What letter does “${w}” start with?`, noi: `What letter does ${w} start with?` };
+  if (/^Chữ nào có trong cả/.test(d)) { const ws = [...d.matchAll(/“([^”]*)”/g)].map(m => m[1]); return { hien: `Which letter is in “${ws[0]}” and “${ws[1]}”?`, noi: `Which letter is in ${ws[0]} and ${ws[1]}?` }; }
+  if (/^Con bấm vào/.test(d)) return { hien: 'Listen and tap the right word.', noi: 'Listen and tap. ' + enTu(q) };
+  return null;
+}
+const EN_GOI = [[/^Con bấm 🔊 nghe lại thật kĩ/, 'Listen again carefully.'], [/^Con bấm 🔊 nghe đọc từ này/, 'Tap the speaker and listen to the word.'], [/^Con nhớ lại tranh/, 'Remember the pictures in the lesson.'], [/^Con nghe âm đầu tiên/, 'Listen to the first sound.'], [/^Con nhìn chữ cái đầu tiên/, 'Look at the first letter.'], [/^Câu chào khi mới gặp/, 'We say it when we meet.'], [/^Câu nói lúc ra về/, 'We say it when we leave.'], [/^Con nhìn chữ ở giữa/, 'Look at the middle letter of each word.'], [/^Con đọc tên tiếng Anh của từng con vật/, 'Say the name of each animal.'], [/^Con bấm 🔊 ở từng ô/, 'Tap each speaker to listen.'], [/^Con nhìn hình trong từng ô/, 'Look at the picture in each box.'], [/^Chữ d đọc giống/, 'Listen: D, d, door.']];
+function enGoiY(g, q) {
+  for (const [r, e] of EN_GOI) if (r.test(g)) return e;
+  let x = g.match(/bắt đầu bằng chữ (\w+)/); if (x) return `It starts with the letter ${x[1].toUpperCase()}.`;
+  x = g.match(/chữ đầu tiên của “(.+?)”/); if (x) return `It is also the first letter of “${x[1]}”.`;
+  if (/^Từ này nghĩa là/.test(g)) { const w = enTu(q); return w ? `Listen again: “${w}”.` : 'Listen again carefully.'; }
+  return 'Look again carefully.';
+}
+function enGiai(q) {
+  const g = String(q.giai || ''); let x;
+  if (q.id === 'B1A1-01') return 'When you meet a friend, you say “Hello!”.';
+  if (q.id === 'B1A1-08') return 'When you leave, you say “Goodbye!”.';
+  if ((x = g.match(/^Cả “(.+?)” và “(.+?)” đều có chữ (\w+)/))) return `“${x[1]}” and “${x[2]}” both have the letter ${x[3].toUpperCase()}.`;
+  if ((x = g.match(/^“(.+?)”.*bắt đầu bằng (?:chữ )?(\w+)/))) return `“${x[1]}” starts with ${x[2].toUpperCase().split('').join(' ')}.`;
+  if ((x = g.match(/tiếng Anh là “(.+?)”/))) return `The answer is “${x[1]}”.`;
+  if ((x = g.match(/^“(.+?)” (?:là|nghĩa là)/))) return `The answer is “${x[1]}”.`;
+  return '';
+}
 
 function beThieuGiong() {
   toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
@@ -1172,15 +1215,16 @@ function viewBeBai(t) {
   if (b.xong) {
     const dd = t.cau.filter(q => S.att[q.id]?.first?.ok).length, xo = beXong(t);
     app.innerHTML = `<div class="wrap be-wrap"><a class="btn sm ghost" href="#trang-chu">← Góc của bé</a><section class="card ruled be-xong"><div class="be-gau lon" aria-hidden="true">🧸🎉</div>
-      <h1>Hoan hô! Con học xong “${esc(t.ten)}”</h1><p class="be-loi">Đúng ngay từ lần đầu: <b>${dd}</b>/${t.cau.length} câu · Đã làm đúng: <b>${xo}</b>/${t.cau.length} câu</p>
+      ${laAnhBe(t) ? `<h1>Hooray! You finished “${esc(t.ten)}”</h1><p class="be-vi">(Hoan hô! Con học xong bài này)</p>` : `<h1>Hoan hô! Con học xong “${esc(t.ten)}”</h1>`}<p class="be-loi">Đúng ngay từ lần đầu: <b>${dd}</b>/${t.cau.length} câu · Đã làm đúng: <b>${xo}</b>/${t.cau.length} câu</p>
       ${xo < t.cau.length ? '<p>Còn vài câu chưa đúng, con làm lại nhé. 🌸</p>' : '<p>Con được thêm gấu bông vào hũ rồi! 💗</p>'}
       <p class="row" style="justify-content:center;gap:10px"><button class="btn" data-be="lai">🔁 Làm lại bài này</button><a class="btn pri" href="#trang-chu">🏠 Chọn bài khác</a></p></section></div>`;
-    beNoi('Hoan hô! Con học xong bài rồi.'); return;
+    if (laAnhBe(t)) beNoiEn(EN_LOI.xong[0]); else beNoi('Hoan hô! Con học xong bài rồi.'); return;
   }
   const q = t.cau[b.i], r = S.att[q.id], daDung = !!r?.solved, sai = b.sai;
   const thu = r?.tries?.length ? r.tries.filter(x => x.lan === b.lan) : [];
   const nutSai = new Set(thu.filter(x => !x.ok).map(x => x.a));
   const hien = b.hien; // 'dung' | 'dapan' | null
+  const A = laAnhBe(t), H = A ? enHoi(q) : null, kh = b.kh || (A ? khenEn() : [khen(), '']);
   app.innerHTML = `<div class="wrap be-wrap">
     <div class="row" style="justify-content:space-between;align-items:center"><a class="btn sm ghost" href="#trang-chu">← Góc của bé</a><span class="small muted">${esc(t.nguon || '')}</span></div>
     <h1 class="be-ten">${t.icon || ''} ${esc(t.ten)}</h1>
@@ -1188,16 +1232,25 @@ function viewBeBai(t) {
     ${t.doc ? `<section class="be-doc card ruled"><div class="row" style="justify-content:space-between"><b>${esc(t.the || '')}: ${esc(t.ten)}</b><button class="btn sm soft" data-be="doc-ca">🔊 Nghe cả bài</button></div>${t.doc.map((d, k) => `<p><button class="be-dong" data-be-dong="${k}" title="Bấm để nghe câu này">${esc(d)}</button></p>`).join('')}</section>` : ''}
     <section class="card ruled be-q">
       <div class="row" style="justify-content:space-between;align-items:center"><span class="badge">Câu ${b.i + 1}/${t.cau.length}</span><button class="btn soft be-loa" data-be="noi" aria-label="Nghe đọc câu hỏi">🔊 Nghe</button></div>
-      <p class="be-de">${esc(q.de)}</p>
-      <p class="be-yc">👆 Con bấm chọn <b>1</b> đáp án nhé!</p>
+      ${H ? `<p class="be-de">${esc(H.hien)}</p><p class="be-vi">(${esc(q.de.replace(/^Listen and choose\. \((.*)\)$/, '$1'))})</p>` : `<p class="be-de">${esc(q.de)}</p>`}
+      ${A ? `<p class="be-yc">👆 ${EN_LOI.chon[0]}${viNho(EN_LOI.chon[1])}</p>` : '<p class="be-yc">👆 Con bấm chọn <b>1</b> đáp án nhé!</p>'}
       ${q.hinh ? `<div class="be-hinh${q.hinhChu ? ' chu' : ''}">${beHinh(q.hinh)}</div>` : ''}
       <div class="be-lc">${q.lc.map((o, k) => { const cls = hien && k === q.dapAn ? 'dung' : nutSai.has(k) ? 'sai' : ''; return `<div class="be-lc-o"><button data-be-lc="${k}" class="${cls}${String(o).length > 9 && !/^\[/.test(o) ? ' dai' : ''}"${hien || nutSai.has(k) ? ' disabled' : ''}>${beHinh(o)}</button>${beCoChu(o) ? `<button class="be-loa-nho" data-be-nghe-lc="${k}" aria-label="Nghe đáp án này">🔊</button>` : ''}</div>`; }).join('')}</div>
-      <div class="be-fb" id="beFb" aria-live="polite">${hien === 'dung' ? `<p class="ok">🧸 ${esc(khen())}</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])} <button class="be-loa-nho in" data-be="nghe-goi" aria-label="Nghe gợi ý">🔊</button></p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
-      ${hien ? `<p class="row" style="justify-content:flex-end"><button class="btn pri" data-be="tiep">${b.i < t.cau.length - 1 ? 'Câu tiếp ➜' : 'Xong bài 🎉'}</button></p>` : ''}
+      <div class="be-fb" id="beFb" aria-live="polite">${A ? beFbEn(t, q, b, hien, daDung, thu, sai, kh) : hien === 'dung' ? `<p class="ok">🧸 ${esc(kh[0])}</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])} <button class="be-loa-nho in" data-be="nghe-goi" aria-label="Nghe gợi ý">🔊</button></p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
+      ${hien ? `<p class="row" style="justify-content:flex-end"><button class="btn pri" data-be="tiep">${A ? (b.i < t.cau.length - 1 ? 'Next ➜' : 'Finish 🎉') : (b.i < t.cau.length - 1 ? 'Câu tiếp ➜' : 'Xong bài 🎉')}</button></p>` : ''}
     </section></div>`;
   beChuanBi(t);
 }
-function beChuanBi(t) { // chuẩn bị trước giọng đọc: câu đang làm, câu kế tiếp, bài thơ/truyện
+function beFbEn(t, q, b, hien, daDung, thu, sai, kh) {
+  const ga = enGiai(q), giai = ga ? `<p>${esc(ga)} <button class="be-loa-nho in" data-be="nghe-giai" aria-label="Listen">🔊</button>${viNho(q.giai)}</p>` : '';
+  if (hien === 'dung') return `<p class="ok">🧸 ${esc(kh[0])} 🌟${viNho(kh[1])}</p>${giai}`;
+  if (hien === 'dapan') return `<p>💗 That's okay. The answer is <b>${beHinh(q.lc[q.dapAn])}</b>.${viNho('Không sao đâu con. Đáp án đúng là ô này.')}</p>${giai}<p class="small muted">We will try it again later. (Câu này mình làm lại sau nha.)</p>`;
+  if (daDung && !thu.length) return `<p class="ok small">✓ You got this one right. Do it again! (Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!)</p>`;
+  if (sai) { const g = q.goiY[Math.min(sai, q.goiY.length) - 1]; return `<p class="goi">💡 ${esc(enGoiY(g, q))} <button class="be-loa-nho in" data-be="nghe-goi" aria-label="Listen to the hint">🔊</button>${viNho(g)}</p><p class="small">${EN_LOI.thuLai[0]} 🌸${viNho(EN_LOI.thuLai[1])}</p>`; }
+  return '';
+}
+function beChuanBi(t) {
+  if (laAnhBe(t)) return; // bài Tiếng Anh chỉ dùng giọng tiếng Anh có sẵn trên máy // chuẩn bị trước giọng đọc: câu đang làm, câu kế tiếp, bài thơ/truyện
   if (V.be && GS.ds) { const q = t.cau[V.be.i]; [beTextNoi(q), q.giai, ...(q.goiY || []).map(g => 'Chưa đúng rồi. ' + g), ...q.lc.filter(beCoChu).map(beGhep).filter(g => typeof g === 'string'), t.doc && t.doc.join('. '), ...(t.doc || [])].filter(Boolean).forEach(x => { if (gsCo(x)) gsLay(String(x).trim()).catch(() => {}); }); }
   if (!dungGemini() || !V.be) return; const i = V.be.i;
   ttsChuanBi([beTextNoi(t.cau[i]), t.cau[i].goiY && t.cau[i].goiY[0] && 'Chưa đúng rồi. ' + t.cau[i].goiY[0], t.doc && t.doc.join('. '), t.cau[i + 1] && beTextNoi(t.cau[i + 1])]);
@@ -1207,8 +1260,9 @@ function beChon(k) {
   const r = (S.att[q.id] ??= { tries: [], goiY: 0 }); b.lan ??= Date.now();
   const ok = k === q.dapAn, tr = { a: k, ok, t: Date.now(), lan: b.lan }; if (!ok) tr.nhan = 'Chưa đúng';
   r.tries.push(tr); if (!r.first) r.first = { a: k, ok, t: tr.t };
-  if (ok) { r.solved = true; b.hien = 'dung'; beNoi(khen().replace(/[^\p{L}\p{N}\s,!.]/gu, '')); }
-  else { b.sai++; if (b.sai >= 3) { b.hien = 'dapan'; r.xemDapAn = (r.xemDapAn || 0) + 1; beNoi('Không sao đâu con. Mình xem đáp án nhé.'); } else { r.goiY = (r.goiY || 0) + 1; beNoi('Chưa đúng rồi. ' + q.goiY[b.sai - 1]); } }
+  const A = laAnhBe(t);
+  if (ok) { r.solved = true; b.hien = 'dung'; b.kh = A ? khenEn() : [khen(), '']; if (A) beNoiEn(b.kh[0]); else beNoi(b.kh[0].replace(/[^\p{L}\p{N}\s,!.]/gu, '')); }
+  else { b.sai++; if (b.sai >= 3) { b.hien = 'dapan'; r.xemDapAn = (r.xemDapAn || 0) + 1; if (A) beNoiEn(EN_LOI.dapAn[0]); else beNoi('Không sao đâu con. Mình xem đáp án nhé.'); } else { r.goiY = (r.goiY || 0) + 1; if (A) beNoiEn(EN_LOI.thuLai[0] + ' ' + enGoiY(q.goiY[b.sai - 1], q)); else beNoi('Chưa đúng rồi. ' + q.goiY[b.sai - 1]); } }
   save(); viewBeBai(t);
 }
 document.addEventListener('click', e => {
@@ -1220,15 +1274,16 @@ document.addEventListener('click', e => {
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
   const nl = e.target.closest('[data-be-nghe-lc]'); if (nl) return beNoi(beGhep(q.lc[+nl.dataset.beNgheLc]));
   const lc = e.target.closest('[data-be-lc]'); if (lc) return beChon(+lc.dataset.beLc);
-  const go = e.target.closest('[data-be-go]'); if (go) { Object.assign(b, { i: +go.dataset.beGo, sai: 0, hien: null, lan: null }); return viewBeBai(t); }
+  const go = e.target.closest('[data-be-go]'); if (go) { Object.assign(b, { i: +go.dataset.beGo, sai: 0, hien: null, lan: null, kh: null }); return viewBeBai(t); }
   const dg = e.target.closest('[data-be-dong]'); if (dg) return beNoi(t.doc[+dg.dataset.beDong]);
   const a = e.target.closest('[data-be]'); if (!a) return;
   const k = a.dataset.be;
-  if (k === 'noi') beNoi(q.noi || q.de);
+  const A = laAnhBe(t), H = A && enHoi(q);
+  if (k === 'noi') { if (H) beNoiEn(H.noi); else if (A) beNoi((Array.isArray(q.noi) ? q.noi : [['vi', q.noi || q.de]]).filter(p => p[0] === 'en')); else beNoi(q.noi || q.de); }
   if (k === 'doc-ca') beNoi(t.doc.join('. '));
-  if (k === 'nghe-giai') beNoi(q.giai || '');
-  if (k === 'nghe-goi') beNoi('Chưa đúng rồi. ' + q.goiY[Math.min(b.sai, q.goiY.length) - 1]);
-  if (k === 'tiep') { if (b.i < t.cau.length - 1) Object.assign(b, { i: b.i + 1, sai: 0, hien: null, lan: null }); else b.xong = true; viewBeBai(t); scrollTo(0, 0); }
+  if (k === 'nghe-giai') { if (A) beNoiEn(enGiai(q)); else beNoi(q.giai || ''); }
+  if (k === 'nghe-goi') { const g = q.goiY[Math.min(b.sai, q.goiY.length) - 1]; if (A) beNoiEn(enGoiY(g, q)); else beNoi('Chưa đúng rồi. ' + g); }
+  if (k === 'tiep') { if (b.i < t.cau.length - 1) Object.assign(b, { i: b.i + 1, sai: 0, hien: null, lan: null, kh: null }); else b.xong = true; viewBeBai(t); scrollTo(0, 0); }
   if (k === 'lai') { V.be = null; viewBeBai(t); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'beChonGem') { CAI_GIONG.gem = e.target.value; luuGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } if (e.target.id === 'beChonGiong') { CAI_GIONG.vi = e.target.value; luuGiong(); chonGiong(); beNoi('Chào con! Đây là giọng mới nè.'); } });
@@ -1418,7 +1473,7 @@ function viewLongTieng(id, giuGhi) {
     ${g ? `<p class="small">✅ Đã gửi Má lúc ${new Date(g.luc).toLocaleString('vi-VN')}${g.saoMa ? ` · Má tặng <b>${g.saoMa} ⭐</b>` : ' · chờ Má nghe'}${g.loiMa ? ` · 💌 “${esc(g.loiMa)}”` : ''}</p>` : ''}
     ${c.cc ? `<section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">🎬 Phim kể về</h3><p>${esc(c.y)}</p>
       <h3>🎙️ Cách lồng tiếng</h3><ol><li>Bấm <b>▶ Xem mẫu</b>: nghe giọng thật của diễn viên, phụ đề tiếng Anh hiện ở cuối khung phim.</li><li>Xem 1–2 lần, đọc to theo phụ đề cho quen.</li><li>Bấm <b>🎤 Lồng tiếng</b>: phim tắt tiếng, phụ đề vẫn hiện – con nói theo đúng lúc nhân vật nói. Câu nào nhanh quá thì nói những từ con nghe được.</li><li>Bấm <b>▶ Nghe lại</b> rồi <b>📤 Gửi Má</b>.</li></ol>
-      <p class="small muted">Trailer dài khoảng ${Math.round(ltTong(c))} giây. Lời thoại thuộc bản quyền hãng phim nên trang không chép lại; phụ đề do YouTube hiển thị.</p></section>` : `<section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu tiếng Anh">🔊</button>${laBe(ROOT.current) ? ` <button class="btn sm ghost" data-lt-vi="${esc(x.vi)}" aria-label="Nghe nghĩa tiếng Việt">🇻🇳🔊</button>` : ''}</li>`).join('')}</ol>
+      <p class="small muted">Trailer dài khoảng ${Math.round(ltTong(c))} giây. Lời thoại thuộc bản quyền hãng phim nên trang không chép lại; phụ đề do YouTube hiển thị.</p></section>` : `<section class="card ruled" style="margin-top:12px"><h3 style="margin-top:0">📜 Lời thoại</h3><ol class="lt-loi">${lich.map(x => `<li><b>${esc(c.phim ? x.ai : c.nv[x.ai][1])}:</b> <span class="en">${esc(x.en)}</span><br><span class="small muted">${esc(x.vi)}</span> <button class="btn sm ghost" data-lt-cau="${esc(x.en)}" aria-label="Nghe câu tiếng Anh">🔊</button>${laBe(ROOT.current) ? `` : ''}</li>`).join('')}</ol>
       <p class="small muted">Mẹo: xem mẫu 1–2 lần, đọc to từng câu, rồi bấm 🎤 Lồng tiếng. Chữ hiện ra trên phụ đề là lúc con nói. Con có thể đổi giọng cho từng nhân vật thật vui nhé!</p></section>`}</div>`;
   if (c.phim) pSanSang();
 }
@@ -1699,7 +1754,8 @@ function showFb(q, a, g, restoring) {
     const hadWrong = r.tries.some(x => !x.ok);
     if (q.loai === 'chon1' || q.loai === 'chonNhieu') $$('input[name=opt]:checked').forEach(x => x.closest('.opt').classList.add('sel-ok'));
     const firstWrong = r.tries.find(x => !x.ok);
-    fb.innerHTML = `<div class="fb ok"><div class="h"><span class="ico">✓</span>${khen()}</div>
+    const kE = T[V.tid]?.mon === 'anh' ? khenEn() : null;
+    fb.innerHTML = `<div class="fb ok"><div class="h"><span class="ico">✓</span>${kE ? `${kE[0]} 🌟 <span class="small muted" style="font-weight:400">&nbsp;(${kE[1]})</span>` : khen()}</div>
       <p>${q.viSaoDung || ''}</p>
       ${hadWrong ? `<div class="box"><h4>🌱 Em đã tiến bộ</h4><p>${q.tienBo || 'Em đã tự sửa được lỗi.'}</p><p class="small muted">Lần đầu: “${esc(ansText(q, firstWrong.a))}” → Bản sửa: “${esc(ansText(q, a))}” (sau ${r.tries.filter(x => !x.ok).length} lần chưa đúng${r.goiY ? ', dùng ' + r.goiY + ' gợi ý' : ''}).</p></div>` : ''}
       <div class="acts">${!V.tt && V.goc.tuongTu ? `<button class="btn pri" data-act="similar">${hadWrong ? 'Làm câu tương tự với dữ kiện mới →' : 'Luyện thêm câu tương tự'}</button>` : ''}<button class="btn" data-act="next">Câu tiếp →</button><button class="btn ghost" data-act="sol">Xem lời giải đầy đủ</button></div>
@@ -1713,7 +1769,7 @@ function showFb(q, a, g, restoring) {
   } else if (q.loai === 'chu') work = `<div class="work"><span class="small muted">Bài làm của em:</span><br>${showWork(a, g.danh)}</div>`;
   else if (q.loai === 'so') work = `<div class="work"><span class="small muted">Em trả lời:</span> <mark>${esc(String(a).trim())}</mark> ${esc(q.donVi || '')}</div>`;
   const known = !!g.loi;
-  fb.innerHTML = `<div class="fb ${known ? 'bad' : 'warn'}"><div class="h"><span class="ico">${known ? '✗' : '?'}</span>${known ? 'Chưa đúng, mình thử lại nha 🌱' : 'Chưa đúng — cô cần xem em làm thế nào 🤔'}${g.loi?.nhan ? `<span class="badge bad">${esc(g.loi.nhan)}</span>` : ''}</div>
+  fb.innerHTML = `<div class="fb ${known ? 'bad' : 'warn'}"><div class="h"><span class="ico">${known ? '✗' : '?'}</span>${T[V.tid]?.mon === 'anh' ? (known ? 'Not quite. Try again! 🌱' : 'Not quite. Show me how you did it 🤔') : known ? 'Chưa đúng, mình thử lại nha 🌱' : 'Chưa đúng — cô cần xem em làm thế nào 🤔'}${g.loi?.nhan ? `<span class="badge bad">${esc(g.loi.nhan)}</span>` : ''}</div>
     ${work}
     ${g.loi ? `<p>${g.loi.phanHoi}</p>` : '<p>Cô chưa đoán được em sai ở bước nào. Trước khi kết luận, em trả lời giúp cô một bước làm nhé.</p>'}
     ${g.hoiBuoc ? stepHTML(q) : ''}

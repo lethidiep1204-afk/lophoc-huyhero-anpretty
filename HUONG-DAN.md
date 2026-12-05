@@ -311,3 +311,8 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Góc Má → mục **🎙️ Giọng đọc thu sẵn cho bé** có thêm nút **📖 Thu thơ, truyện của bé trước**: chỉ thu 139 đoạn (110 câu thơ, truyện + 29 bài đọc liền cả bài), giọng nữ Gemini "Leda", kiểu dễ thương.
 - Thu xong, bé bấm **🔊 Nghe cả bài** hoặc bấm từng câu là nghe giọng thu sẵn trên mọi máy (không còn giọng nam máy móc).
 - Gói Gemini miễn phí chỉ thu được khoảng 10 đoạn mỗi ngày; muốn thu một lần cho xong, Má bật gói trả phí Blaze của Firebase rồi bấm nút. Bấm lại nhiều lần được, chỉ thu đoạn còn thiếu.
+
+## Bản 1.24.2 — 05/12/2026
+- Bài Tiếng Anh của bé Nhiên (22 bài): giọng đọc chỉ dùng tiếng Anh — câu hỏi, lời khen (Great job! / Well done!…), Try again!, gợi ý, lời giải, câu báo học xong. Chữ trên màn hình là tiếng Anh, kèm nghĩa tiếng Việt nhỏ để Má đọc giúp.
+- Phần lồng tiếng của bé: bỏ nút đọc nghĩa tiếng Việt (nghĩa vẫn hiện bằng chữ).
+- Bài Tiếng Anh của Huyhero, Anpretty: lời khen và câu báo chưa đúng hiện bằng tiếng Anh.

@@ -329,3 +329,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Giọng đọc: ưu tiên giọng phổ thông tự nhiên có sẵn trên máy (Xiaoxiao, Google 普通话…); máy không có thì dùng giọng thu sẵn, rồi tới Gemini (lời nhắc yêu cầu đọc chuẩn phổ thông, ngữ điệu bản xứ). Góc Má có nút "🀄 Thu tiếng Trung" (384 câu).
 - Sửa lỗi: trên điện thoại, đáp án chữ dài ở Góc bé (ví dụ "🐘 elephant") bị ẩn — nay đã hiện.
 - Từ vựng, ngữ pháp chọn theo HSK 3.0 cấp 1–2, chờ đối chiếu danh mục chính thức; giáo viên chưa duyệt.
+
+## Bản 1.27 — 05/12/2026: bé làm quen mặt chữ Hán, lớp 7 thêm bài tập, đối chiếu nguồn
+- Bé Nhiên (Tiếng Trung): thêm bài mở đầu "Chữ Hán là gì?" (人 口 日 月 山 水); mỗi bài có thẻ chữ (chữ to + hình + pinyin, bấm để nghe, ✍️ xem viết từng nét — cần mạng, thư viện Hanzi Writer) và 3 câu "nhìn chữ, chọn hình". Nay có 9 bài, 81 câu.
+- Lớp 7: 18 chủ đề Toán, KHTN mỗi chủ đề thêm 10 câu + câu tương tự (180 + 180 câu), bám mục lục SGK KHTN 7, Toán 7 Kết nối tri thức (đối chiếu qua vietjack.com, loigiaihay.com ngày 05/12/2026).
+- Đối chiếu nguồn:
+  - Tiếng Trung: đối chiếu từng từ với danh mục HSK 1 (300 từ) và HSK 2 (thêm 200 từ) của đề cương HSK 3.0 công bố 11/2025 (qua studycli.org, Chinese Language Institute). Từ ngoài danh mục được ghi chú trong bảng từ vựng.
+  - Lớp 6: đối chiếu với SGK, SBT KHTN 6, Toán 6 Kết nối tri thức qua loigiaihay.com, vietjack.com. Đã thay 3 câu vượt chương trình (thời gian ánh sáng Mặt Trời; nồng độ phần trăm dung dịch); câu tính kWh giữ lại vì có dạng tương tự bài 51.5 SBT KHTN 6.
+- Kiểm thử tự động: 8582/8582 phép kiểm tra đạt. Giáo viên chưa duyệt.

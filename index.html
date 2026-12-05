@@ -49,6 +49,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
 .m-khtn{--m:var(--khtn);--ms:var(--khtn-soft)}.m-toan{--m:var(--toan);--ms:var(--toan-soft)}.m-anh{--m:var(--anh);--ms:var(--anh-soft)}.m-trung{--m:var(--trung);--ms:var(--trung-soft)}
+.zh-the-wrap{margin:12px 0;padding:12px 16px}.zh-the-wrap summary{cursor:pointer}.zh-the{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}.zh-the-o{position:relative}.zh-the-c{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid var(--line);border-radius:18px;background:var(--paper);padding:10px 6px;box-shadow:0 3px 0 var(--line);cursor:pointer}.zh-the-c .h{font-size:44px;line-height:1.1;font-weight:700;color:var(--trung,#b3261e)}.zh-the-c .p{font-size:16px;color:var(--ink-2,#555)}.zh-the-c .e{font-size:26px}.zh-the-c .n{font-size:14px}.zh-viet{position:absolute;top:-8px;right:-6px;border:0;border-radius:999px;background:var(--trung-soft,#fdecea);padding:4px 7px;cursor:pointer}.zh-viet-o{margin-top:12px;text-align:center}.zh-viet-khung{width:130px;height:130px;border:2px dashed var(--line);border-radius:12px;background:var(--paper)}.be-hinh.zhc{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;font-size:96px;font-weight:700;color:var(--trung,#b3261e)}
 .zh{font-family:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;font-size:1.15em}.py{color:var(--ink-2,#666);font-size:.92em}.zh-loa{border:0;background:var(--trung-soft,#fdecea);border-radius:999px;padding:2px 8px;margin:0 3px;cursor:pointer;font-size:.9em;vertical-align:middle}.zh-bang{border-collapse:collapse;width:100%;margin:6px 0}.zh-bang td,.zh-bang th{border-bottom:1px solid var(--line,#ddd);padding:6px 8px;text-align:left}
 /* header */
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -473,7 +474,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=7bb09ef8"></script>
+<script src="hoc-lieu.js?v=2ff67bfe"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -1034,11 +1035,26 @@ document.addEventListener('click', e => { const z = e.target.closest('[data-zh]'
 const laTrungBe = t => !!t && t.mon === 'trung';
 const KHEN_ZH = [['太棒了！', 'tài bàng le!', 'Giỏi quá!'], ['真好！', 'zhēn hǎo!', 'Hay quá!'], ['对了！', 'duì le!', 'Đúng rồi!'], ['你真棒！', 'nǐ zhēn bàng!', 'Con giỏi lắm!']];
 const khenZh = () => KHEN_ZH[Math.floor(Math.random() * KHEN_ZH.length)];
-const ZH_LOI = { thuLai: ['再试一次！', 'zài shì yí cì!', 'Con thử lại nhé!'], dapAn: ['没关系。', 'méi guānxi.', 'Không sao đâu con.'], xong: ['太棒了！你学完了！', 'tài bàng le! nǐ xué wán le!', 'Hoan hô! Con học xong bài rồi.'], chon: ['选一选。', 'xuǎn yi xuǎn.', 'Con bấm chọn 1 đáp án nhé!'], nghe: ['听一听，选一选。', 'tīng yi tīng, xuǎn yi xuǎn.', 'Nghe và chọn hình đúng.'], nhin: ['这是什么？', 'zhè shì shénme?', 'Đây là gì?'] };
+const ZH_LOI = { thuLai: ['再试一次！', 'zài shì yí cì!', 'Con thử lại nhé!'], dapAn: ['没关系。', 'méi guānxi.', 'Không sao đâu con.'], xong: ['太棒了！你学完了！', 'tài bàng le! nǐ xué wán le!', 'Hoan hô! Con học xong bài rồi.'], chon: ['选一选。', 'xuǎn yi xuǎn.', 'Con bấm chọn 1 đáp án nhé!'], nghe: ['听一听，选一选。', 'tīng yi tīng, xuǎn yi xuǎn.', 'Nghe và chọn hình đúng.'], nhin: ['这是什么？', 'zhè shì shénme?', 'Đây là gì?'], chu: ['看一看，选一选。', 'kàn yi kàn, xuǎn yi xuǎn.', 'Nhìn chữ Hán, chọn hình đúng.'] };
 const zhHan = o => (String(o).match(/[\p{Script=Han}，。！？]+/u) || [''])[0];
 const zhOpt = o => { const h = zhHan(o); if (!h) return beHinh(o); const py = String(o).replace(h, '').trim(); return `<span class="zh">${esc(h)}</span>${py ? `<br><small class="py">${esc(py)}</small>` : ''}`; };
-const zhHoi = q => q.kieu === 'nghe' ? { a: ZH_LOI.nghe, noi: '听一听。' + q.zh } : q.kieu === 'hoi' ? { a: [q.hoi, q.hoiPy, q.de], noi: q.hoi } : { a: ZH_LOI.nhin, noi: '这是什么？' };
+const zhHoi = q => q.kieu === 'chu' ? { a: ZH_LOI.chu, noi: ZH_LOI.chu[0] } : q.kieu === 'nghe' ? { a: ZH_LOI.nghe, noi: '听一听。' + q.zh } : q.kieu === 'hoi' ? { a: [q.hoi, q.hoiPy, q.de], noi: q.hoi } : { a: ZH_LOI.nhin, noi: '这是什么？' };
 const zhDong = a => `<span class="zh">${esc(a[0])}</span> <span class="py">${esc(a[1])}</span>${a[2] ? ` <span class="be-vi" style="display:inline">(${esc(a[2])})</span>` : ''}`;
+// Thẻ chữ (đầu mỗi bài Tiếng Trung của bé) và hoạt hình viết từng nét (thư viện Hanzi Writer, cần mạng)
+const zhTheHTML = (t, mo) => t.zhThe ? `<details class="card ruled zh-the-wrap"${mo ? ' open' : ''}><summary><b>🃏 Thẻ chữ — con bấm vào thẻ để nghe, bấm ✍️ để xem viết</b></summary>${t.zhGioiThieu ? `<p class="small">${esc(t.zhGioiThieu)}</p>` : ''}<div class="zh-the">${t.zhThe.map(w => `<div class="zh-the-o"><button class="zh-the-c" data-zh="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}"><span class="h zh">${esc(w[0])}</span><span class="p">${esc(w[1])}</span><span class="e">${w[2]}</span><span class="n">${esc(w[3])}</span></button><button class="zh-viet" data-zh-viet="${esc(w[0])}" aria-label="Xem viết">✍️</button></div>`).join('')}</div><div id="zhViet" class="zh-viet-o" hidden></div></details>` : '';
+let hwNap = null;
+const napHW = () => hwNap ??= new Promise((ok, loi) => { if (window.HanziWriter) return ok(window.HanziWriter); const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.7/dist/hanzi-writer.min.js'; sc.onload = () => ok(window.HanziWriter); sc.onerror = () => { hwNap = null; loi(new Error('mang')); }; document.head.appendChild(sc); });
+async function zhXemViet(chu) {
+  const o = document.getElementById('zhViet'); if (!o) return; o.hidden = false; o.innerHTML = '<p class="small">Đang tải nét chữ…</p>';
+  try {
+    const HW = await napHW(); const ds = [...chu].filter(c => /\p{Script=Han}/u.test(c));
+    o.innerHTML = `<div class="row" style="justify-content:center;gap:8px">${ds.map((_, i) => `<div id="zhVietO${i}" class="zh-viet-khung"></div>`).join('')}</div><p class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn sm soft" data-zh-viet="${esc(chu)}">🔁 Xem lại</button><button class="btn sm ghost" data-zh-dong>Đóng</button></p>`;
+    noiTrung(chu);
+    let c = Promise.resolve();
+    ds.forEach((ch, i) => { const w = HW.create('zhVietO' + i, ch, { width: 130, height: 130, padding: 6, strokeAnimationSpeed: 0.8, delayBetweenStrokes: 250, strokeColor: '#b3261e', radicalColor: '#b3261e', showOutline: true }); c = c.then(() => new Promise(r => w.animateCharacter({ onComplete: r }))); });
+  } catch (e) { o.innerHTML = '<p class="small">Máy cần có mạng để xem cách viết từng nét. Con thử lại khi có mạng nhé.</p>'; }
+}
+document.addEventListener('click', e => { const v = e.target.closest('[data-zh-viet]'); if (v) { e.preventDefault(); return zhXemViet(v.dataset.zhViet); } if (e.target.closest('[data-zh-dong]')) { const o = document.getElementById('zhViet'); if (o) { o.hidden = true; o.innerHTML = ''; } } });
 function beFbZh(t, q, b, hien, daDung, thu, sai, kh) {
   const giai = q.giai ? `<p>${esc(q.giai)} <button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe từ tiếng Trung">🔊</button></p>` : '';
   if (hien === 'dung') return `<p class="ok">🧸 ${zhDong(kh)} 🌟</p>${giai}`;
@@ -1276,11 +1292,12 @@ function viewBeBai(t) {
     <h1 class="be-ten">${t.icon || ''} ${esc(t.ten)}</h1>
     <div class="be-dots" aria-label="Các câu">${t.cau.map((x, k) => `<button data-be-go="${k}" class="${k === b.i ? 'cur ' : ''}${S.att[x.id]?.solved ? 'ok' : S.att[x.id]?.tries?.length ? 'bad' : ''}" aria-label="Câu ${k + 1}">${S.att[x.id]?.solved ? '🧸' : k + 1}</button>`).join('')}</div>
     ${t.doc ? `<section class="be-doc card ruled"><div class="row" style="justify-content:space-between"><b>${esc(t.the || '')}: ${esc(t.ten)}</b><button class="btn sm soft" data-be="doc-ca">🔊 Nghe cả bài</button></div>${t.doc.map((d, k) => `<p><button class="be-dong" data-be-dong="${k}" title="Bấm để nghe câu này">${esc(d)}</button></p>`).join('')}</section>` : ''}
+    ${Z ? zhTheHTML(t, b.i === 0 && !hien) : ''}
     <section class="card ruled be-q">
       <div class="row" style="justify-content:space-between;align-items:center"><span class="badge">Câu ${b.i + 1}/${t.cau.length}</span><button class="btn soft be-loa" data-be="noi" aria-label="Nghe đọc câu hỏi">🔊 Nghe</button></div>
       ${ZH ? `<p class="be-de">${zhDong(ZH.a.slice(0, 2))}</p><p class="be-vi">(${esc(ZH.a[2])}${q.de && q.de !== ZH.a[2] ? ' · ' + esc(q.de) : ''})</p>` : H ? `<p class="be-de">${esc(H.hien)}</p><p class="be-vi">(${esc(q.de.replace(/^Listen and choose\. \((.*)\)$/, '$1'))})</p>` : `<p class="be-de">${esc(q.de)}</p>`}
       ${Z ? `<p class="be-yc">👆 ${zhDong(ZH_LOI.chon)}</p>` : A ? `<p class="be-yc">👆 ${EN_LOI.chon[0]}${viNho(EN_LOI.chon[1])}</p>` : '<p class="be-yc">👆 Con bấm chọn <b>1</b> đáp án nhé!</p>'}
-      ${q.hinh ? `<div class="be-hinh${q.hinhChu ? ' chu' : ''}">${beHinh(q.hinh)}</div>` : ''}
+      ${q.hinh ? `<div class="be-hinh${q.hinhChu ? ' chu' : ''}${q.hinhZh ? ' zhc' : ''}">${beHinh(q.hinh)}</div>` : ''}
       <div class="be-lc">${q.lc.map((o, k) => { const cls = hien && k === q.dapAn ? 'dung' : nutSai.has(k) ? 'sai' : ''; return `<div class="be-lc-o"><button data-be-lc="${k}" class="${cls}${String(o).length > 9 && !/^\[/.test(o) ? ' dai' : ''}"${hien || nutSai.has(k) ? ' disabled' : ''}>${Z ? zhOpt(o) : beHinh(o)}</button>${beCoChu(o) ? `<button class="be-loa-nho" data-be-nghe-lc="${k}" aria-label="Nghe đáp án này">🔊</button>` : ''}</div>`; }).join('')}</div>
       <div class="be-fb" id="beFb" aria-live="polite">${Z ? beFbZh(t, q, b, hien, daDung, thu, sai, kh) : A ? beFbEn(t, q, b, hien, daDung, thu, sai, kh) : hien === 'dung' ? `<p class="ok">🧸 ${esc(kh[0])}</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p>` : hien === 'dapan' ? `<p>💗 Không sao đâu con. Đáp án đúng là <b>${beHinh(q.lc[q.dapAn])}</b>.</p><p>${esc(q.giai || '')} ${q.giai ? '<button class="be-loa-nho in" data-be="nghe-giai" aria-label="Nghe lời giải">🔊</button>' : ''}</p><p class="small muted">Câu này mình làm lại sau nha.</p>` : daDung && !thu.length ? '<p class="ok small">✓ Con đã làm đúng câu này rồi. Làm lại cho nhớ nhé!</p>' : sai ? `<p class="goi">💡 ${esc(q.goiY[Math.min(sai, q.goiY.length) - 1])} <button class="be-loa-nho in" data-be="nghe-goi" aria-label="Nghe gợi ý">🔊</button></p><p class="small">Con thử lại nhé! 🌸</p>` : ''}</div>
       ${hien ? `<p class="row" style="justify-content:flex-end"><button class="btn pri" data-be="tiep">${A ? (b.i < t.cau.length - 1 ? 'Next ➜' : 'Finish 🎉') : (b.i < t.cau.length - 1 ? 'Câu tiếp ➜' : 'Xong bài 🎉')}</button></p>` : ''}

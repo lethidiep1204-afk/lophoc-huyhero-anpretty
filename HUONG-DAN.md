@@ -337,3 +337,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
   - Tiếng Trung: đối chiếu từng từ với danh mục HSK 1 (300 từ) và HSK 2 (thêm 200 từ) của đề cương HSK 3.0 công bố 11/2025 (qua studycli.org, Chinese Language Institute). Từ ngoài danh mục được ghi chú trong bảng từ vựng.
   - Lớp 6: đối chiếu với SGK, SBT KHTN 6, Toán 6 Kết nối tri thức qua loigiaihay.com, vietjack.com. Đã thay 3 câu vượt chương trình (thời gian ánh sáng Mặt Trời; nồng độ phần trăm dung dịch); câu tính kWh giữ lại vì có dạng tương tự bài 51.5 SBT KHTN 6.
 - Kiểm thử tự động: 8582/8582 phép kiểm tra đạt. Giáo viên chưa duyệt.
+
+## Bản 1.28 — 05/12/2026: lớp 8 thêm bài tập Toán, KHTN
+- **Toán 8** (5 chủ đề: đa thức, hằng đẳng thức, phân thức, phương trình bậc nhất, hàm số bậc nhất): mỗi chủ đề thêm 10 câu (mã T8A…T8E -21 đến -30), mỗi câu có câu tương tự. Số bài ghi theo SGK Toán 8 Kết nối tri thức (Bài 1–8, 21–29), đối chiếu qua vietjack.com, loigiaihay.com.
+- **KHTN 8** (9 chủ đề): mỗi chủ đề thêm 10 câu (mã K8A…K8I -21 đến -30): khối lượng riêng, áp suất, lực đẩy Archimedes, moment lực, đòn bẩy, điện, nhiệt, phản ứng hoá học, mol và nồng độ, acid – base – muối, cơ thể người, sinh vật và môi trường.
+- Dòng "SGK" của 9 chủ đề KHTN 8 đã ghi rõ chương và số bài theo mục lục SGK KHTN 8 Kết nối tri thức (47 bài, 8 chương).
+- Thể tích khí dùng điều kiện chuẩn 25 °C, 1 bar (24,79 L/mol) đúng như SGK mới.
+- Đáp án mọi câu tính số được giải lại độc lập và kiểm thử tự động (9472 phép thử, không lỗi). Câu mới vẫn ghi "bản nháp, chưa được giáo viên duyệt" để Má xem lại.

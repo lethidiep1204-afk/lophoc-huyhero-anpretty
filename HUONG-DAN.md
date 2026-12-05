@@ -316,3 +316,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Bài Tiếng Anh của bé Nhiên (22 bài): giọng đọc chỉ dùng tiếng Anh — câu hỏi, lời khen (Great job! / Well done!…), Try again!, gợi ý, lời giải, câu báo học xong. Chữ trên màn hình là tiếng Anh, kèm nghĩa tiếng Việt nhỏ để Má đọc giúp.
 - Phần lồng tiếng của bé: bỏ nút đọc nghĩa tiếng Việt (nghĩa vẫn hiện bằng chữ).
 - Bài Tiếng Anh của Huyhero, Anpretty: lời khen và câu báo chưa đúng hiện bằng tiếng Anh.
+
+## Bản 1.25 — 05/12/2026: thêm bài tập lớp 6
+- 16 chủ đề Toán 6 và KHTN 6, mỗi chủ đề thêm 10 câu (cơ bản, vận dụng, nâng cao), mỗi câu có câu tương tự. Tổng 160 câu mới + 160 câu tương tự.
+- Câu mới nối tiếp sau câu cũ; bài làm, sao, tiến độ cũ giữ nguyên.
+- Đáp án mọi câu nhập số được giải lại độc lập và kiểm thử tự động (6989/6989 phép kiểm tra đạt). Giáo viên chưa duyệt.
+- Mã nguồn dễ đọc của phần thêm: thư mục ma-nguon (tệp them6-*.part.js).

@@ -388,3 +388,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Đề ôn chương tiếng Trung:** lớp 6 và lớp 7 mỗi lớp 3 đề, mỗi đề gộp 2 chủ đề. Cách làm và chấm giống đề Toán, KHTN.
 - **Bé Nhiên:** bài 6 (Hoa quả) thêm 橙子 (quả cam), 草莓 (dâu tây); bài 7 (Cơ thể) thêm 鼻子 (cái mũi), 牙 (cái răng). Mỗi bài có thêm thẻ chữ, nét viết và 6 câu hỏi (nghe, nhìn hình, nhìn chữ), giữ nguyên 9 câu cũ.
 - Từ vựng dùng lại bảng từ của từng chủ đề (đã đối chiếu danh mục HSK 1–2, đề cương 11/2025); từ ngoài danh mục có ghi nghĩa ngay trong câu. Kiểm thử tự động 10 747 phép, không lỗi.
+
+## Bản 1.35 — 06/12/2026: Tiếng Trung đợt 2 — HSK 3 cho lớp 8
+- Lớp 8 có 6 chủ đề HSK 3: Sức khoẻ (越来越, 一…就), Mua quần áo (试, 换, 又…又), Bốn mùa và môi trường (除了…以外), Học tập (câu 把, 先…再), Sở thích và cảm xúc (对…感兴趣, 一边…一边), Đi lại (坐 + phương tiện, 一直, 离开).
+- Mỗi chủ đề: bảng từ có nút nghe, ngữ pháp, ví dụ, 10 câu (4 cơ bản, 4 vận dụng, 2 nâng cao), mỗi câu có câu tương tự. Thêm 3 đề ôn chương tiếng Trung lớp 8.
+- Từ khoá đối chiếu danh mục HSK 3 (500 từ, cộng dồn 1000 từ) của đề cương HSK 3.0 tháng 11/2025 qua studycli.org (xem 06/12/2026). Từ không có trong danh mục cấp 3 (医生, 药, 头疼, 衣服, 颜色, 考试, 爱好, 地铁…) được ghi chú ngay trong bảng từ.
+- Kiểm thử tự động 11 005 phép, không lỗi.

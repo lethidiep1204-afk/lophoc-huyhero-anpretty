@@ -149,6 +149,7 @@ details>div{padding-bottom:12px}
 .lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:14px}
 .lv button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.ban-moi{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:2px solid var(--m,#2e7d32);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px #0003;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .de-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;margin:10px 0;position:sticky;top:6px;z-index:5}
 .de-diem{text-align:center;padding:18px}.de-diem .big{font-size:56px;font-weight:800;margin:0;color:var(--m)}.de-diem .big small{font-size:22px;color:var(--muted)}
 .de-luat{margin:0 0 12px;padding-left:20px}.de-luat li{margin:4px 0}
@@ -518,6 +519,21 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
+const BAN_WEB = 'lophoc-v52'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+let banMoi = false;
+async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
+  if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
+  try { const v = ((await (await fetch('sw.js?kt=' + Date.now(), { cache: 'no-store' })).text()).match(/lophoc-v\d+/) || [])[0];
+    if (!v || v === BAN_WEB) return; banMoi = true;
+    const dangLam = /^#(bai-|de-|be-)/.test(location.hash);
+    if (!dangLam && document.visibilityState === 'visible') { location.reload(); return; }
+    const b = document.createElement('div'); b.className = 'ban-moi'; b.setAttribute('role', 'status');
+    b.innerHTML = '✨ Có bản web mới (thêm bài, sửa lỗi). Câu trả lời của con đã được lưu. <button class="btn sm pri" type="button">Tải bản mới</button>';
+    b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b);
+  } catch (e) { }
+}
+setTimeout(xemBanMoi, 8000); setInterval(xemBanMoi, 10 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') xemBanMoi(); });
 const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 2600); };
 const monIcon = (m, cls = '') => ICONS[m] ? ICONS[m](cls) : '';
 
@@ -602,6 +618,9 @@ function memberAtt(n) {
   for (const [id, r] of Object.entries(loc)) { const o = out[id]; const lt = r.tries?.length ? r.tries[r.tries.length - 1].t || 0 : 0, ot = o?.tries?.length ? o.tries[o.tries.length - 1].t || 0 : 0; if (!o || lt >= ot) out[id] = r; }
   return out;
 }
+// Sao hiển thị: máy đang đăng nhập đúng tài khoản con (hoặc Má đang mở sổ của con) thì dùng sổ trên máy (đã gộp với mạng);
+// còn lại gộp thêm kết quả trên mạng Má đã nhận về, để số sao không bị thiếu khi mở trên máy khác (sửa 06/12/2026).
+const saoAtt = n => (CLOUD.vaiTro === 'con' && CLOUD.ten === n) || CLOUD.maXem === n ? S.att : memberAtt(n);
 const fmtTime = t => t ? new Date(t).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 const b64e = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
 const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0)));
@@ -698,7 +717,7 @@ function ngheKetQua() { // Má: nhận kết quả của từng con ngay khi con
     const ai = CLOUD.user;
     const un = F.onSnapshot(F.doc(db, 'tienDo', idCon(n)), sn => { if (CLOUD.user !== ai) return;
       if (!sn.exists()) { CLOUD.capNhat[n] = 0; } else { const c = docSo(sn); if (c) { ROOT.nhap[n] = { att: c.att || {}, xuat: sn.data().capNhat || c.capNhat || Date.now(), mang: true }; saveLocal(); if (CLOUD.maXem === n) S.att = gopAtt(S.att, c.att || {}); } CLOUD.capNhat[n] = sn.data().capNhat || 0; }
-      if (location.hash === '#giao-vien') { if (maXem === n && $('#maStats')) $('#maStats').innerHTML = statsHTML(n); const p = $('#acct'); if (p) p.outerHTML = acctHTML(); }
+      if (location.hash === '#giao-vien') { const sk = $('#saoKpi'); if (sk) sk.innerHTML = saoKpiHTML(); if (maXem === n && $('#maStats')) $('#maStats').innerHTML = statsHTML(n); const p = $('#acct'); if (p) p.outerHTML = acctHTML(); }
     }, err => { CLOUD.loi = 'Không đọc được kết quả trên mạng (' + (err.code || err.message) + ').'; const p = $('#acct'); if (p) p.outerHTML = acctHTML(); });
     CLOUD.huy.push(un);
   });
@@ -1266,8 +1285,8 @@ const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>�
 const beXong = t => t.cau.filter(q => S.att[q.id]?.solved).length;
 function viewBe() {
   if (dungGemini()) { napGemini().catch(() => {}); setTimeout(() => ttsChuanBi(KHEN.map(x => x.replace(/[^\p{L}\p{N}\s,!.]/gu, '')).concat(['Không sao đâu con. Mình xem đáp án nhé.', 'Hoan hô! Con học xong bài rồi.'])), 1500); }
-  const n = ROOT.current, mon = S.beMon && BE_MON.some(m => m[0] === S.beMon) ? S.beMon : 'toan', x = saoCua(S.att, n);
-  const loi = loiNhanMa(n), ds = BE.filter(t => beNhom(t) === mon), gau = BE.reduce((a, t) => a + beXong(t), 0);
+  const n = ROOT.current, mon = S.beMon && BE_MON.some(m => m[0] === S.beMon) ? S.beMon : 'toan', x = saoCua(saoAtt(n), n), attHien = saoAtt(n);
+  const loi = loiNhanMa(n), ds = BE.filter(t => beNhom(t) === mon), gau = BE.reduce((a, t) => a + t.cau.filter(q => attHien[q.id]?.solved).length, 0);
   app.innerHTML = `<div class="wrap be-wrap">
     <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)} <button class="be-loa-nho in" data-be-chao aria-label="Nghe lời chào">🔊</button></p>
       <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p></div></section>
@@ -2482,11 +2501,11 @@ function bayeSao(n, them) {
   toast(them || `Con được thêm ${n} ⭐! Giỏi quá!`);
 }
 function huSaoHTML() {
-  const x = saoCua(S.att, ROOT.current);
+  const x = saoCua(saoAtt(ROOT.current), ROOT.current);
   return `<div class="card ruled hu-sao"><h3>⭐ Hũ sao của ${esc(ROOT.current)} ${stkOf(ROOT.current)[2]}</h3><span class="big">${x.soDu} ⭐</span><span class="small">Hôm nay +${x.homNay} ⭐ · ${x.chuoi ? `🔥 chuỗi ${x.chuoi} ngày` : 'Học hôm nay để bắt đầu chuỗi 🔥'} · ${hhMo(x).length}/${HUY_HIEU.length} huy hiệu</span><a class="btn sm" href="#sao">Huy hiệu và quà 🎁</a></div>`;
 }
 function viewSao() {
-  const x = saoCua(S.att, ROOT.current), mo = new Set(hhMo(x)), qua = (CLOUD.qua || []).slice().sort((a, b) => (+a.sao || 0) - (+b.sao || 0));
+  const x = saoCua(saoAtt(ROOT.current), ROOT.current), mo = new Set(hhMo(x)), qua = (CLOUD.qua || []).slice().sort((a, b) => (+a.sao || 0) - (+b.sao || 0));
   const duocDung = x.soDu - x.dangCho, dangNhap = CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current;
   app.innerHTML = `<div class="wrap">
   <p class="washi">⭐ Hũ sao</p><h1>Hũ sao của ${esc(ROOT.current)} ${avaOf(ROOT.current)}</h1>
@@ -2508,16 +2527,17 @@ function ngheQua() {
 }
 async function xinQua(qid) {
   const q = (CLOUD.qua || []).find(x => x.id === qid); if (!q || CLOUD.vaiTro !== 'con') return;
-  const x = saoCua(S.att, ROOT.current); if (x.soDu - x.dangCho < +q.sao) { toast('Con chưa đủ sao cho quà này.'); return; }
+  const x = saoCua(saoAtt(ROOT.current), ROOT.current); if (x.soDu - x.dangCho < +q.sao) { toast('Con chưa đủ sao cho quà này.'); return; }
   const { F, db } = CLOUD.fb, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   try { await F.setDoc(F.doc(db, 'doiQua', id), { con: idCon(ROOT.current), quaId: q.id, ten: q.ten, sao: +q.sao, bieuTuong: q.bieuTuong || '🎁', luc: Date.now(), trangThai: 'cho' }); toast('Con đã gửi lời xin đổi quà cho Má 💌'); }
   catch (e) { toast('Chưa gửi được (' + (e.code || e.message) + '). Con kiểm tra mạng nha.'); }
 }
+function saoKpiHTML() { return `${MEMBERS.map(n => { const x = saoCua(memberAtt(n), n); return `<div class="kpi"><b>${avaHTML(n)} ${x.soDu} ⭐</b><span>${esc(n)}: tổng ${x.tong} ⭐, đã đổi ${x.daDung} ⭐ · hôm nay +${x.homNay} · 🔥 ${x.chuoi} ngày · ${hhMo(x, n).length}/${HUY_HIEU.length} huy hiệu</span></div>`; }).join('')}`; }
 function quaMaHTML() {
   const qua = (CLOUD.qua || []).slice().sort((a, b) => (+a.sao || 0) - (+b.sao || 0)), doi = (CLOUD.doiQua || []).slice().sort((a, b) => (b.luc || 0) - (a.luc || 0));
   const ten = c => MEMBERS.find(n => idCon(n) === c) || c;
   return `<section id="quaMa" class="card ruled" style="margin-top:22px;padding:16px 18px"><h2>⭐ Sao và quà của các con</h2>
-  <div class="kpis">${MEMBERS.map(n => { const x = saoCua(memberAtt(n), n); return `<div class="kpi"><b>${avaHTML(n)} ${x.soDu} ⭐</b><span>${esc(n)}: tổng ${x.tong} ⭐, đã đổi ${x.daDung} ⭐ · hôm nay +${x.homNay} · 🔥 ${x.chuoi} ngày · ${hhMo(x, n).length}/${HUY_HIEU.length} huy hiệu</span></div>`; }).join('')}</div>
+  <div class="kpis" id="saoKpi">${saoKpiHTML()}</div>
   ${doi.filter(d => d.trangThai === 'cho').length ? `<h3>💌 Con xin đổi quà</h3>${doi.filter(d => d.trangThai === 'cho').map(d => `<div class="giao-li"><span>${avaOf(ten(d.con))} <b>${esc(ten(d.con))}</b> xin: ${esc(d.bieuTuong || '🎁')} ${esc(d.ten)} (${+d.sao} ⭐)<br><span class="small muted">${fmtTime(d.luc)} · ${esc(ten(d.con))} đang có ${saoCua(memberAtt(ten(d.con)), ten(d.con)).soDu} ⭐</span></span><span class="row" style="gap:6px"><button class="btn sm pri" data-duyet="${esc(d.id)}|dong-y">Đồng ý</button><button class="btn sm ghost" data-duyet="${esc(d.id)}|tu-choi">Để sau</button></span></div>`).join('')}` : ''}
   <details><summary>🎁 Đặt quà đổi sao</summary><form class="formma" id="fQua">
     <label>Tên quà<input name="ten" required placeholder="Ví dụ: Đi ăn kem cuối tuần"></label>

@@ -367,3 +367,11 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Nộp bài: chấm thang điểm 10, hiện đáp án đúng và lời giải từng câu. Nếu còn câu bỏ trống, máy nhắc một lần trước khi nộp.
 - Kết quả: điểm, số câu đúng, thời gian làm tự gửi cho Má (Góc Má → bảng "Đề ôn chương con đã làm"). Câu sai hoặc bỏ trống được hẹn ôn ở mục 🔁 Ôn lỗi. Đạt từ 8 điểm được +5 ⭐, 10 điểm được +10 ⭐ (mỗi đề, mỗi ngày tính một lần).
 - Đề chỉ dùng câu chấm được tự động (nhập số, chọn đáp án, điền từ); câu tự luận và câu thang leo không đưa vào đề.
+
+## Bản 1.32 — 06/12/2026: sửa số sao hiển thị thiếu
+- **Lỗi:** khi mở trang của con trên máy mà con không đăng nhập (ví dụ máy của Má), Hũ sao và trang của bé chỉ đếm bài làm trên chính máy đó, nên số sao ít hơn thực tế. **Đã sửa:** mọi nơi hiện sao (trang bé, Hũ sao, kiểm tra đủ sao khi xin đổi quà) đều gộp thêm kết quả trên mạng. Số gấu bông của bé cũng tính đủ.
+- **Lỗi:** Góc Má không tự cập nhật số sao khi con đang học. **Đã sửa:** bảng "⭐ Sao và quà của các con" tự cập nhật ngay khi con làm bài.
+- **Thêm:** web tự kiểm tra bản mới (khi mở lại ứng dụng và mỗi 10 phút). Nếu con đang ở trang chủ thì tự tải bản mới; nếu đang làm bài thì hiện nút "Tải bản mới" (câu trả lời đã được lưu).
+- Chỉ sửa cách hiển thị, không thay đổi dữ liệu kết quả của các con.
+- Lưu ý: con làm bài trên máy chưa đăng nhập tài khoản của con thì kết quả chỉ lưu trên máy đó, không gửi lên mạng. Con nên đăng nhập trước khi học.
+- (Ghi chú kĩ thuật: mỗi lần đăng bản mới, tăng số phiên bản ở cả sw.js và dòng BAN_WEB trong index.html.)

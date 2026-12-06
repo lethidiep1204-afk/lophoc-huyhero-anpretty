@@ -485,7 +485,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=1f25f24b"></script>
+<script src="hoc-lieu.js?v=f32fac9e"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -526,7 +526,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v57'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v58'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1705,7 +1705,7 @@ function viewTopic(t) {
   if (V.tid !== t.id) V = { tid: t.id, ui: {}, tutorOpen: V.tutorOpen || false, mode: V.mode || 'bai', logs: V.logs || {} };
   let tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen'; if (['viet', 'the', 'nghe'].includes(tab) && !zhCo(t)) tab = 'hoc';
   const pos = S.pos[t.id] || { i: 0, tt: false };
-  S.mon = t.mon; S.lop = t.lop;
+  S.mon = t.mon; if (t.mon !== 'trung' || ![6, 7, 8, 9].includes(S.lop)) S.lop = t.lop;
   app.innerHTML = `<div class="lay m-${t.mon}${V.tutorOpen && tab === 'luyen' ? ' tut' : ''}" id="lay">
     <aside class="side" id="side" aria-label="Danh mục bài">${sideHTML(t)}</aside>
     <section class="main">
@@ -1782,7 +1782,7 @@ function zhPaneHTML(t, tab) {
   return '';
 }
 function zhNgheBoc(t) {
-  const tv = t.tuVung, cung = TOPICS.filter(x => x.mon === 'trung' && x.lop === t.lop && x.tuVung).flatMap(x => x.tuVung);
+  const tv = t.tuVung, cung = TOPICS.filter(x => x.mon === 'trung' && x.phanMon === t.phanMon && x.tuVung).flatMap(x => x.tuVung);
   const ds = tronDs(tv).slice(0, 10);
   while (ds.length < 10) ds.push(tv[Math.floor(Math.random() * tv.length)]);
   return ds.map(w => { const nhieu = tronDs([...new Set(tv.concat(cung).map(x => x.n).filter(n => n !== w.n))]).slice(0, 3), lc = tronDs([w.n, ...nhieu]); return { w, lc, dung: lc.indexOf(w.n) }; });
@@ -2235,11 +2235,12 @@ const DE_CHUONG = [
   [9, 'toan', 'Chương I', ['toan9-he-phuong-trinh']], [9, 'toan', 'Chương II', ['toan9-bat-phuong-trinh']], [9, 'toan', 'Chương III', ['toan9-can-bac-hai']], [9, 'toan', 'Chương VI', ['toan9-bac-hai']],
   [9, 'khtn', 'Chương 1', ['vl9-co-nang']], [9, 'khtn', 'Chương 2', ['vl9-anh-sang']], [9, 'khtn', 'Chương 3–4', ['vl9-dien']], [9, 'khtn', 'Chương 6', ['hh9-kim-loai']], [9, 'khtn', 'Chương 7–8', ['hh9-huu-co']],
   [9, 'khtn', 'Chương 11–13', ['sh9-di-truyen']], [9, 'khtn', 'Chương 14', ['sh9-tien-hoa']],
-  // Tiếng Trung (06/12/2026): lớp 6 = HSK 1, lớp 7 = HSK 2; mỗi đề gộp 2 chủ đề
-  [6, 'trung', 'Ôn tập 1', ['zh1-chao-hoi', 'zh1-so-dem'], 'on1'], [6, 'trung', 'Ôn tập 2', ['zh1-gia-dinh', 'zh1-an-uong'], 'on2'], [6, 'trung', 'Ôn tập 3', ['zh1-thoi-gian', 'zh1-noi-chon'], 'on3'],
-  [7, 'trung', 'Ôn tập 1', ['zh2-thoi-tiet', 'zh2-so-sanh'], 'on1'], [7, 'trung', 'Ôn tập 2', ['zh2-le-guo', 'zh2-dang-lam'], 'on2'], [7, 'trung', 'Ôn tập 3', ['zh2-bo-ngu-de', 'zh2-lien-tu'], 'on3'],
-  [8, 'trung', 'Ôn tập 1', ['zh3-suc-khoe', 'zh3-mua-sam'], 'on1'], [8, 'trung', 'Ôn tập 2', ['zh3-mua-moi-truong', 'zh3-hoc-tap'], 'on2'], [8, 'trung', 'Ôn tập 3', ['zh3-so-thich', 'zh3-di-lai'], 'on3'],
-  [9, 'trung', 'Ôn tập 1', ['zh4-cong-nghe', 'zh4-du-lich'], 'on1'], [9, 'trung', 'Ôn tập 2', ['zh4-uoc-mo', 'zh4-moi-truong'], 'on2'], [9, 'trung', 'Ôn tập 3', ['zh4-giao-tiep', 'zh4-van-hoa'], 'on3']
+  // Tiếng Trung (06/12/2026): lớp nào cũng mở được đủ HSK 1–5; mỗi đề gộp 2 chủ đề (giữ mã đề cũ để không mất kết quả đã làm)
+  [6, 'trung', 'HSK 1 · Ôn tập 1', ['zh1-chao-hoi', 'zh1-so-dem'], 'on1'], [6, 'trung', 'HSK 1 · Ôn tập 2', ['zh1-gia-dinh', 'zh1-an-uong'], 'on2'], [6, 'trung', 'HSK 1 · Ôn tập 3', ['zh1-thoi-gian', 'zh1-noi-chon'], 'on3'],
+  [7, 'trung', 'HSK 2 · Ôn tập 1', ['zh2-thoi-tiet', 'zh2-so-sanh'], 'on1'], [7, 'trung', 'HSK 2 · Ôn tập 2', ['zh2-le-guo', 'zh2-dang-lam'], 'on2'], [7, 'trung', 'HSK 2 · Ôn tập 3', ['zh2-bo-ngu-de', 'zh2-lien-tu'], 'on3'],
+  [8, 'trung', 'HSK 3 · Ôn tập 1', ['zh3-suc-khoe', 'zh3-mua-sam'], 'on1'], [8, 'trung', 'HSK 3 · Ôn tập 2', ['zh3-mua-moi-truong', 'zh3-hoc-tap'], 'on2'], [8, 'trung', 'HSK 3 · Ôn tập 3', ['zh3-so-thich', 'zh3-di-lai'], 'on3'],
+  [9, 'trung', 'HSK 4 · Ôn tập 1', ['zh4-cong-nghe', 'zh4-du-lich'], 'on1'], [9, 'trung', 'HSK 4 · Ôn tập 2', ['zh4-uoc-mo', 'zh4-moi-truong'], 'on2'], [9, 'trung', 'HSK 4 · Ôn tập 3', ['zh4-giao-tiep', 'zh4-van-hoa'], 'on3'],
+  [9, 'trung', 'HSK 5 · Ôn tập 1', ['zh5-hoc-tap', 'zh5-tinh-cam'], 'hsk5-on1'], [9, 'trung', 'HSK 5 · Ôn tập 2', ['zh5-suc-khoe', 'zh5-thien-nhien'], 'hsk5-on2'], [9, 'trung', 'HSK 5 · Ôn tập 3', ['zh5-nghe-nghiep', 'zh5-nghe-thuat'], 'hsk5-on3']
 ];
 const DE = {}, DE_DS = [];
 DE_CHUONG.forEach(([lop, mon, ch, ids, ma]) => { const tids = ids.filter(id => T[id]); if (!tids.length) return;
@@ -2268,14 +2269,14 @@ function deDapAn(q) {
   return '';
 }
 function deTheHTML(lop, mon) {
-  const ds = DE_DS.filter(d => d.lop === lop && d.mon === mon); if (!ds.length) return '';
+  const ds = DE_DS.filter(d => (d.lop === lop || mon === 'trung') && d.mon === mon); if (!ds.length) return '';
   return `<h3 class="group-h">📝 Đề ôn chương <span class="small muted">— 12 câu, bốc ngẫu nhiên mỗi lần, chấm điểm 10</span></h3><div class="tlist">${ds.map(d => { const kq = deKqCua(S.att, d.id), tot = kq.length ? Math.max(...kq.map(x => x.diem)) : null, dang = S.deLam && S.deLam[d.id] && !S.deLam[d.id].kq;
     return `<a class="topic de-the" href="#${d.id}"><span class="row"><span class="badge">${esc(d.ch)}</span>${dang ? '<span class="badge wait">Đang làm dở</span>' : ''}${tot != null ? `<span class="badge ok">Cao nhất ${diemVN(tot)} điểm</span>` : ''}</span><b>${esc(d.ten)}</b><span class="small muted">${kq.length ? `Đã làm ${kq.length} lần · lần gần nhất ${diemVN(kq[0].diem)} điểm` : 'Chưa làm lần nào'}</span></a>`; }).join('')}</div>`;
 }
 function viewDe(d) {
   V.q = null; V.de = d.id; S.deLam ??= {};
   const L = S.deLam[d.id], cu = deKqCua(S.att, d.id);
-  const dau = `<p class="small"><a href="#trang-chu" data-de-ve="${d.lop}|${d.mon}">← Về Lớp ${d.lop} · ${esc(D.mon[d.mon].ten)}</a></p><p class="washi">📝 Đề ôn chương · Lớp ${d.lop} · ${esc(D.mon[d.mon].ten)}</p><h1>${esc(d.ch)}: ${esc(d.ten)}</h1>`;
+  const dau = `<p class="small"><a href="#trang-chu" data-de-ve="${d.mon === 'trung' ? S.lop : d.lop}|${d.mon}">← Về Lớp ${d.mon === 'trung' ? S.lop : d.lop} · ${esc(D.mon[d.mon].ten)}</a></p><p class="washi">📝 Đề ôn chương · ${d.mon === 'trung' ? '' : 'Lớp ' + d.lop + ' · '}${esc(D.mon[d.mon].ten)}</p><h1>${esc(d.ch)}: ${esc(d.ten)}</h1>`;
   if (!L) { app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
     <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề có <b>12 câu</b> lấy ngẫu nhiên từ các chủ đề của chương: 6 câu cơ bản, 4 câu vận dụng, 2 câu nâng cao. Mỗi lần làm là một đề mới.</li><li>Thời gian gợi ý: <b>${DE_PHUT} phút</b>. Đồng hồ chỉ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>Trong lúc làm <b>không có gợi ý, không chấm từng câu</b>. Con làm xong cả đề rồi bấm <b>Nộp bài</b> để xem điểm và lời giải.</li><li>Điểm được gửi cho Má. Câu sai sẽ được hẹn ôn lại ở mục 🔁 Ôn lỗi. Đạt từ <b>8 điểm</b> được cộng ⭐ (mỗi đề, mỗi ngày tính một lần).</li></ul>
     <button class="btn pri" data-de="batDau">▶ Bắt đầu làm đề</button></div>
@@ -2337,7 +2338,7 @@ setInterval(() => { const el = $('#deGio'), d = DE[V.de], L = d && S.deLam && S.
 window.__de = { DE_DS, deBoc, deMaHTML: a => deMaHTML(a), ALLQ, saoCua: (a, n) => saoCua(a, n), get S() { return S; }, get ten() { return ROOT.current; } }; // cho kiểm thử tự động
 function deMaHTML(att) {
   const ds = deKqCua(att).slice(0, 15); if (!ds.length) return '';
-  return `<h3>📝 Đề ôn chương con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">Lớp ${x.lop} · ${esc(D.mon[x.mon] ? D.mon[x.mon].ten : x.mon)} · ${esc(x.ten)}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.dung}/${x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<h3>📝 Đề ôn chương con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">${x.mon === 'trung' ? '' : 'Lớp ' + x.lop + ' · '}${esc(D.mon[x.mon] ? D.mon[x.mon].ten : x.mon)} · ${esc(x.ten)}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.dung}/${x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- GIÁO VIÊN ---------- */

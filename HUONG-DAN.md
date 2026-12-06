@@ -407,3 +407,9 @@ Mỗi chủ đề tiếng Trung (lớp 6–9) có thêm 3 thẻ bên cạnh "H�
 - **🃏 Thẻ từ**: thẻ hiện chữ Hán; con tự nhớ rồi bấm "Lật thẻ" để xem pinyin và nghĩa. Bấm "Đã nhớ" hoặc "Chưa nhớ" (thẻ chưa nhớ quay lại sau).
 - **🎧 Luyện nghe**: máy đọc 10 từ, con chọn nghĩa đúng; máy lưu điểm cao nhất.
 Bảng từ được lấy tự động từ phần "Học kiến thức" của chủ đề, nên khi thêm từ vào bảng thì 3 thẻ này cũng có từ mới.
+
+## Bản 1.38 — 06/12/2026: Tiếng Trung HSK 1–5 cho mọi lớp
+- Lớp 6, 7, 8, 9 đều mở được đủ 5 cấp HSK (HSK 1 đến HSK 5), xếp theo nhóm "HSK 1", "HSK 2"… trong môn Tiếng Trung. Các chủ đề dùng chung, nên con làm bài ở lớp nào thì kết quả vẫn giữ nguyên.
+- Thêm **HSK 5**: 6 chủ đề (Học tập hiệu quả; Tình cảm và giao tiếp; Sức khoẻ và giấc ngủ; Thiên nhiên và tài nguyên; Nghề nghiệp và tương lai; Văn học và nghệ thuật), mỗi chủ đề 10 câu có câu luyện tương tự, kèm Luyện viết, Thẻ từ, Luyện nghe.
+- Đề ôn Tiếng Trung có 15 đề (mỗi cấp 3 đề), ghi rõ cấp HSK; điểm các đề đã làm trước đây vẫn giữ.
+- Từ khoá HSK 5 đối chiếu danh mục HSK 5 (đề cương HSK 3.0 năm 2025). Câu hỏi là bản nháp do trợ lí AI soạn, cô xem lại khi có thời gian.

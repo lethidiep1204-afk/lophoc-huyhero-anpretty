@@ -149,6 +149,8 @@ details>div{padding-bottom:12px}
 .lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:14px}
 .lv button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.be-nhac{padding:12px 16px;margin:12px 0;border:2px solid var(--bad);background:var(--bad-soft)}.be-nhac p{margin:6px 0}
+.be-sync{font-size:14px;margin-top:6px}
 .ban-moi{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:2px solid var(--m,#2e7d32);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px #0003;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .de-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;margin:10px 0;position:sticky;top:6px;z-index:5}
 .de-diem{text-align:center;padding:18px}.de-diem .big{font-size:56px;font-weight:800;margin:0;color:var(--m)}.de-diem .big small{font-size:22px;color:var(--muted)}
@@ -519,7 +521,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v52'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v53'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -672,7 +674,8 @@ function updateSync() {
 async function cloudInit() {
   const cham = setTimeout(() => { if (CLOUD.tt === 'dang-tai') { CLOUD.tt = 'khong-ket-noi'; CLOUD.loi = 'Mạng chậm, chưa kết nối được phần đăng nhập.'; veLai(); } }, 12000);
   try {
-    const [A, Au, F] = window.__LH_FB_MOCK || await Promise.all([import(FB_URL('app')), import(FB_URL('auth')), import(FB_URL('firestore'))]);
+    const thu = CLOUD.thuLai ? '?thu=' + CLOUD.thuLai : ''; // tải lại phần đăng nhập khi lần trước mất mạng (06/12/2026)
+    const [A, Au, F] = window.__LH_FB_MOCK || await Promise.all([import(FB_URL('app') + thu), import(FB_URL('auth') + thu), import(FB_URL('firestore') + thu)]);
     const app = A.initializeApp(FB_CFG), auth = Au.getAuth(app);
     let db; try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache() }); } catch (e) { db = F.getFirestore(app); }
     CLOUD.fb = { Au, F, auth, db }; gsNapDs();
@@ -695,10 +698,13 @@ let guiT; function henGui() { if (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.c
 async function guiLen() { // đọc bản trên mạng, gộp với bản trên máy, ghi lại (giao dịch an toàn khi học trên nhiều máy)
   if (!CLOUD.fb || CLOUD.vaiTro !== 'con') return;
   const n = CLOUD.ten, { F, db } = CLOUD.fb, ref = F.doc(db, 'tienDo', idCon(n));
+  let soBu = 0; const dauTien = !CLOUD.daGui;
   try {
     let gop = null;
     await F.runTransaction(db, async tx => {
       const sn = await tx.get(ref), may = sn.exists() ? docSo(sn) : null;
+      const locA = (ROOT.members[n] || {}).att || {}, mayA = (may && may.att) || {};
+      soBu = Object.keys(locA).filter(id => (locA[id].tries || []).length && (!mayA[id] || lastT(locA[id]) > lastT(mayA[id]))).length;
       gop = gopSo(ROOT.members[n], may);
       tx.set(ref, { ten: n, duLieu: JSON.stringify(goiTuSo(gop)), capNhat: Date.now(), banGhi: 1 });
     });
@@ -707,6 +713,7 @@ async function guiLen() { // đọc bản trên mạng, gộp với bản trên 
     const moi = (loc.capNhat || 0) > (gop.capNhat || 0); loc.att = gopAtt(loc.att, gop.att); if (moi) henGui(); else if (gop.capNhat > (loc.capNhat || 0)) { loc.last = gop.last; loc.pos = gop.pos; loc.lop = gop.lop; loc.mon = gop.mon; }
     loc.capNhat = gop.capNhat; ROOT.members[n] = loc; if (ROOT.current === n) S = loc; saveLocal();
     CLOUD.daGui = Date.now(); CLOUD.choGui = false; CLOUD.guiLoi = '';
+    if (dauTien && soBu > 0) toast(`☁ Đã gửi bù ${soBu} câu ${n} làm trên máy này cho Má.`);
   } catch (e) { CLOUD.guiLoi = e && (e.code || e.message) || 'loi'; clearTimeout(guiT); guiT = setTimeout(guiLen, 60000); }
   updateSync();
 }
@@ -1289,13 +1296,21 @@ function viewBe() {
   const loi = loiNhanMa(n), ds = BE.filter(t => beNhom(t) === mon), gau = BE.reduce((a, t) => a + t.cau.filter(q => attHien[q.id]?.solved).length, 0);
   app.innerHTML = `<div class="wrap be-wrap">
     <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)} <button class="be-loa-nho in" data-be-chao aria-label="Nghe lời chào">🔊</button></p>
-      <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p></div></section>
+      <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p><p class="syncline be-sync" id="syncLine">${syncText()}</p></div></section>
+    ${beNhacHTML(true)}
     <div class="be-mon" role="group" aria-label="Chọn môn">${BE_MON.map(([k, ic, ten]) => `<button data-bemon="${k}" aria-pressed="${k === mon}"><span aria-hidden="true">${ic}</span>${ten}</button>`).join('')}</div>
     ${mon === 'anh' ? ltTheHTML() : ''}
     <div class="be-grid">${ds.map(t => { const xo = beXong(t), tong = t.cau.length; return `<a class="be-bai card${xo === tong ? ' xong' : ''}" href="#${t.id}"><span class="ic" aria-hidden="true">${t.icon || '📒'}</span><b>${esc(t.ten)}</b><span class="small muted">${esc(t.bai || '')}</span><span class="be-tien">${xo === tong ? '🏅 Xong rồi!' : `🧸 ${xo}/${tong}`}</span></a>`; }).join('')}</div>
     ${giongHTML()}
     <p class="small muted" style="text-align:center;margin-top:18px">Học liệu phỏng theo SGK lớp 1 (Kết nối tri thức, Global Success) — đang chờ đối chiếu SGK. Thơ xưa là đồng dao, ca dao dân gian.</p>
   </div>`;
+}
+// Nhắc khi máy chưa gửi được kết quả của bé cho Má (06/12/2026): hiện khung nhắc, đọc to một lần mỗi lần mở web.
+const beGuiDuoc = () => CLOUD.maXem || (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) || CLOUD.tt === 'dang-tai';
+function beNhacHTML(noi) {
+  if (beGuiDuoc()) return '';
+  if (noi && !window.__beNhac) { window.__beNhac = 1; setTimeout(() => /^#?(trang-chu)?$/.test(location.hash) && !(window.speechSynthesis && speechSynthesis.speaking) && beNoi(CLOUD.tt === 'khong-ket-noi' ? 'Máy chưa có mạng. Con nhờ Má kiểm tra wifi nhé.' : 'Con nhờ Má đăng nhập tài khoản cho con nhé.'), 900); }
+  return `<div class="card ruled be-nhac" role="alert"><b>⚠️ Kết quả của bé chưa gửi được cho Má</b><p>${CLOUD.tt === 'khong-ket-noi' ? 'Máy đang mất mạng. Bé cứ học, bài làm được lưu trên máy này và sẽ tự gửi bù khi có mạng.' : 'Máy này chưa đăng nhập tài khoản của bé. Má bấm nút dưới để đăng nhập; bài bé đã làm trên máy này sẽ được gửi bù cho Má.'}</p>${CLOUD.tt === 'khong-ket-noi' ? '' : '<a class="btn sm pri" href="#chon-nguoi-hoc">🔑 Đăng nhập cho bé</a>'}</div>`;
 }
 function viewBeBai(t) {
   if (!V.be || V.be.tid !== t.id) { const k = t.cau.findIndex(q => !S.att[q.id]?.solved); V.be = { tid: t.id, i: k < 0 ? 0 : k, sai: 0, xong: false }; }
@@ -1308,13 +1323,14 @@ function viewBeBai(t) {
       <p class="row" style="justify-content:center;gap:10px"><button class="btn" data-be="lai">🔁 Làm lại bài này</button><a class="btn pri" href="#trang-chu">🏠 Chọn bài khác</a></p></section></div>`;
     if (laTrungBe(t)) noiTrung(ZH_LOI.xong[0]); else if (laAnhBe(t)) beNoiEn(EN_LOI.xong[0]); else beNoi('Hoan hô! Con học xong bài rồi.'); return;
   }
-  const q = t.cau[b.i], r = S.att[q.id], daDung = !!r?.solved, sai = b.sai;
+  const q = t.cau[b.i], r = S.att[q.id], daDung = !!r?.solved, sai = b.sai, nhacBe = beNhacHTML();
   const thu = r?.tries?.length ? r.tries.filter(x => x.lan === b.lan) : [];
   const nutSai = new Set(thu.filter(x => !x.ok).map(x => x.a));
   const hien = b.hien; // 'dung' | 'dapan' | null
   const A = laAnhBe(t), Z = laTrungBe(t), H = A ? enHoi(q) : null, ZH = Z ? zhHoi(q) : null, kh = b.kh || (Z ? khenZh() : A ? khenEn() : [khen(), '']);
   app.innerHTML = `<div class="wrap be-wrap">
     <div class="row" style="justify-content:space-between;align-items:center"><a class="btn sm ghost" href="#trang-chu">← Góc của bé</a><span class="small muted">${esc(t.nguon || '')}</span></div>
+    ${nhacBe}
     <h1 class="be-ten">${t.icon || ''} ${esc(t.ten)}</h1>
     <div class="be-dots" aria-label="Các câu">${t.cau.map((x, k) => `<button data-be-go="${k}" class="${k === b.i ? 'cur ' : ''}${S.att[x.id]?.solved ? 'ok' : S.att[x.id]?.tries?.length ? 'bad' : ''}" aria-label="Câu ${k + 1}">${S.att[x.id]?.solved ? '🧸' : k + 1}</button>`).join('')}</div>
     ${t.doc ? `<section class="be-doc card ruled"><div class="row" style="justify-content:space-between"><b>${esc(t.the || '')}: ${esc(t.ten)}</b><button class="btn sm soft" data-be="doc-ca">🔊 Nghe cả bài</button></div>${t.doc.map((d, k) => `<p><button class="be-dong" data-be-dong="${k}" title="Bấm để nghe câu này">${esc(d)}</button></p>`).join('')}</section>` : ''}
@@ -1613,7 +1629,9 @@ const ltTheHTML = () => `<a class="card lt-moi" href="#long-tieng"><span class="
 function syncText() {
   if (CLOUD.maXem) return '👀 Má đang xem sổ tay của ' + CLOUD.maXem + ' (kết quả mới nhất trên mạng). Má làm thử bài sẽ không tính vào kết quả của con.';
   if (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) return CLOUD.choGui || CLOUD.guiLoi ? '☁… Kết quả đang chờ có mạng để gửi cho Má.' : CLOUD.daGui ? `☁✓ Đã lưu lên mạng lúc ${fmtTime(CLOUD.daGui)} — Má xem được ngay.` : '☁✓ Đã đăng nhập: làm bài là kết quả tự gửi cho Má.';
-  if (CLOUD.tt === 'khong-ket-noi') return '📴 Chưa có mạng: kết quả lưu trên máy này, có mạng sẽ tự gửi.';
+  if (CLOUD.tt === 'khong-ket-noi') return '📴 Chưa kết nối được mạng: kết quả đang lưu trên máy này, có mạng sẽ tự thử gửi lại cho Má.';
+  if (CLOUD.tt === 'dang-tai') return '☁ Đang kết nối để gửi kết quả cho Má…';
+  if (ROOT.current && MEMBERS.includes(ROOT.current) && CLOUD.vaiTro !== 'me') return `⚠ Máy này chưa đăng nhập tài khoản của ${ROOT.current}: kết quả chỉ lưu trên máy này, chưa gửi cho Má.`;
   return '';
 }
 function hnHTML() {
@@ -2674,6 +2692,10 @@ function nhanMa(raw) {
 window.__lophoc = { grade, parseNum, checkOpen, strip, biKhoa, anDapSo, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD, sao: () => saoCua(S.att, ROOT.current), statsHTML };
 route();
 cloudInit();
+// Lúc mở web mà mất mạng thì phần đăng nhập chưa tải được: có mạng lại sẽ tự thử lại, để kết quả của con được gửi bù cho Má.
+function thuKetNoiLai() { if (CLOUD.fb || CLOUD.tt !== 'khong-ket-noi' || !navigator.onLine || CLOUD.dangThu) return; CLOUD.dangThu = true; CLOUD.thuLai = (CLOUD.thuLai || 0) + 1; CLOUD.tt = 'dang-tai'; updateSync(); cloudInit().finally(() => { CLOUD.dangThu = false; }); }
+addEventListener('online', thuKetNoiLai); setInterval(thuKetNoiLai, 2 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; thuKetNoiLai(); if (CLOUD.vaiTro === 'con' && (CLOUD.choGui || CLOUD.guiLoi)) guiLen(); });
 }
 }
 </script>

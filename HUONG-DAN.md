@@ -375,3 +375,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Chỉ sửa cách hiển thị, không thay đổi dữ liệu kết quả của các con.
 - Lưu ý: con làm bài trên máy chưa đăng nhập tài khoản của con thì kết quả chỉ lưu trên máy đó, không gửi lên mạng. Con nên đăng nhập trước khi học.
 - (Ghi chú kĩ thuật: mỗi lần đăng bản mới, tăng số phiên bản ở cả sw.js và dòng BAN_WEB trong index.html.)
+
+## Bản 1.33 — 06/12/2026: kết quả của bé Nhiên không bị mất
+- **Trang của bé có dòng trạng thái** dưới số sao: "☁✓ Đã lưu lên mạng…" khi đã gửi cho Má; "📴 Chưa kết nối được mạng…" khi mất mạng; "⚠ Máy này chưa đăng nhập…" khi chưa đăng nhập.
+- **Nhắc ngay khi kết quả chưa gửi được:** trang bé và từng bài hiện khung đỏ "⚠️ Kết quả của bé chưa gửi được cho Má" kèm nút "🔑 Đăng nhập cho bé". Ở trang chính của bé, máy đọc to một lần: "Con nhờ Má đăng nhập tài khoản cho con nhé" (hoặc nhắc kiểm tra wifi).
+- **Gửi bù:** bài bé làm trên một máy lúc chưa đăng nhập hoặc mất mạng vẫn lưu trên máy đó. Khi máy có mạng lại, web tự kết nối lại (trước đây phải tải lại trang). Khi đăng nhập tài khoản của bé trên máy đó, kết quả được gửi bù cho Má và hiện thông báo "☁ Đã gửi bù … câu".
+- **Lấy lại bài 2 hôm 4–5/12:** Má mở web trên chiếc máy tính bé đã học, đăng nhập tài khoản của bé; nếu bài còn lưu trên máy đó thì sẽ được gửi bù.

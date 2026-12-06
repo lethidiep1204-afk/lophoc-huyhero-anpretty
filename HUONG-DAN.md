@@ -381,3 +381,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - **Nhắc ngay khi kết quả chưa gửi được:** trang bé và từng bài hiện khung đỏ "⚠️ Kết quả của bé chưa gửi được cho Má" kèm nút "🔑 Đăng nhập cho bé". Ở trang chính của bé, máy đọc to một lần: "Con nhờ Má đăng nhập tài khoản cho con nhé" (hoặc nhắc kiểm tra wifi).
 - **Gửi bù:** bài bé làm trên một máy lúc chưa đăng nhập hoặc mất mạng vẫn lưu trên máy đó. Khi máy có mạng lại, web tự kết nối lại (trước đây phải tải lại trang). Khi đăng nhập tài khoản của bé trên máy đó, kết quả được gửi bù cho Má và hiện thông báo "☁ Đã gửi bù … câu".
 - **Lấy lại bài 2 hôm 4–5/12:** Má mở web trên chiếc máy tính bé đã học, đăng nhập tài khoản của bé; nếu bài còn lưu trên máy đó thì sẽ được gửi bù.
+
+## Bản 1.34 — 06/12/2026: Tiếng Trung đợt 1 (chia lớp, thêm câu, bé thêm từ)
+- **Chia theo lớp:** lớp 6 học 6 chủ đề HSK 1, lớp 7 học 6 chủ đề HSK 2. Lớp 8 (HSK 3) và lớp 9 (HSK 4) hiện "Đang biên soạn" (đợt 2, đợt 3). Tiến độ cũ của các con giữ nguyên.
+- **Thêm câu:** mỗi chủ đề HSK 1–2 thêm 10 câu (mã -11 đến -20; 4 cơ bản, 4 vận dụng, 2 nâng cao), mỗi câu có câu tương tự. Nay mỗi chủ đề có 20 câu. Có thêm dạng "chọn tất cả đáp án đúng", "tìm câu sai", đọc hiểu đoạn ngắn và tính số bằng chữ Hán.
+- **Đề ôn chương tiếng Trung:** lớp 6 và lớp 7 mỗi lớp 3 đề, mỗi đề gộp 2 chủ đề. Cách làm và chấm giống đề Toán, KHTN.
+- **Bé Nhiên:** bài 6 (Hoa quả) thêm 橙子 (quả cam), 草莓 (dâu tây); bài 7 (Cơ thể) thêm 鼻子 (cái mũi), 牙 (cái răng). Mỗi bài có thêm thẻ chữ, nét viết và 6 câu hỏi (nghe, nhìn hình, nhìn chữ), giữ nguyên 9 câu cũ.
+- Từ vựng dùng lại bảng từ của từng chủ đề (đã đối chiếu danh mục HSK 1–2, đề cương 11/2025); từ ngoài danh mục có ghi nghĩa ngay trong câu. Kiểm thử tự động 10 747 phép, không lỗi.

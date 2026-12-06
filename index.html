@@ -480,7 +480,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=abd518d3"></script>
+<script src="hoc-lieu.js?v=61afe14f"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -521,7 +521,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v53'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v54'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1680,7 +1680,7 @@ function viewHome() {
       if (x.id && T[x.id]) { const t = T[x.id], d = topicDone(t); return `<a class="topic" href="#bai-${t.id}"><span class="row"><span class="badge">Chủ đề mẫu</span>${srcBadge(t)}</span><b>${esc(t.ten)}</b>${x.sgk ? `<span class="small muted">${esc(x.sgk)}</span>` : ''}<span class="meter" aria-hidden="true"><i style="width:${d / t.cauHoi.length * 100}%"></i></span><span class="small muted">Đã làm đúng ${d}/${t.cauHoi.length} câu</span></a>`; }
       return `<div class="topic draft"><span class="badge plain">Đang biên soạn</span><b>${esc(x.ten)}</b>${x.sgk ? `<span class="small">${esc(x.sgk)}</span>` : ''}</div>`;
     }).join('')}</div>`).join('') || '<p class="muted">Chưa có chủ đề.</p>'}
-    ${['toan', 'khtn'].includes(S.mon) ? deTheHTML(S.lop, S.mon) : ''}
+    ${['toan', 'khtn', 'trung'].includes(S.mon) ? deTheHTML(S.lop, S.mon) : ''}
     <p class="note">Chủ đề có ghi số bài, số trang đã được đối chiếu với mục lục SGK (lớp 7, 8) hoặc sách giáo viên — SGV (lớp 6). Các chủ đề còn lại là tên dự kiến theo mạch nội dung, chưa đối chiếu.</p>
   </section>
   <details style="margin-top:24px"><summary>📤 Gửi mã kết quả cho Má (chỉ cần khi không đăng nhập được)</summary><div>
@@ -2151,11 +2151,14 @@ const DE_CHUONG = [
   [8, 'khtn', 'Chương 6', ['vl8-nhiet']], [8, 'khtn', 'Chương 7', ['sh8-co-the']], [8, 'khtn', 'Chương 8', ['sh8-moi-truong']],
   [9, 'toan', 'Chương I', ['toan9-he-phuong-trinh']], [9, 'toan', 'Chương II', ['toan9-bat-phuong-trinh']], [9, 'toan', 'Chương III', ['toan9-can-bac-hai']], [9, 'toan', 'Chương VI', ['toan9-bac-hai']],
   [9, 'khtn', 'Chương 1', ['vl9-co-nang']], [9, 'khtn', 'Chương 2', ['vl9-anh-sang']], [9, 'khtn', 'Chương 3–4', ['vl9-dien']], [9, 'khtn', 'Chương 6', ['hh9-kim-loai']], [9, 'khtn', 'Chương 7–8', ['hh9-huu-co']],
-  [9, 'khtn', 'Chương 11–13', ['sh9-di-truyen']], [9, 'khtn', 'Chương 14', ['sh9-tien-hoa']]
+  [9, 'khtn', 'Chương 11–13', ['sh9-di-truyen']], [9, 'khtn', 'Chương 14', ['sh9-tien-hoa']],
+  // Tiếng Trung (06/12/2026): lớp 6 = HSK 1, lớp 7 = HSK 2; mỗi đề gộp 2 chủ đề
+  [6, 'trung', 'Ôn tập 1', ['zh1-chao-hoi', 'zh1-so-dem'], 'on1'], [6, 'trung', 'Ôn tập 2', ['zh1-gia-dinh', 'zh1-an-uong'], 'on2'], [6, 'trung', 'Ôn tập 3', ['zh1-thoi-gian', 'zh1-noi-chon'], 'on3'],
+  [7, 'trung', 'Ôn tập 1', ['zh2-thoi-tiet', 'zh2-so-sanh'], 'on1'], [7, 'trung', 'Ôn tập 2', ['zh2-le-guo', 'zh2-dang-lam'], 'on2'], [7, 'trung', 'Ôn tập 3', ['zh2-bo-ngu-de', 'zh2-lien-tu'], 'on3']
 ];
 const DE = {}, DE_DS = [];
-DE_CHUONG.forEach(([lop, mon, ch, ids]) => { const tids = ids.filter(id => T[id]); if (!tids.length) return;
-  const id = 'de-' + lop + mon + '-' + ch.replace(/^Chương\s*/, '').replace(/[^0-9A-Za-z]+/g, '-').toLowerCase();
+DE_CHUONG.forEach(([lop, mon, ch, ids, ma]) => { const tids = ids.filter(id => T[id]); if (!tids.length) return;
+  const id = 'de-' + lop + mon + '-' + (ma || ch.replace(/^Chương\s*/, '').replace(/[^0-9A-Za-z]+/g, '-').toLowerCase());
   DE[id] = { id, lop, mon, ch, tids, ten: tids.map(t => T[t].ten).join(' · ') }; DE_DS.push(DE[id]); });
 const DE_CO_CAU = { 'co-ban': 6, 'van-dung': 4, 'nang-cao': 2 }, DE_PHUT = 20;
 const deDung = q => q && ['so', 'chon1', 'chonNhieu', 'chu'].includes(q.loai) && DE_CO_CAU[q.muc] && !q.dot;

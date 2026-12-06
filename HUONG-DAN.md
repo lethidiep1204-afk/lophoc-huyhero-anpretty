@@ -394,3 +394,9 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Mỗi chủ đề: bảng từ có nút nghe, ngữ pháp, ví dụ, 10 câu (4 cơ bản, 4 vận dụng, 2 nâng cao), mỗi câu có câu tương tự. Thêm 3 đề ôn chương tiếng Trung lớp 8.
 - Từ khoá đối chiếu danh mục HSK 3 (500 từ, cộng dồn 1000 từ) của đề cương HSK 3.0 tháng 11/2025 qua studycli.org (xem 06/12/2026). Từ không có trong danh mục cấp 3 (医生, 药, 头疼, 衣服, 颜色, 考试, 爱好, 地铁…) được ghi chú ngay trong bảng từ.
 - Kiểm thử tự động 11 005 phép, không lỗi.
+
+## Bản 1.36 — 06/12/2026: Tiếng Trung đợt 3 — HSK 4 cho lớp 9
+- Lớp 9 có 6 chủ đề HSK 4: Khoa học và Internet (不仅…而且), Du lịch và kế hoạch (于是), Nghề nghiệp và ước mơ (即使…也), Bảo vệ môi trường (因此, 只要…就), Giao tiếp và tình bạn (无论…都), Lễ hội và văn hoá (尽管…还是).
+- Mỗi chủ đề: bảng từ có nút nghe, ngữ pháp, ví dụ, 10 câu (4 cơ bản, 4 vận dụng, 2 nâng cao), mỗi câu có câu tương tự. Thêm 3 đề ôn chương tiếng Trung lớp 9.
+- Từ khoá đối chiếu danh mục HSK 4 (1000 từ mới, cộng dồn 2000 từ) của đề cương HSK 3.0 tháng 11/2025 qua studycli.org (xem 06/12/2026). Một số từ quen không có trong danh mục cấp 4 (春节, 中秋节, 文化, 传统, 节日, 旅游, 习惯, 努力…) được ghi chú trong bảng từ.
+- Tiếng Trung nay đủ 4 lớp: lớp 6 HSK 1, lớp 7 HSK 2, lớp 8 HSK 3, lớp 9 HSK 4; mỗi lớp 6 chủ đề và 3 đề ôn. Kiểm thử tự động 11 255 phép, không lỗi.

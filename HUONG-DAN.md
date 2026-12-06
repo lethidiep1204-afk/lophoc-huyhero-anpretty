@@ -420,3 +420,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Mỗi chủ đề 20 câu (có câu luyện tương tự): 8 câu cơ bản về nghĩa từ, nhận chữ, cách đọc; 12 câu vận dụng và nâng cao về mẫu câu. Có sẵn Luyện viết, Thẻ từ, Luyện nghe.
 - Thêm 4 đề ôn: HSK 1 · Ôn tập 4, 5 và HSK 2 · Ôn tập 4, 5 (Tiếng Trung có tổng 19 đề).
 - Từ vựng đối chiếu danh mục HSK 1 và HSK 2 (đề cương HSK 3.0); từ thuộc cấp khác có nhãn trong bảng từ. Câu hỏi là bản nháp do trợ lí AI soạn, cô xem lại khi có thời gian.
+
+## Bản 1.40 — 06/12/2026: 12 chủ đề HSK 1–2 lên 30 câu
+- 6 chủ đề HSK 1 (Chào hỏi, Số đếm, Gia đình, Ăn uống, Thời gian, Nơi chốn) và 6 chủ đề HSK 2 (Thời tiết, So sánh, 了/过, Đang làm – sắp làm, Bổ ngữ 得, Liên từ): mỗi chủ đề thêm 10 câu (mã -21 đến -30), từ 20 lên 30 câu, đều có câu luyện tương tự.
+- Câu 21–25: ôn nghĩa từ, nhận chữ, cách đọc theo bảng từ của chủ đề. Câu 26–30: vận dụng và nâng cao (mẫu câu, đọc hiểu, tìm câu sai).
+- Kết quả các con đã làm ở 20 câu cũ vẫn giữ nguyên. Đề ôn tự lấy thêm câu mới.

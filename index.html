@@ -149,6 +149,11 @@ details>div{padding-bottom:12px}
 .lv button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;font-size:14px}
 .lv button[aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.zh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.zh-chip{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:4px 10px;font-size:18px}.zh-chip.on{border-color:var(--m);color:var(--m)}.zh-chip.ok{background:var(--ok-soft)}
+.zh-o-viet{padding:14px;text-align:center}.zh-viet-o{width:150px;height:150px;border:2px dashed var(--line);border-radius:10px;background:repeating-linear-gradient(0deg,transparent 0 74px,#0001 74px 76px),repeating-linear-gradient(90deg,transparent 0 74px,#0001 74px 76px);touch-action:none}
+.zh-the-lat{padding:22px;text-align:center;margin:10px 0}.zh-the-lat .mat{font-size:64px;line-height:1.2}
+.zh-luyen .opt{width:100%;text-align:left;display:flex;gap:8px}.zh-luyen .opt.ok{background:var(--ok-soft);border-color:var(--ok)}.zh-luyen .opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+.tabs{flex-wrap:wrap}
 .be-nhac{padding:12px 16px;margin:12px 0;border:2px solid var(--bad);background:var(--bad-soft)}.be-nhac p{margin:6px 0}
 .be-sync{font-size:14px;margin-top:6px}
 .ban-moi{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:2px solid var(--m,#2e7d32);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px #0003;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -480,7 +485,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=7eabd82e"></script>
+<script src="hoc-lieu.js?v=1f25f24b"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -521,7 +526,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v56'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v57'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1698,7 +1703,7 @@ function viewHome() {
 /* ---------- TRANG CHỦ ĐỀ ---------- */
 function viewTopic(t) {
   if (V.tid !== t.id) V = { tid: t.id, ui: {}, tutorOpen: V.tutorOpen || false, mode: V.mode || 'bai', logs: V.logs || {} };
-  const tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen';
+  let tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen'; if (['viet', 'the', 'nghe'].includes(tab) && !zhCo(t)) tab = 'hoc';
   const pos = S.pos[t.id] || { i: 0, tt: false };
   S.mon = t.mon; S.lop = t.lop;
   app.innerHTML = `<div class="lay m-${t.mon}${V.tutorOpen && tab === 'luyen' ? ' tut' : ''}" id="lay">
@@ -1707,13 +1712,14 @@ function viewTopic(t) {
       <div class="row" style="margin-bottom:10px"><button class="btn sm pick" data-act="pick">☰ Chọn bài</button><a class="btn sm ghost" href="#trang-chu">← Trang chủ</a></div>
       <div class="paper">
         <div class="thead"><div class="ic">${ICONS[t.mon]()}</div><div><div class="crumb">${lopCh(t)}${esc(D.mon[t.mon].ten)} · ${esc(t.phanMon)}</div><h1 style="font-size:clamp(26px,3.6vw,38px)">${esc(t.ten)}</h1><span class="row" style="gap:6px">${srcBadge(t)}${t.sgk ? `<span class="badge plain">${esc(t.sgk)}</span>` : ''}</span></div></div>
-        <div class="tabs" role="tablist">${t.bai ? `<button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">📖 Học kiến thức</button>` : ''}<button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button></div>
-        <div id="pane">${tab === 'hoc' ? learnHTML(t) : ''}</div>
+        <div class="tabs" role="tablist">${t.bai ? `<button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">📖 Học kiến thức</button>` : ''}<button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button>${zhTabs(t).map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+        <div id="pane">${tab === 'hoc' ? learnHTML(t) : ['viet', 'the', 'nghe'].includes(tab) ? zhPaneHTML(t, tab) : ''}</div>
       </div>
     </section>
     <aside class="tutor" id="tutor" ${V.tutorOpen && tab === 'luyen' ? '' : 'hidden'} aria-label="Gia sư"></aside>
   </div>`;
   if (tab === 'luyen') { renderQ(t, pos.i, pos.tt); }
+  if (tab === 'viet' && zhCo(t)) setTimeout(() => zhVietChay(t, 'mau'), 50);
 }
 function sideHTML(t) {
   const cat = D.danhMuc[t.lop] || {};
@@ -1731,6 +1737,83 @@ function learnHTML(t) {
   <div class="row"><button class="btn pri" data-tab="luyen">Sang phần luyện tập →</button><button class="btn ghost" data-act="srcLesson">Xem nguồn bài giảng</button></div>
   <div id="srcLesson" hidden>${srcHTML({ nguon: b.nguon, kiemTra: { dapAn: 'khong-ap-dung', doiChieuNguon: /^Đã đối chiếu/.test(b.nguon?.canCu || '') ? 'da-doi-chieu' : 'cho-doi-chieu', giaoVienDuyet: false } }, true)}</div>`;
 }
+
+/* ---------- TIẾNG TRUNG: LUYỆN VIẾT, THẺ TỪ, LUYỆN NGHE (06/12/2026) ----------
+   Dùng bảng từ của từng chủ đề (t.tuVung). Tiến độ lưu trong sổ của con: S.zhViet (từ đã tập viết), S.zhNho (từ đã nhớ), S.zhNghe (điểm nghe cao nhất). */
+const zhCo = t => t.mon === 'trung' && t.tuVung && t.tuVung.length;
+const zhHanOnly = s => [...String(s)].filter(c => /\p{Script=Han}/u.test(c)).join('');
+const zhTabs = t => zhCo(t) ? [['viet', '✍️ Luyện viết'], ['the', '🃏 Thẻ từ'], ['nghe', '🎧 Luyện nghe']] : [];
+function zhPaneHTML(t, tab) {
+  S.zhViet ??= {}; S.zhNho ??= {}; S.zhNghe ??= {};
+  const tv = t.tuVung;
+  if (tab === 'viet') {
+    const da = new Set(S.zhViet[t.id] || []), chon = V.zv && V.zv.tid === t.id ? V.zv.w : tv.findIndex(x => zhHanOnly(x.h));
+    const w = tv[chon] || tv[0];
+    return `<div class="sec zh-luyen"><h3>✍️ Luyện viết chữ Hán</h3><p class="small muted">Chọn một từ. Bấm <b>Xem mẫu</b> để xem thứ tự nét, rồi bấm <b>Tập viết</b> và dùng ngón tay (hoặc chuột) viết từng nét vào ô. Viết sai, máy sẽ nhắc; sai 2 lần, máy gợi ý nét đúng.</p>
+      <div class="zh-chips">${tv.map((x, i) => zhHanOnly(x.h) ? `<button class="zh-chip${i === chon ? ' on' : ''}${da.has(x.h) ? ' ok' : ''}" data-zv-chon="${i}"><span class="zh">${esc(x.h)}</span>${da.has(x.h) ? ' ✓' : ''}</button>` : '').join('')}</div>
+      <div class="card ruled zh-o-viet"><p><span class="zh" style="font-size:34px">${esc(w.h)}</span> <span class="py">${esc(w.p)}</span> — ${esc(w.n)} <button type="button" class="zh-loa" data-zh="${esc(w.h)}" aria-label="Nghe">🔊</button></p>
+        <div class="row" style="justify-content:center;gap:10px" id="zvKhung">${[...zhHanOnly(w.h)].map((c, k) => `<div class="zh-viet-o" id="zvO${k}"></div>`).join('')}</div>
+        <p class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn sm soft" data-zv="mau">▶ Xem mẫu</button><button class="btn sm pri" data-zv="tap">✍️ Tập viết</button></p>
+        <p id="zvFb" class="small" role="status" style="text-align:center"></p></div>
+      <p class="small muted">Đã tập viết xong <b>${da.size}/${tv.filter(x => zhHanOnly(x.h)).length}</b> từ của chủ đề.</p></div>`;
+  }
+  if (tab === 'the') {
+    const nho = new Set(S.zhNho[t.id] || []);
+    if (!V.zt || V.zt.tid !== t.id) V.zt = { tid: t.id, ds: tv.map((_, i) => i).filter(i => !nho.has(tv[i].h)), lat: false };
+    const z = V.zt, w = tv[z.ds[0]];
+    return `<div class="sec zh-luyen"><h3>🃏 Thẻ từ vựng</h3><p class="small muted">Nhìn chữ Hán, tự đọc và nhớ nghĩa, rồi bấm <b>Lật thẻ</b> để kiểm tra. Nhớ rồi bấm <b>Đã nhớ</b>; chưa nhớ, thẻ sẽ quay lại sau.</p>
+      <p class="small">Đã nhớ <b>${nho.size}/${tv.length}</b> từ</p><span class="meter" aria-hidden="true"><i style="width:${nho.size / tv.length * 100}%"></i></span>
+      ${w ? `<div class="card ruled zh-the-lat${z.lat ? ' lat' : ''}"><div class="zh mat">${esc(w.h)}</div>${z.lat ? `<div class="py" style="font-size:22px">${esc(w.p)}</div><div style="font-size:20px">${esc(w.n)}</div>` : '<div class="small muted">Bấm "Lật thẻ" để xem pinyin và nghĩa</div>'}
+        <p class="row" style="justify-content:center;gap:8px;margin-top:12px"><button type="button" class="btn sm soft zh-loa" data-zh="${esc(w.h)}">🔊 Nghe</button>${z.lat ? '<button class="btn sm pri" data-zt="nho">✓ Đã nhớ</button><button class="btn sm" data-zt="chua">↻ Chưa nhớ</button>' : '<button class="btn sm pri" data-zt="lat">🔄 Lật thẻ</button>'}</p></div>
+        <p class="small muted" style="text-align:center">Còn ${z.ds.length} thẻ trong lượt này</p>`
+        : `<div class="card ruled" style="padding:18px;text-align:center"><p class="big">🎉</p><p>Con đã nhớ hết từ của chủ đề này!</p><button class="btn sm" data-zt="lai">🔁 Ôn lại từ đầu</button></div>`}</div>`;
+  }
+  if (tab === 'nghe') {
+    if (!V.zn || V.zn.tid !== t.id) V.zn = null;
+    const tot = S.zhNghe[t.id];
+    if (!V.zn) return `<div class="sec zh-luyen"><h3>🎧 Luyện nghe</h3><p class="small muted">Máy đọc một từ trong chủ đề. Con nghe rồi chọn nghĩa đúng. Mỗi lượt 10 câu; bấm 🔊 để nghe lại.</p>${tot != null ? `<p class="small">Điểm cao nhất: <b>${tot}/10</b></p>` : ''}<button class="btn pri" data-zn="batDau">▶ Bắt đầu nghe</button></div>`;
+    const z = V.zn;
+    if (z.i >= z.ds.length) return `<div class="sec zh-luyen"><div class="card ruled" style="padding:18px;text-align:center"><p class="big">${z.dung >= 8 ? '🌟' : '👍'}</p><p>Con nghe đúng <b>${z.dung}/${z.ds.length}</b> câu.</p><button class="btn pri" data-zn="batDau">🔁 Nghe lượt mới</button></div></div>`;
+    const c = z.ds[z.i];
+    return `<div class="sec zh-luyen"><h3>🎧 Câu ${z.i + 1}/${z.ds.length}</h3><p><button type="button" class="btn soft zh-loa" data-zh="${esc(c.w.h)}">🔊 Nghe lại</button></p>
+      <div class="opts">${c.lc.map((x, k) => `<button class="opt${z.chon != null ? (k === c.dung ? ' ok' : k === z.chon ? ' bad' : '') : ''}" data-zn-chon="${k}" ${z.chon != null ? 'disabled' : ''}><span class="k">${'ABCD'[k]}.</span><span>${esc(x)}</span></button>`).join('')}</div>
+      ${z.chon != null ? `<p class="small">${z.chon === c.dung ? '✓ Đúng rồi!' : '✗ Chưa đúng.'} Từ vừa nghe: <span class="zh">${esc(c.w.h)}</span> <span class="py">(${esc(c.w.p)})</span> — ${esc(c.w.n)}</p><button class="btn pri" data-zn="tiep">${z.i + 1 < z.ds.length ? 'Câu tiếp →' : 'Xem kết quả'}</button>` : ''}</div>`;
+  }
+  return '';
+}
+function zhNgheBoc(t) {
+  const tv = t.tuVung, cung = TOPICS.filter(x => x.mon === 'trung' && x.lop === t.lop && x.tuVung).flatMap(x => x.tuVung);
+  const ds = tronDs(tv).slice(0, 10);
+  while (ds.length < 10) ds.push(tv[Math.floor(Math.random() * tv.length)]);
+  return ds.map(w => { const nhieu = tronDs([...new Set(tv.concat(cung).map(x => x.n).filter(n => n !== w.n))]).slice(0, 3), lc = tronDs([w.n, ...nhieu]); return { w, lc, dung: lc.indexOf(w.n) }; });
+}
+let zvWriters = [];
+async function zhVietChay(t, kieu) {
+  const w = t.tuVung[V.zv ? V.zv.w : 0], chu = [...zhHanOnly(w.h)], fb = $('#zvFb');
+  try {
+    const HW = await napHW(); zvWriters = chu.map((c, k) => { const o = $('#zvO' + k); if (o) o.innerHTML = ''; return HW.create('zvO' + k, c, { width: 150, height: 150, padding: 8, showOutline: true, strokeColor: '#b3261e', highlightColor: '#2e7d32', drawingWidth: 18, showHintAfterMisses: 2, strokeAnimationSpeed: 0.9, delayBetweenStrokes: 250 }); });
+    if (kieu === 'mau') { noiTrung(w.h); for (const x of zvWriters) await new Promise(r => x.animateCharacter({ onComplete: r })); if (fb) fb.textContent = 'Con bấm "Tập viết" để tự viết nhé.'; return; }
+    let k = 0, sai = 0; if (fb) fb.textContent = 'Viết chữ thứ 1' + (chu.length > 1 ? '/' + chu.length : '') + ' theo đúng thứ tự nét.';
+    const tiep = () => { if (k >= zvWriters.length) { if (fb) fb.innerHTML = sai ? `✓ Xong rồi! Con viết sai ${sai} nét, tập thêm lần nữa cho nhớ nhé.` : '🌟 Tuyệt vời! Con viết đúng hết các nét.'; S.zhViet[t.id] = [...new Set([...(S.zhViet[t.id] || []), w.h])]; save(); noiTrung(w.h); const c = $(`[data-zv-chon="${V.zv ? V.zv.w : 0}"]`); if (c) { c.classList.add('ok'); if (!/✓/.test(c.textContent)) c.insertAdjacentText('beforeend', ' ✓'); } return; }
+      zvWriters[k].quiz({ onMistake: () => { sai++; if (fb) fb.textContent = 'Chưa đúng nét, con thử lại. Nhớ viết từ trên xuống, từ trái sang phải.'; }, onCorrectStroke: () => { if (fb) fb.textContent = '✓ Đúng nét!'; }, onComplete: () => { k++; tiep(); } }); };
+    tiep();
+  } catch (e) { if (fb) fb.textContent = 'Máy cần có mạng để tải nét chữ. Con thử lại khi có mạng nhé.'; }
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-zv],[data-zv-chon],[data-zt],[data-zn],[data-zn-chon]'); if (!b) return;
+  const t = T[V.tid]; if (!t || !zhCo(t)) return;
+  if (b.dataset.zvChon != null) { V.zv = { tid: t.id, w: +b.dataset.zvChon }; $('#pane').innerHTML = zhPaneHTML(t, 'viet'); zhVietChay(t, 'mau'); return; }
+  if (b.dataset.zv) { V.zv ??= { tid: t.id, w: t.tuVung.findIndex(x => zhHanOnly(x.h)) }; zhVietChay(t, b.dataset.zv); return; }
+  if (b.dataset.zt) { const z = V.zt; if (!z) return; const k = b.dataset.zt;
+    if (k === 'lat') { z.lat = true; noiTrung(t.tuVung[z.ds[0]].h); }
+    if (k === 'nho') { const w = t.tuVung[z.ds.shift()]; S.zhNho[t.id] = [...new Set([...(S.zhNho[t.id] || []), w.h])]; save(); z.lat = false; }
+    if (k === 'chua') { z.ds.push(z.ds.shift()); z.lat = false; }
+    if (k === 'lai') { S.zhNho[t.id] = []; save(); V.zt = null; }
+    $('#pane').innerHTML = zhPaneHTML(t, 'the'); return; }
+  if (b.dataset.znChon != null) { const z = V.zn; if (!z || z.chon != null) return; z.chon = +b.dataset.znChon; const c = z.ds[z.i]; if (z.chon === c.dung) z.dung++; $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); return; }
+  if (b.dataset.zn === 'batDau') { V.zn = { tid: t.id, ds: zhNgheBoc(t), i: 0, dung: 0, chon: null }; $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); { const h = V.zn.ds[0].w.h; setTimeout(() => noiTrung(h), 300); } return; }
+  if (b.dataset.zn === 'tiep') { const z = V.zn; z.i++; z.chon = null; if (z.i >= z.ds.length) { S.zhNghe[t.id] = Math.max(S.zhNghe[t.id] || 0, z.dung); save(); } $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); if (z.i < z.ds.length) { const h = z.ds[z.i].w.h; setTimeout(() => noiTrung(h), 300); } }
+});
 
 /* ---------- hiển thị một câu ---------- */
 function curList(t) { const f = S.loc[t.id] || 'all'; return t.cauHoi.map((q, i) => ({ q, i })).filter(x => f === 'all' || (f === 'cu' ? x.q.muc !== 'thang' && !x.q.dot : f === 'moi' ? !!x.q.dot : x.q.muc === f)); }

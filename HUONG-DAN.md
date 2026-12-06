@@ -400,3 +400,10 @@ Các chủ đề còn lại: kiến thức, đáp án, phép tính đều đúng
 - Mỗi chủ đề: bảng từ có nút nghe, ngữ pháp, ví dụ, 10 câu (4 cơ bản, 4 vận dụng, 2 nâng cao), mỗi câu có câu tương tự. Thêm 3 đề ôn chương tiếng Trung lớp 9.
 - Từ khoá đối chiếu danh mục HSK 4 (1000 từ mới, cộng dồn 2000 từ) của đề cương HSK 3.0 tháng 11/2025 qua studycli.org (xem 06/12/2026). Một số từ quen không có trong danh mục cấp 4 (春节, 中秋节, 文化, 传统, 节日, 旅游, 习惯, 努力…) được ghi chú trong bảng từ.
 - Tiếng Trung nay đủ 4 lớp: lớp 6 HSK 1, lớp 7 HSK 2, lớp 8 HSK 3, lớp 9 HSK 4; mỗi lớp 6 chủ đề và 3 đề ôn. Kiểm thử tự động 11 255 phép, không lỗi.
+
+## Bản 1.37 — 06/12/2026: Tiếng Trung có Luyện viết, Thẻ từ, Luyện nghe
+Mỗi chủ đề tiếng Trung (lớp 6–9) có thêm 3 thẻ bên cạnh "Học kiến thức" và "Luyện tập":
+- **✍️ Luyện viết**: chọn một từ, bấm "Xem mẫu" để xem thứ tự nét, bấm "Tập viết" để viết bằng ngón tay vào ô. Viết sai nét máy nhắc; sai 2 lần máy gợi ý nét đúng. Phần này cần có mạng để tải nét chữ.
+- **🃏 Thẻ từ**: thẻ hiện chữ Hán; con tự nhớ rồi bấm "Lật thẻ" để xem pinyin và nghĩa. Bấm "Đã nhớ" hoặc "Chưa nhớ" (thẻ chưa nhớ quay lại sau).
+- **🎧 Luyện nghe**: máy đọc 10 từ, con chọn nghĩa đúng; máy lưu điểm cao nhất.
+Bảng từ được lấy tự động từ phần "Học kiến thức" của chủ đề, nên khi thêm từ vào bảng thì 3 thẻ này cũng có từ mới.

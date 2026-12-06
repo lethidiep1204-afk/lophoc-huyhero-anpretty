@@ -485,7 +485,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=f32fac9e"></script>
+<script src="hoc-lieu.js?v=26e36183"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -526,7 +526,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v58'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v59'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2240,6 +2240,8 @@ const DE_CHUONG = [
   [7, 'trung', 'HSK 2 · Ôn tập 1', ['zh2-thoi-tiet', 'zh2-so-sanh'], 'on1'], [7, 'trung', 'HSK 2 · Ôn tập 2', ['zh2-le-guo', 'zh2-dang-lam'], 'on2'], [7, 'trung', 'HSK 2 · Ôn tập 3', ['zh2-bo-ngu-de', 'zh2-lien-tu'], 'on3'],
   [8, 'trung', 'HSK 3 · Ôn tập 1', ['zh3-suc-khoe', 'zh3-mua-sam'], 'on1'], [8, 'trung', 'HSK 3 · Ôn tập 2', ['zh3-mua-moi-truong', 'zh3-hoc-tap'], 'on2'], [8, 'trung', 'HSK 3 · Ôn tập 3', ['zh3-so-thich', 'zh3-di-lai'], 'on3'],
   [9, 'trung', 'HSK 4 · Ôn tập 1', ['zh4-cong-nghe', 'zh4-du-lich'], 'on1'], [9, 'trung', 'HSK 4 · Ôn tập 2', ['zh4-uoc-mo', 'zh4-moi-truong'], 'on2'], [9, 'trung', 'HSK 4 · Ôn tập 3', ['zh4-giao-tiep', 'zh4-van-hoa'], 'on3'],
+  [6, 'trung', 'HSK 1 · Ôn tập 4', ['zh1-truong-lop', 'zh1-so-thich'], 'on4'], [6, 'trung', 'HSK 1 · Ôn tập 5', ['zh1-di-lai', 'zh1-con-vat-mau'], 'on5'],
+  [7, 'trung', 'HSK 2 · Ôn tập 4', ['zh2-suc-khoe', 'zh2-quan-ao'], 'on4'], [7, 'trung', 'HSK 2 · Ôn tập 5', ['zh2-nha-cua', 'zh2-ki-nghi'], 'on5'],
   [9, 'trung', 'HSK 5 · Ôn tập 1', ['zh5-hoc-tap', 'zh5-tinh-cam'], 'hsk5-on1'], [9, 'trung', 'HSK 5 · Ôn tập 2', ['zh5-suc-khoe', 'zh5-thien-nhien'], 'hsk5-on2'], [9, 'trung', 'HSK 5 · Ôn tập 3', ['zh5-nghe-nghiep', 'zh5-nghe-thuat'], 'hsk5-on3']
 ];
 const DE = {}, DE_DS = [];

@@ -413,3 +413,10 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Thêm **HSK 5**: 6 chủ đề (Học tập hiệu quả; Tình cảm và giao tiếp; Sức khoẻ và giấc ngủ; Thiên nhiên và tài nguyên; Nghề nghiệp và tương lai; Văn học và nghệ thuật), mỗi chủ đề 10 câu có câu luyện tương tự, kèm Luyện viết, Thẻ từ, Luyện nghe.
 - Đề ôn Tiếng Trung có 15 đề (mỗi cấp 3 đề), ghi rõ cấp HSK; điểm các đề đã làm trước đây vẫn giữ.
 - Từ khoá HSK 5 đối chiếu danh mục HSK 5 (đề cương HSK 3.0 năm 2025). Câu hỏi là bản nháp do trợ lí AI soạn, cô xem lại khi có thời gian.
+
+## Bản 1.39 — 06/12/2026: 8 chủ đề Tiếng Trung mới (HSK 1–2)
+- HSK 1 (hợp với lớp 6): Trường lớp; Sở thích; Đi lại; Con vật và màu sắc.
+- HSK 2 (hợp với lớp 7): Sức khoẻ; Quần áo và đồ dùng; Nhà cửa; Kì nghỉ và du lịch.
+- Mỗi chủ đề 20 câu (có câu luyện tương tự): 8 câu cơ bản về nghĩa từ, nhận chữ, cách đọc; 12 câu vận dụng và nâng cao về mẫu câu. Có sẵn Luyện viết, Thẻ từ, Luyện nghe.
+- Thêm 4 đề ôn: HSK 1 · Ôn tập 4, 5 và HSK 2 · Ôn tập 4, 5 (Tiếng Trung có tổng 19 đề).
+- Từ vựng đối chiếu danh mục HSK 1 và HSK 2 (đề cương HSK 3.0); từ thuộc cấp khác có nhãn trong bảng từ. Câu hỏi là bản nháp do trợ lí AI soạn, cô xem lại khi có thời gian.

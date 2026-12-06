@@ -425,3 +425,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - 6 chủ đề HSK 1 (Chào hỏi, Số đếm, Gia đình, Ăn uống, Thời gian, Nơi chốn) và 6 chủ đề HSK 2 (Thời tiết, So sánh, 了/过, Đang làm – sắp làm, Bổ ngữ 得, Liên từ): mỗi chủ đề thêm 10 câu (mã -21 đến -30), từ 20 lên 30 câu, đều có câu luyện tương tự.
 - Câu 21–25: ôn nghĩa từ, nhận chữ, cách đọc theo bảng từ của chủ đề. Câu 26–30: vận dụng và nâng cao (mẫu câu, đọc hiểu, tìm câu sai).
 - Kết quả các con đã làm ở 20 câu cũ vẫn giữ nguyên. Đề ôn tự lấy thêm câu mới.
+
+## Bản 1.41 — 06/12/2026: 18 chủ đề HSK 3–5 lên 20 câu
+- 6 chủ đề HSK 3, 6 chủ đề HSK 4, 6 chủ đề HSK 5: mỗi chủ đề thêm 10 câu (mã -11 đến -20), từ 10 lên 20 câu, đều có câu luyện tương tự.
+- Câu 11–15: nghĩa từ, nhận chữ, cách đọc theo bảng từ. Câu 16–20: mẫu câu (把, 被, 又…又, 一边…一边, 不仅…而且, 即使…也, 无论…都, 只有…才, 与其…不如…), đọc hiểu, tìm câu sai.

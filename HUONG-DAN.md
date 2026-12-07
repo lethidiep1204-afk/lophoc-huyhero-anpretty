@@ -429,3 +429,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.41 — 06/12/2026: 18 chủ đề HSK 3–5 lên 20 câu
 - 6 chủ đề HSK 3, 6 chủ đề HSK 4, 6 chủ đề HSK 5: mỗi chủ đề thêm 10 câu (mã -11 đến -20), từ 10 lên 20 câu, đều có câu luyện tương tự.
 - Câu 11–15: nghĩa từ, nhận chữ, cách đọc theo bảng từ. Câu 16–20: mẫu câu (把, 被, 又…又, 一边…一边, 不仅…而且, 即使…也, 无论…都, 只有…才, 与其…不如…), đọc hiểu, tìm câu sai.
+
+## Bản 1.42 — 06/12/2026: Tiếng Anh lớp 6–7 lên 20 câu, thêm đề ôn
+- 13 chủ đề Tiếng Anh lớp 6 và 10 chủ đề lớp 7: mỗi chủ đề thêm 8 câu (mã -N1 đến -N8), từ 12 lên 20 câu, đều có câu luyện tương tự. Gồm chọn đáp án, điền từ, đọc hiểu ngắn, tìm lỗi sai, viết lại câu.
+- Thêm Đề ôn Tiếng Anh: mỗi lớp 4 đề (Các thì; So sánh – sở hữu – giới từ / lượng từ – mạo từ; …). Mỗi đề 12 câu bốc ngẫu nhiên, chấm điểm 10, gửi điểm cho Má, đạt từ 8 điểm được cộng sao như đề ôn các môn khác.

@@ -485,7 +485,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=551d9b93"></script>
+<script src="hoc-lieu.js?v=a9f3747c"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -526,7 +526,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v61'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v62'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1685,7 +1685,7 @@ function viewHome() {
       if (x.id && T[x.id]) { const t = T[x.id], d = topicDone(t); return `<a class="topic" href="#bai-${t.id}"><span class="row"><span class="badge">Chủ đề mẫu</span>${srcBadge(t)}</span><b>${esc(t.ten)}</b>${x.sgk ? `<span class="small muted">${esc(x.sgk)}</span>` : ''}<span class="meter" aria-hidden="true"><i style="width:${d / t.cauHoi.length * 100}%"></i></span><span class="small muted">Đã làm đúng ${d}/${t.cauHoi.length} câu</span></a>`; }
       return `<div class="topic draft"><span class="badge plain">Đang biên soạn</span><b>${esc(x.ten)}</b>${x.sgk ? `<span class="small">${esc(x.sgk)}</span>` : ''}</div>`;
     }).join('')}</div>`).join('') || '<p class="muted">Chưa có chủ đề.</p>'}
-    ${['toan', 'khtn', 'trung'].includes(S.mon) ? deTheHTML(S.lop, S.mon) : ''}
+    ${['toan', 'khtn', 'trung', 'anh'].includes(S.mon) ? deTheHTML(S.lop, S.mon) : ''}
     <p class="note">Chủ đề có ghi số bài, số trang đã được đối chiếu với mục lục SGK (lớp 7, 8) hoặc sách giáo viên — SGV (lớp 6). Các chủ đề còn lại là tên dự kiến theo mạch nội dung, chưa đối chiếu.</p>
   </section>
   <details style="margin-top:24px"><summary>📤 Gửi mã kết quả cho Má (chỉ cần khi không đăng nhập được)</summary><div>
@@ -2242,6 +2242,11 @@ const DE_CHUONG = [
   [9, 'trung', 'HSK 4 · Ôn tập 1', ['zh4-cong-nghe', 'zh4-du-lich'], 'on1'], [9, 'trung', 'HSK 4 · Ôn tập 2', ['zh4-uoc-mo', 'zh4-moi-truong'], 'on2'], [9, 'trung', 'HSK 4 · Ôn tập 3', ['zh4-giao-tiep', 'zh4-van-hoa'], 'on3'],
   [6, 'trung', 'HSK 1 · Ôn tập 4', ['zh1-truong-lop', 'zh1-so-thich'], 'on4'], [6, 'trung', 'HSK 1 · Ôn tập 5', ['zh1-di-lai', 'zh1-con-vat-mau'], 'on5'],
   [7, 'trung', 'HSK 2 · Ôn tập 4', ['zh2-suc-khoe', 'zh2-quan-ao'], 'on4'], [7, 'trung', 'HSK 2 · Ôn tập 5', ['zh2-nha-cua', 'zh2-ki-nghi'], 'on5'],
+  // Tiếng Anh (06/12/2026): mỗi lớp 4 đề
+  [6, 'anh', 'Ôn tập 1: Các thì', ['ta6-hien-tai', 'ta6-qua-khu-don', 'ta6-tuong-lai'], 'on1'], [6, 'anh', 'Ôn tập 2: So sánh, sở hữu, giới từ', ['ta6-so-sanh-hon', 'ta6-so-sanh-nhat', 'ta6-so-huu', 'ta6-gioi-tu'], 'on2'],
+  [6, 'anh', 'Ôn tập 3: Danh từ, động từ khuyết thiếu, câu', ['ta6-dem-duoc', 'ta6-must-should', 'ta6-mao-tu-dieu-kien', 'ta6-wh-lien-tu'], 'on3'], [6, 'anh', 'Ôn tập 4: Từ vựng, đọc – viết', ['ta6-tu-vung', 'ta6-doc-viet'], 'on4'],
+  [7, 'anh', 'Ôn tập 1: Các thì', ['ta7-so-thich', 'ta7-qua-khu', 'ta7-tiep-dien-tuong-lai'], 'on1'], [7, 'anh', 'Ôn tập 2: So sánh, lượng từ, mạo từ', ['ta7-so-sanh-bang', 'ta7-luong-tu', 'ta7-mao-tu'], 'on2'],
+  [7, 'anh', 'Ôn tập 3: Giới từ, khoảng cách', ['ta7-gioi-tu-at-on-in', 'ta7-it-khoang-cach'], 'on3'], [7, 'anh', 'Ôn tập 4: Liên từ, câu hỏi', ['ta7-although-however', 'ta7-cau-hoi-yes-no'], 'on4'],
   [9, 'trung', 'HSK 5 · Ôn tập 1', ['zh5-hoc-tap', 'zh5-tinh-cam'], 'hsk5-on1'], [9, 'trung', 'HSK 5 · Ôn tập 2', ['zh5-suc-khoe', 'zh5-thien-nhien'], 'hsk5-on2'], [9, 'trung', 'HSK 5 · Ôn tập 3', ['zh5-nghe-nghiep', 'zh5-nghe-thuat'], 'hsk5-on3']
 ];
 const DE = {}, DE_DS = [];

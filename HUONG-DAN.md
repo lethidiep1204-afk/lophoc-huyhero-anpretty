@@ -433,3 +433,13 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.42 — 06/12/2026: Tiếng Anh lớp 6–7 lên 20 câu, thêm đề ôn
 - 13 chủ đề Tiếng Anh lớp 6 và 10 chủ đề lớp 7: mỗi chủ đề thêm 8 câu (mã -N1 đến -N8), từ 12 lên 20 câu, đều có câu luyện tương tự. Gồm chọn đáp án, điền từ, đọc hiểu ngắn, tìm lỗi sai, viết lại câu.
 - Thêm Đề ôn Tiếng Anh: mỗi lớp 4 đề (Các thì; So sánh – sở hữu – giới từ / lượng từ – mạo từ; …). Mỗi đề 12 câu bốc ngẫu nhiên, chấm điểm 10, gửi điểm cho Má, đạt từ 8 điểm được cộng sao như đề ôn các môn khác.
+
+## Bản 1.43 — 07/12/2026: Toán 6–7 bổ sung 10 chương còn thiếu
+- Toán 6: Chương IV (Một số hình phẳng trong thực tiễn), Chương V (Tính đối xứng), Chương VIII (Những hình hình học cơ bản), Chương IX (Dữ liệu và xác suất thực nghiệm).
+- Toán 7: Chương III (Góc và đường thẳng song song), Chương IV (Tam giác bằng nhau), Chương V (Thu thập và biểu diễn dữ liệu), Chương VIII (Biến cố và xác suất), Chương IX (Quan hệ giữa các yếu tố trong tam giác), Chương X (Một số hình khối trong thực tiễn).
+- Mỗi chủ đề 20 câu (có câu luyện tương tự), mỗi chương thêm một đề ôn. Tên chương, số bài đối chiếu mục lục SGK Kết nối tri thức (qua loigiaihay.com, ngày 07/12/2026). Đáp án các câu tính toán được kiểm tra lại bằng lời giải độc lập.
+- Trong trang Toán, các chủ đề xếp theo nhóm: Số và Đại số; Hình học và Đo lường; Thống kê và Xác suất.
+
+## Bản 1.44 — 07/12/2026: bé Nhiên thêm 7 bài (gộp cùng bản 1.43)
+- Toán 1 học kì 2 (theo chủ đề SGK Kết nối tri thức tập hai): Dài hơn, ngắn hơn – đo xăng-ti-mét (Chủ đề 7); Xem giờ đúng trên đồng hồ; Các ngày trong tuần (Chủ đề 9); Ôn tập cuối năm (Chủ đề 10). Mỗi bài 8 câu, có giọng đọc. Toán của bé nay có 20 bài.
+- Tiếng Trung cho bé: thêm 3 bài Đồ dùng học tập, Quần áo, Thời tiết (mỗi bài 9 câu: nghe chọn hình, nhìn hình chọn từ, nhìn chữ chọn hình). Tiếng Trung của bé nay có 12 bài.

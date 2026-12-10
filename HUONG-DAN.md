@@ -443,3 +443,13 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.44 — 07/12/2026: bé Nhiên thêm 7 bài (gộp cùng bản 1.43)
 - Toán 1 học kì 2 (theo chủ đề SGK Kết nối tri thức tập hai): Dài hơn, ngắn hơn – đo xăng-ti-mét (Chủ đề 7); Xem giờ đúng trên đồng hồ; Các ngày trong tuần (Chủ đề 9); Ôn tập cuối năm (Chủ đề 10). Mỗi bài 8 câu, có giọng đọc. Toán của bé nay có 20 bài.
 - Tiếng Trung cho bé: thêm 3 bài Đồ dùng học tập, Quần áo, Thời tiết (mỗi bài 9 câu: nghe chọn hình, nhìn hình chọn từ, nhìn chữ chọn hình). Tiếng Trung của bé nay có 12 bài.
+
+## Bản 1.45 — 10/12/2026: Đề ôn cuối kì I lớp 7
+
+- Mục mới **📘 Đề ôn cuối kì I** ở Lớp 7 · Toán và Lớp 7 · KHTN, mỗi môn **5 đề cố định** theo ma trận, bản đặc tả và đề minh hoạ cô gửi.
+  - Toán 7 (90 phút): 6 câu trắc nghiệm (3,0 đ) + 4 bài tự luận (7,0 đ): tính toán số hữu tỉ/số thực, tìm x, bài toán phần trăm, biểu đồ hình quạt tròn, hình học tam giác bằng nhau.
+  - KHTN 7 (60 phút): 12 câu nhiều lựa chọn (3,0 đ), 2 câu Đúng/Sai (2,0 đ), 8 câu trả lời ngắn (2,0 đ), 3 câu tự luận (3,0 đ) về tốc độ, đồ thị quãng đường – thời gian, tiếng vang.
+- Máy tự chấm phần trắc nghiệm, Đúng/Sai (0,1 / 0,25 / 0,5 / 1 điểm theo số ý đúng) và các ý nhập số. Phần chứng minh, trình bày: con làm ra giấy, nộp bài xong xem lời giải mẫu, đối chiếu biểu điểm rồi tự chọn điểm.
+- Kết quả hiện ở Góc Má (bảng "Đề ôn con đã làm"). Sao: từ 8 điểm +8⭐, 10 điểm +15⭐ (mỗi đề, mỗi ngày tính 1 lần).
+- Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+- Mã nguồn đề: `ma-nguon/them9-zzzzzzzzzzzz-ck7.part.js`.

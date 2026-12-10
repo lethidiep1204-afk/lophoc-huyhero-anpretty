@@ -453,3 +453,12 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Kết quả hiện ở Góc Má (bảng "Đề ôn con đã làm"). Sao: từ 8 điểm +8⭐, 10 điểm +15⭐ (mỗi đề, mỗi ngày tính 1 lần).
 - Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
 - Mã nguồn đề: `ma-nguon/them9-zzzzzzzzzzzz-ck7.part.js`.
+
+## Bản 1.46 — 10/12/2026: Bổ sung bài cho bé Nhiên; khung báo lỗi
+
+- **Toán (bé Nhiên):** 20 bài cũ mỗi bài đủ 12 câu; thêm 6 bài mới: Các số từ 11 đến 20; Cộng, trừ các số tròn chục; Điền dấu +, − và >, <, =; Tìm số còn thiếu; Bài toán có lời văn; Đếm hình, đếm đồ vật.
+- **Tiếng Việt:** 4 bài kĩ năng cũ mỗi bài thêm 4 câu; thêm 8 bài học vần, chính tả (âm ghép; c/k; g/gh, ng/ngh; các vần an–at–am–ap, om–ôm–ơm–ong–ông, iên–uôn–ươn–ương–uông; điền chữ còn thiếu; ghép từ thành câu); thêm 8 bài đọc (Nu na nu nống, Tháng Giêng là tháng ăn chơi, Một cây làm chẳng nên non, Ông giẳng ông giăng, Cáo và Cò, Chuột Thành Phố và Chuột Đồng, Sự tích hoa cúc trắng, Cô bé quàng khăn đỏ).
+- **Tiếng Anh:** 16 Unit mỗi Unit đủ 10 câu; thêm 4 bài ôn tập Unit (1–4, 5–8, 9–12, 13–16); thêm 6 chủ đề vui: Toys, Shapes, Clothes, Weather, Fruits, Actions.
+- Câu cũ giữ nguyên, kết quả bé đã làm không mất. Câu mới do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+- **Khung báo lỗi:** nếu trang gặp lỗi chương trình (ví dụ trên iPad, điện thoại), góc dưới màn hình hiện khung đỏ ghi rõ lỗi. Má chụp màn hình khung đó gửi người sửa.
+- Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzz-be2.part.js`.

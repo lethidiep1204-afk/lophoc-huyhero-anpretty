@@ -486,11 +486,18 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 </header>
 <main id="app"><div class="wrap loading"><p style="font-size:54px;margin:0" aria-hidden="true">📒</p><p class="tay" style="font-size:22px">Đang mở sổ tay…</p></div></main>
 <script>
+/* Báo lỗi trên màn hình (10/12/2026): khi trang gặp lỗi chương trình, hiện khung đỏ nhỏ ghi lỗi để Má chụp gửi người sửa. */
+(function () { var n = 0; function hien(msg) { if (++n > 3) return; try { var d = document.getElementById('baoLoi'); if (!d) { d = document.createElement('div'); d.id = 'baoLoi'; d.setAttribute('role', 'alert');
+  d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#fff1f0;color:#8a1c1c;border:2px solid #d93025;border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;max-height:40vh;overflow:auto;box-shadow:0 4px 16px #0003';
+  d.innerHTML = '<b>⚠ Trang gặp lỗi.</b> Má chụp màn hình khung này gửi người sửa nhé. <button type="button" onclick="this.parentNode.remove()" style="float:right;font:inherit">Đóng</button><div class="ds"></div>'; (document.body || document.documentElement).appendChild(d); }
+  var p = document.createElement('div'); p.style.marginTop = '6px'; p.style.wordBreak = 'break-all'; p.textContent = msg + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120); d.querySelector('.ds').appendChild(p); } catch (x) {} }
+  addEventListener('error', function (e) { if (!e || !e.message) return; var f = e.filename || ''; if (f && f.indexOf(location.origin) !== 0) return; hien(e.message + ' (' + (f.split('/').pop() || 'trang') + ':' + (e.lineno || 0) + ':' + (e.colno || 0) + ')'); });
+  window.__baoLoi = hien; })();
 /* Chống kẹt: quá 8 giây sổ tay chưa mở thì báo cho con và có nút Thử lại. */
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=6a77a156"></script>
+<script src="hoc-lieu.js?v=bd01928a"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -531,7 +538,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v65'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v66'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;

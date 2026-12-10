@@ -462,3 +462,11 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Câu cũ giữ nguyên, kết quả bé đã làm không mất. Câu mới do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
 - **Khung báo lỗi:** nếu trang gặp lỗi chương trình (ví dụ trên iPad, điện thoại), góc dưới màn hình hiện khung đỏ ghi rõ lỗi. Má chụp màn hình khung đó gửi người sửa.
 - Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzz-be2.part.js`.
+
+## Bản 1.47 — 10/12/2026: Bé Nhiên đợt 2
+
+- **Toán:** thêm 14 bài (mỗi bài 10 câu): 6 bài tính nhẩm (cộng, trừ trong 10, trong 20, số có hai chữ số, tính hai bước, tìm số trong ô trống); 4 bài thử thách tư duy (tìm quy luật, câu đố đếm, so sánh nhanh, bài toán vui); 4 bài đo lường – thời gian (đo độ dài, xem lịch, giờ trong ngày, sắp xếp việc làm theo giờ).
+- **Tiếng Việt:** thêm 8 bài vần (anh–ach, ăng–âng, inh–ich, oa–oe, uy–uê, ênh–êch, ai–ay–ây, ao–au–âu); 4 bài từ ngữ – nói câu (từ chỉ người; đồ vật, con vật, cây cối; hoạt động; lời chào, cảm ơn, xin lỗi, chúc mừng); 8 bài đọc (Con công hay múa, Tập tầm vông, Muốn sang thì bắc cầu kiều, Rủ nhau xem cảnh Kiếm Hồ, Trí khôn của ta đây, Mèo dạy Hổ, Ông lão đánh cá và con cá vàng, Ba chú lợn con).
+- **Tiếng Anh:** thêm 6 chủ đề vui (Transport, My room, Feelings, Jobs, Days of the week, Nature) và 4 bài mẫu câu (What's this?, How old are you?, I like…, This is my…).
+- **Tiếng Trung:** thêm 4 bài: Đồ chơi, Phương tiện, Ngôi nhà, Hoạt động hằng ngày.
+- Câu do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt. Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzzz-be3.part.js`.

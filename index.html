@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=ea1c7cc2"></script>
+<script src="hoc-lieu.js?v=ff990952"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v70'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v71'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1008,7 +1008,7 @@ function statsHTML(n) {
   <h3>Những vấn đề nên ôn luyện thêm cho con</h3>
   <ul class="recs">${recsFor(n, st).map(r => `<li class="${r.good ? 'good' : ''}">${r.t}</li>`).join('')}</ul>
   ${loi.length ? `<h3>Lỗi con hay mắc</h3>${loi.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${Math.round(v.n / maxL * 100)}%"></i></span><span class="n">${v.n}</span></div>`).join('')}` : ''}
-  ${rows.length ? `<h3>Kết quả theo chủ đề</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Chủ đề</th><th class="n">Đã làm</th><th class="n">Đúng lần đầu</th><th class="n">Tự sửa đúng</th><th class="n">Còn sai</th><th class="n">Câu luyện lại</th></tr></thead><tbody>${rows.map(({ t, c }) => `<tr><td data-l="Chủ đề"><b>${esc(t.ten)}</b><br><span class="small muted">${lopCh(t)}${esc(D.mon[t.mon].ten)}</span></td><td class="n" data-l="Đã làm">${c.lam}/${qAll(t).length}</td><td class="n" data-l="Đúng lần đầu">${c.dungDau} (${pct(c.dungDau, c.lam)}%)</td><td class="n" data-l="Tự sửa đúng">${c.daSua}</td><td class="n" data-l="Còn sai">${c.conSai}</td><td class="n" data-l="Câu luyện lại">${c.tt}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${rows.length ? `<h3>Kết quả theo chủ đề</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Chủ đề</th><th class="n">Đã làm</th><th class="n">Đúng lần đầu</th><th class="n">Tự sửa đúng</th><th class="n">Còn sai</th><th class="n">Câu luyện lại</th></tr></thead><tbody>${rows.map(({ t, c }) => `<tr><td data-l="Chủ đề"><b>${esc(t.ten)}</b><br><span class="small muted">${lopCh(t)}${esc(ckMonTen(t.mon))}</span></td><td class="n" data-l="Đã làm">${c.lam}/${qAll(t).length}</td><td class="n" data-l="Đúng lần đầu">${c.dungDau} (${pct(c.dungDau, c.lam)}%)</td><td class="n" data-l="Tự sửa đúng">${c.daSua}</td><td class="n" data-l="Còn sai">${c.conSai}</td><td class="n" data-l="Câu luyện lại">${c.tt}</td></tr>`).join('')}</tbody></table></div>` : ''}
   ${st.conSai.length ? `<h3>Các câu con còn sai</h3><div class="rv">${st.conSai.map(c => { const last = c.r.tries[c.r.tries.length - 1]; return `<div class="card item m-${c.x.t.mon}" style="padding:12px 14px"><div class="row"><span class="badge">${esc(c.x.t.ten)}</span><span class="badge plain">${c.x.tt ? 'Câu luyện lại của câu ' : 'Câu '}${c.x.i + 1} · ${MUC[c.x.q.muc]}</span>${last.nhan ? `<span class="badge bad">${esc(last.nhan)}</span>` : ''}</div><p class="small" style="margin:6px 0">${esc(strip(c.x.q.de).slice(0, 160))}</p><p class="small muted" style="margin:0">Lần đầu: “${esc(ansText(c.x.q, c.r.first.a))}” · Lần gần nhất: “${esc(ansText(c.x.q, last.a))}” · ${c.r.tries.length} lần thử</p></div>`; }).join('')}</div>` : ''}
   ${st.recent.length ? `<h3>Hoạt động gần đây</h3><div class="scroll"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Chủ đề – câu</th><th>Kết quả</th></tr></thead><tbody>${st.recent.slice(0, 10).map(({ x, tr }) => `<tr><td data-l="Thời gian">${fmtTime(tr.t)}</td><td data-l="Câu">${esc(x.t.ten)} – ${x.tt ? 'luyện lại ' : 'câu '}${x.i + 1}</td><td data-l="Kết quả">${tr.ok ? '✓ Đúng' : '✗ ' + esc(tr.nhan || 'Chưa đúng')}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
 }
@@ -1038,9 +1038,9 @@ const beNhom = t => t.docThem ? 'doc' : t.mon;
 const GIONG = { vi: null, en: null, zh: null, xong: false, dsVi: [] };
 // Kiểu giọng (lưu trên máy này): dễ thương = cao hơn, chậm hơn; Má đổi được ở mục 🔊 Giọng đọc.
 const KIEU_GIONG = { 'de-thuong': { ten: '🧸 Dễ thương', pitch: 1.45, rate: .78 }, 'nhe-nhang': { ten: '🌸 Nhẹ nhàng', pitch: 1.15, rate: .82 }, 'binh-thuong': { ten: '🙂 Bình thường', pitch: 1, rate: .9 } };
-const CAI_GIONG = (() => { try { return Object.assign({ kieu: 'de-thuong', vi: '', gemVi: true, gem: 'Leda' }, JSON.parse(localStorage.getItem('lophoc-giong') || '{}')); } catch (e) { return { kieu: 'de-thuong', vi: '', gemVi: true, gem: 'Leda' }; } })();
+const CAI_GIONG = (() => { try { return Object.assign({ kieu: 'de-thuong', vi: '', gemVi: false, gem: 'Leda' }, JSON.parse(localStorage.getItem('lophoc-giong') || '{}')); } catch (e) { return { kieu: 'de-thuong', vi: '', gemVi: false, gem: 'Leda' }; } })();
 const luuGiong = () => { try { localStorage.setItem('lophoc-giong', JSON.stringify(CAI_GIONG)); } catch (e) {} };
-if (!CAI_GIONG.leda1) { CAI_GIONG.gem = 'Leda'; CAI_GIONG.gemVi = true; CAI_GIONG.leda1 = true; luuGiong(); } // 11/12/2026: Má chọn giọng Leda cho tiếng Việt trên mọi máy
+if (!CAI_GIONG.leda2) { CAI_GIONG.gem = 'Leda'; CAI_GIONG.gemVi = false; CAI_GIONG.leda2 = true; luuGiong(); } // 11/12/2026: câu đã thu sẵn đọc giọng Leda; câu khác dùng giọng tiếng Việt của máy (Gemini miễn phí chỉ ~10 câu/ngày)
 function chonGiong() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices(); if (!vs.length) return;
@@ -1305,7 +1305,7 @@ function beThieuGiong() {
 const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi && !gemViBat() ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : coGemini() ? `<b>Gemini ${esc(TTS_CFG.ds[CAI_GIONG.gem] || TTS_CFG.ds.Leda)}</b>` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
   <p class="small" style="margin:10px 0 6px"><b>Kiểu giọng:</b></p>
   <div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(KIEU_GIONG).map(([k, g]) => `<button type="button" class="btn sm ${CAI_GIONG.kieu === k ? 'pri' : 'soft'}" data-be-kieu="${k}" aria-pressed="${CAI_GIONG.kieu === k}">${g.ten}</button>`).join('')}</div>
-  ${coGemini() ? `<div class="be-gemvi"><button type="button" class="btn sm ${gemViBat() ? 'pri' : 'soft'}" data-be-gemvi aria-pressed="${gemViBat()}">🎙️ Đọc tiếng Việt bằng giọng Gemini Leda: <b>${gemViBat() ? 'Đang bật' : 'Đang tắt'}</b></button><p class="small muted" style="margin:4px 0 0">Mặc định bật: tiếng Việt đọc bằng giọng Leda trên mọi máy. Tắt nếu muốn dùng giọng có sẵn của máy (chỉ áp dụng cho máy này). Câu đã nghe được lưu lại, lần sau đọc ngay. Tiếng Anh vẫn dùng giọng Anh – Anh của máy.</p></div>` : ''}
+  ${coGemini() ? `<div class="be-gemvi"><button type="button" class="btn sm ${gemViBat() ? 'pri' : 'soft'}" data-be-gemvi aria-pressed="${gemViBat()}">🎙️ Đọc tiếng Việt bằng giọng Gemini Leda: <b>${gemViBat() ? 'Đang bật' : 'Đang tắt'}</b></button><p class="small muted" style="margin:4px 0 0">Câu đã thu sẵn luôn đọc bằng giọng Leda. Câu chưa thu sẵn đọc bằng giọng tiếng Việt của máy. Chỉ bật nút này trên máy đọc tiếng Việt sai giọng: khi bật, câu chưa thu sẵn được tạo bằng Gemini (chờ vài giây; gói miễn phí chỉ khoảng 10 câu/ngày). Tiếng Anh vẫn dùng giọng Anh – Anh của máy.</p></div>` : ''}
   ${(!GIONG.vi || gemViBat()) && coGemini() ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng Gemini</b> (câu đã nghe được lưu lại, lần sau đọc ngay):</p><select id="beChonGem" class="be-chon-giong">${Object.entries(TTS_CFG.ds).map(([k, t]) => `<option value="${k}"${(CAI_GIONG.gem || 'Leda') === k ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
   ${GIONG.dsVi.length > 1 ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng tiếng Việt:</b></p><select id="beChonGiong" class="be-chon-giong">${GIONG.dsVi.map(v => `<option value="${esc(v.name)}"${GIONG.vi && GIONG.vi.name === v.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</option>`).join('')}</select>` : ''}
   <p class="small" style="margin-top:12px">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
@@ -2381,7 +2381,7 @@ function deMaHTML(att) {
    Máy chấm: trắc nghiệm, Đúng/Sai, ý nhập số. Ý tự luận: nộp xong con đối chiếu lời giải mẫu và tự chọn điểm theo biểu điểm.
    Kết quả lưu "de|<mã đề>|<thời điểm>" (có ck: true) nên Góc Má thấy; từ 8 điểm +8⭐, 10 điểm +15⭐ (mỗi đề, mỗi ngày 1 lần). */
 const CK = {}, CK_DS = window.DE_CUOI_KI || [];
-const CK_MON_TEN = { van: 'Ngữ văn', lsdl: 'Lịch sử và Địa lí', gdcd: 'Giáo dục công dân', tin: 'Tin học', cn: 'Công nghệ' };
+const CK_MON_TEN = { tv: 'Tiếng Việt', van: 'Ngữ văn', lsdl: 'Lịch sử và Địa lí', gdcd: 'Giáo dục công dân', tin: 'Tin học', cn: 'Công nghệ' };
 const CK_MON_IC = { van: '📖', lsdl: '🌏', gdcd: '🤝', tin: '💻', cn: '🌱' };
 const ckMonTen = m => (D.mon[m] && D.mon[m].ten) || CK_MON_TEN[m] || m;
 const ckVe = d => `<a href="#trang-chu" data-de-ve="${d.lop}|${d.mon}">← Về Lớp ${d.lop} · ${esc(ckMonTen(d.mon))}</a>`;

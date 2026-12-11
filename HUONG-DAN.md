@@ -491,3 +491,10 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Ở Góc của bé → 🔊 Giọng đọc có nút **“🎙️ Đọc tiếng Việt bằng giọng Gemini Leda”** (mặc định bật). Tắt nếu muốn dùng giọng có sẵn của máy (chỉ áp dụng cho máy đó).
 - Nếu Gemini tạm lỗi hoặc hết lượt trong ngày, máy tự đọc bằng giọng tiếng Việt có sẵn (nếu có).
 - Bài Tiếng Anh vẫn dùng giọng Anh – Anh của máy.
+
+## Bản 1.51 — 11/12/2026: Giọng đọc Góc bé (Leda ở câu thu sẵn, giọng máy ở câu khác); sửa lỗi bảng kết quả
+
+- Câu đã thu sẵn (lưu trên Firebase) luôn đọc bằng giọng Leda. Câu chưa thu sẵn đọc bằng giọng tiếng Việt có sẵn của máy, nên câu nào cũng có tiếng ngay. Lí do: gói Gemini miễn phí chỉ tạo được khoảng 10 câu/ngày và mỗi câu phải chờ 4–5 giây.
+- Máy tính Windows: nên mở trang bằng Microsoft Edge để có giọng nữ tiếng Việt Hoài My.
+- Nút “🎙️ Đọc tiếng Việt bằng giọng Gemini Leda” ở 🔊 Giọng đọc mặc định tắt; chỉ bật trên máy đọc tiếng Việt sai giọng.
+- Sửa lỗi “Cannot read properties of undefined (reading 'ten')” ở bảng kết quả khi bé đã làm bài Tiếng Việt.

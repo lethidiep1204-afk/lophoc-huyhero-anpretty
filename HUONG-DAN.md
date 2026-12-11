@@ -478,3 +478,9 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Chấm như các đề cuối kì khác: máy chấm trắc nghiệm, Đúng/Sai, nhập số; tự luận (kể cả bài viết Ngữ văn) con tự chấm theo lời giải mẫu, biểu điểm; điểm gửi Góc Má; từ 8 điểm +8⭐, 10 điểm +15⭐.
 - Văn bản đọc hiểu Ngữ văn do trợ lí AI soạn để luyện tập (có ghi rõ dưới văn bản). Câu hỏi chưa được giáo viên duyệt.
 - Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzzzz-ckpm.part.js`.
+
+## Bản 1.49 — 11/12/2026: Đề ôn cuối kì I lớp 7 tách theo từng môn
+
+- Bỏ trang chung “Đề ôn cuối kì I – các môn lớp 7”. Ở trang Lớp 7, thanh chọn môn có thêm các nút Ngữ văn, Lịch sử và Địa lí, Giáo dục công dân, Tin học, Công nghệ; bấm môn nào chỉ thấy đề ôn cuối kì I của môn đó.
+- Toán, KHTN, Tiếng Anh: đề nằm ở mục Đề ôn cuối kì I trong trang môn đó (Tiếng Anh có thêm đề).
+- Nút “← Về Lớp 7 · …” và “Chọn đề khác” quay về đúng môn đang làm. Các lớp 6, 8, 9 không có các nút môn mới.

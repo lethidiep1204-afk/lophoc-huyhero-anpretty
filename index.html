@@ -165,6 +165,7 @@ details>div{padding-bottom:12px}
 .ck-ds{display:grid;gap:6px;margin-top:10px}.ck-ds-y{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 10px;border:1.5px solid var(--line,#ddd);border-radius:12px}.ck-ds-c{display:flex;gap:12px;white-space:nowrap}
 .ck-so{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.ck-so input{max-width:200px;font-size:1.05rem;padding:8px 10px}.ck-cau textarea{width:100%;margin-top:6px;font:inherit;padding:8px}
 .ck-bang{border-collapse:collapse;margin:8px 0;font-size:.95rem}.ck-bang th,.ck-bang td{border:1px solid var(--line,#ccc);padding:4px 10px;text-align:center}.ck-doc{background:var(--paper2,#fffaf0);border-left:4px solid var(--m,#c96);padding:10px 14px;border-radius:8px;margin:8px 0;line-height:1.6}
+.be-gemvi{margin-top:12px}.be-gemvi .btn{display:block;width:100%;text-align:left;line-height:1.4}
 .subj .ck-ic{font-size:2rem;line-height:1;display:grid;place-items:center;width:48px;height:48px}
 .ck-tu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}article.card.item.ck-cau{padding:14px 16px}
 .dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
@@ -499,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=40ad8d91"></script>
+<script src="hoc-lieu.js?v=ea1c7cc2"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -540,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v69'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v70'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1037,8 +1038,9 @@ const beNhom = t => t.docThem ? 'doc' : t.mon;
 const GIONG = { vi: null, en: null, zh: null, xong: false, dsVi: [] };
 // Kiểu giọng (lưu trên máy này): dễ thương = cao hơn, chậm hơn; Má đổi được ở mục 🔊 Giọng đọc.
 const KIEU_GIONG = { 'de-thuong': { ten: '🧸 Dễ thương', pitch: 1.45, rate: .78 }, 'nhe-nhang': { ten: '🌸 Nhẹ nhàng', pitch: 1.15, rate: .82 }, 'binh-thuong': { ten: '🙂 Bình thường', pitch: 1, rate: .9 } };
-const CAI_GIONG = (() => { try { return Object.assign({ kieu: 'de-thuong', vi: '' }, JSON.parse(localStorage.getItem('lophoc-giong') || '{}')); } catch (e) { return { kieu: 'de-thuong', vi: '' }; } })();
+const CAI_GIONG = (() => { try { return Object.assign({ kieu: 'de-thuong', vi: '', gemVi: true, gem: 'Leda' }, JSON.parse(localStorage.getItem('lophoc-giong') || '{}')); } catch (e) { return { kieu: 'de-thuong', vi: '', gemVi: true, gem: 'Leda' }; } })();
 const luuGiong = () => { try { localStorage.setItem('lophoc-giong', JSON.stringify(CAI_GIONG)); } catch (e) {} };
+if (!CAI_GIONG.leda1) { CAI_GIONG.gem = 'Leda'; CAI_GIONG.gemVi = true; CAI_GIONG.leda1 = true; luuGiong(); } // 11/12/2026: Má chọn giọng Leda cho tiếng Việt trên mọi máy
 function chonGiong() {
   if (!('speechSynthesis' in window)) return;
   const vs = speechSynthesis.getVoices(); if (!vs.length) return;
@@ -1066,11 +1068,11 @@ function beNoi(x, khongGs) {
     speechSynthesis.cancel(); ttsLan++; try { ttsNguon && ttsNguon.stop(); } catch (e) {} let thieuVi = false;
     parts.forEach(([l, t]) => {
       const v = l === 'en' ? GIONG.en : GIONG.vi;
-      if (l !== 'en' && !v) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây
+      if (l !== 'en' && (!v || gemViBat())) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây; Má bật “giọng Gemini” thì đọc bằng Gemini
       const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? (v && v.lang ? v.lang.replace('_', '-') : 'en-GB') : 'vi-VN'; if (v) u.voice = v;
       const kg = KIEU_GIONG[CAI_GIONG.kieu] || KIEU_GIONG['de-thuong']; u.rate = l === 'en' ? Math.min(kg.rate, .8) : kg.rate; u.pitch = kg.pitch; speechSynthesis.speak(u);
     });
-    if (thieuVi) { if (coGemini()) docGemini(parts.map(p => p[1]).join(' ')); else beThieuGiong(); }
+    if (thieuVi) { if (coGemini()) { try { speechSynthesis.cancel(); } catch (e) {} docGemini(parts.map(p => p[1]).join(' ')); } else beThieuGiong(); }
   } catch (e) {}
 }
 // ===== 🀄 Tiếng Trung: giọng phổ thông có sẵn trên máy → giọng thu sẵn (Firebase) → Gemini =====
@@ -1155,7 +1157,8 @@ function ttsTao(text) { // trả về âm thanh đã lưu, hoặc tạo mới (d
   ttsDang.set(k, pr); pr.finally(() => ttsDang.delete(k)).catch(() => {});
   return pr;
 }
-const dungGemini = () => { if (!GIONG.xong) chonGiong(); return !GIONG.vi && coGemini() && 'speechSynthesis' in window; };
+const gemViBat = () => !!CAI_GIONG.gemVi && coGemini();
+const dungGemini = () => { if (!GIONG.xong) chonGiong(); return (!GIONG.vi || gemViBat()) && coGemini() && 'speechSynthesis' in window; };
 function ttsChuanBi(ds) { // chuẩn bị trước giọng đọc cho các câu sắp nghe, lần lượt từng câu
   if (!dungGemini()) return;
   let c = Promise.resolve(); [...new Set(ds.filter(Boolean).map(t => String(t).trim()))].forEach(t => { c = c.then(() => ttsTao(t)).catch(() => {}); });
@@ -1166,7 +1169,7 @@ async function docGemini(text) {
   try { ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume(); } catch (e) {}
   const cho = setTimeout(() => { if (lan === ttsLan) toast('🧸 Cô đang chuẩn bị đọc…'); }, 600);
   try { const am = await ttsTao(text); clearTimeout(cho); if (lan === ttsLan) ttsPhat(am); }
-  catch (e) { clearTimeout(cho); if (lan === ttsLan) { if (e && e.code === 'het-luot') toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); else beThieuGiong(); } }
+  catch (e) { clearTimeout(cho); if (lan === ttsLan) { if (GIONG.vi && 'speechSynthesis' in window) { try { const u = new SpeechSynthesisUtterance(text); u.lang = 'vi-VN'; u.voice = GIONG.vi; const kg = KIEU_GIONG[CAI_GIONG.kieu] || KIEU_GIONG['de-thuong']; u.rate = kg.rate; u.pitch = kg.pitch; speechSynthesis.speak(u); return; } catch (x) {} } if (e && e.code === 'het-luot') toast('Hôm nay đã đọc nhiều rồi, mai nghe tiếp nha con. 🧸'); else beThieuGiong(); } } // Gemini lỗi/hết lượt: dùng tạm giọng tiếng Việt của máy
 }
 // ===== 🎙️ Giọng thu sẵn (Gemini Leda, kiểu Dễ thương) lưu trên Firebase: bấm là nghe ngay, máy nào cũng như nhau =====
 const GS = { ds: null, dang: null }; // ds: Set mã các câu đã thu
@@ -1299,10 +1302,11 @@ function beThieuGiong() {
   toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
   const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
 }
-const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : coGemini() ? `<b>Gemini ${esc(TTS_CFG.ds[CAI_GIONG.gem] || TTS_CFG.ds.Leda)}</b>` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
+const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi && !gemViBat() ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : coGemini() ? `<b>Gemini ${esc(TTS_CFG.ds[CAI_GIONG.gem] || TTS_CFG.ds.Leda)}</b>` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>
   <p class="small" style="margin:10px 0 6px"><b>Kiểu giọng:</b></p>
   <div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(KIEU_GIONG).map(([k, g]) => `<button type="button" class="btn sm ${CAI_GIONG.kieu === k ? 'pri' : 'soft'}" data-be-kieu="${k}" aria-pressed="${CAI_GIONG.kieu === k}">${g.ten}</button>`).join('')}</div>
-  ${!GIONG.vi && coGemini() ? `<p class="small" style="margin:10px 0 4px"><b>Giọng Gemini</b> (máy này chưa có giọng tiếng Việt nên dùng giọng Gemini; câu đã nghe được lưu lại, lần sau đọc ngay):</p><select id="beChonGem" class="be-chon-giong">${Object.entries(TTS_CFG.ds).map(([k, t]) => `<option value="${k}"${(CAI_GIONG.gem || 'Leda') === k ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+  ${coGemini() ? `<div class="be-gemvi"><button type="button" class="btn sm ${gemViBat() ? 'pri' : 'soft'}" data-be-gemvi aria-pressed="${gemViBat()}">🎙️ Đọc tiếng Việt bằng giọng Gemini Leda: <b>${gemViBat() ? 'Đang bật' : 'Đang tắt'}</b></button><p class="small muted" style="margin:4px 0 0">Mặc định bật: tiếng Việt đọc bằng giọng Leda trên mọi máy. Tắt nếu muốn dùng giọng có sẵn của máy (chỉ áp dụng cho máy này). Câu đã nghe được lưu lại, lần sau đọc ngay. Tiếng Anh vẫn dùng giọng Anh – Anh của máy.</p></div>` : ''}
+  ${(!GIONG.vi || gemViBat()) && coGemini() ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng Gemini</b> (câu đã nghe được lưu lại, lần sau đọc ngay):</p><select id="beChonGem" class="be-chon-giong">${Object.entries(TTS_CFG.ds).map(([k, t]) => `<option value="${k}"${(CAI_GIONG.gem || 'Leda') === k ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
   ${GIONG.dsVi.length > 1 ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng tiếng Việt:</b></p><select id="beChonGiong" class="be-chon-giong">${GIONG.dsVi.map(v => `<option value="${esc(v.name)}"${GIONG.vi && GIONG.vi.name === v.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</option>`).join('')}</select>` : ''}
   <p class="small" style="margin-top:12px">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
   <ul class="small"><li><b>Máy tính Windows:</b> mở trang này bằng trình duyệt <b>Microsoft Edge</b> (có sẵn trên Windows) — Edge có giọng nữ <b>Hoài My</b> rất tự nhiên. Chrome trên Windows không có giọng tiếng Việt.</li>
@@ -1400,6 +1404,7 @@ document.addEventListener('click', e => {
   const kb = e.target.closest('[data-be-kieu]'); if (kb) { CAI_GIONG.kieu = kb.dataset.beKieu; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi('Chào con! Mình cùng học thật vui nhé.'); return; }
   if (e.target.closest('[data-be-chao]')) { beNoi('Chào ' + ROOT.current.replace(/CUTE$/, '').replace(/^AN(?=N)/, 'An ') + '! ' + loiNhanMa(ROOT.current).chinh.replace(/[^\p{L}\p{N}\s,!.?]/gu, '')); return; }
   if (e.target.closest('[data-be-thu]')) { e.preventDefault(); chonGiong(); beNoi('Chào con! Hôm nay mình cùng học thật vui nhé.'); return; }
+  if (e.target.closest('[data-be-gemvi]')) { CAI_GIONG.gemVi = !CAI_GIONG.gemVi; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi(CAI_GIONG.gemVi ? 'Chào con! Từ giờ cô đọc tiếng Việt bằng giọng mới nhé.' : 'Chào con! Cô dùng lại giọng có sẵn trên máy nhé.'); return; }
   if (!V.be || !BT[V.be.tid] || !location.hash.startsWith('#be-')) return;
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
   const nl = e.target.closest('[data-be-nghe-lc]'); if (nl) return laTrungBe(t) ? noiTrung(zhHan(q.lc[+nl.dataset.beNgheLc])) : beNoi(beGhep(q.lc[+nl.dataset.beNgheLc]));

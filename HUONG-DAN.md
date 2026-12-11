@@ -484,3 +484,10 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Bỏ trang chung “Đề ôn cuối kì I – các môn lớp 7”. Ở trang Lớp 7, thanh chọn môn có thêm các nút Ngữ văn, Lịch sử và Địa lí, Giáo dục công dân, Tin học, Công nghệ; bấm môn nào chỉ thấy đề ôn cuối kì I của môn đó.
 - Toán, KHTN, Tiếng Anh: đề nằm ở mục Đề ôn cuối kì I trong trang môn đó (Tiếng Anh có thêm đề).
 - Nút “← Về Lớp 7 · …” và “Chọn đề khác” quay về đúng môn đang làm. Các lớp 6, 8, 9 không có các nút môn mới.
+
+## Bản 1.50 — 11/12/2026: Tiếng Việt của bé đọc bằng giọng Gemini Leda
+
+- Một số máy có tên giọng tiếng Việt nhưng khi đọc lại phát ra giọng tiếng Anh. Từ bản này, mọi câu tiếng Việt ở Góc của bé (câu hỏi, gợi ý, lời khen, bài đọc) mặc định đọc bằng **giọng Gemini Leda** trên mọi máy; câu đã nghe được lưu lại, lần sau đọc ngay.
+- Ở Góc của bé → 🔊 Giọng đọc có nút **“🎙️ Đọc tiếng Việt bằng giọng Gemini Leda”** (mặc định bật). Tắt nếu muốn dùng giọng có sẵn của máy (chỉ áp dụng cho máy đó).
+- Nếu Gemini tạm lỗi hoặc hết lượt trong ngày, máy tự đọc bằng giọng tiếng Việt có sẵn (nếu có).
+- Bài Tiếng Anh vẫn dùng giọng Anh – Anh của máy.

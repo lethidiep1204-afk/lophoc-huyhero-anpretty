@@ -498,3 +498,9 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Máy tính Windows: nên mở trang bằng Microsoft Edge để có giọng nữ tiếng Việt Hoài My.
 - Nút “🎙️ Đọc tiếng Việt bằng giọng Gemini Leda” ở 🔊 Giọng đọc mặc định tắt; chỉ bật trên máy đọc tiếng Việt sai giọng.
 - Sửa lỗi “Cannot read properties of undefined (reading 'ten')” ở bảng kết quả khi bé đã làm bài Tiếng Việt.
+
+## Bản 1.52 — 12/12/2026: Góc bé luôn dùng giọng nữ tiếng Việt nếu máy có
+
+- Máy có giọng nữ tiếng Việt (Hoài My trên Microsoft Edge, Linh trên iPad/iPhone…) thì luôn đọc bằng giọng nữ, kể cả khi trước đó đã chọn giọng nam; danh sách chọn giọng chỉ còn giọng nữ.
+- Máy chỉ có giọng nam (ví dụ Chrome trên Windows chỉ có “Microsoft An”) vẫn đọc được, và mục 🔊 Giọng đọc hiện lời nhắc: mở trang bằng Microsoft Edge để có giọng nữ Hoài My.
+- Câu đã thu sẵn vẫn đọc bằng giọng Leda (nữ).

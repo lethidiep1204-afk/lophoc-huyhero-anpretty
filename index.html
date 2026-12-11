@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=ff990952"></script>
+<script src="hoc-lieu.js?v=bef0a725"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v71'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v72'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1048,7 +1048,9 @@ function chonGiong() {
   const nu = /hoaimy|hoài my|hoai my|linh|female|nữ|sonia|libby|maisie|hazel|serena|kate|stephanie|martha|zira|jenny|aria|samantha|google/i, nam = /namminh|nam minh|\ban\b|male|david|mark|guy|daniel|alex|fred|ryan|thomas|george|oliver|arthur/i;
   const diem = v => (nu.test(v.name) ? 5 : 0) + (/natural|online|neural|enhanced|premium/i.test(v.name) ? 3 : 0) - (nam.test(v.name) && !/female/i.test(v.name) ? 8 : 0);
   const tot = arr => arr.sort((a, b) => diem(b) - diem(a))[0] || null;
-  GIONG.dsVi = vs.filter(v => lg(v).startsWith('vi'));
+  const laNam = v => nam.test(v.name) && !/female/i.test(v.name); // 11/12/2026: bé Nhiên cần giọng nữ — máy có giọng nữ thì chỉ dùng giọng nữ
+  const tatCaVi = vs.filter(v => lg(v).startsWith('vi')), nuVi = tatCaVi.filter(v => !laNam(v));
+  GIONG.dsVi = nuVi.length ? nuVi : tatCaVi; GIONG.chiNam = !nuVi.length && tatCaVi.length > 0;
   GIONG.vi = GIONG.dsVi.find(v => v.name === CAI_GIONG.vi) || tot(GIONG.dsVi.slice());
   GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-gb'))) || tot(vs.filter(v => lg(v).startsWith('en'))); // tiếng Anh: giọng Anh – Anh (UK)
   { const dz = v => (/xiaoxiao|xiaoyi|xiaohan|xiaomo|yunxi|huihui|yaoyao|tingting|ting-ting|meijia|普通话|mandarin/i.test(v.name) ? 6 : 0) + (/natural|online|neural|enhanced|premium|google/i.test(v.name) ? 4 : 0) + (/^(zh-cn|cmn)/.test(lg(v)) ? 3 : 0) - (/hk|yue|canton|粤/i.test(v.name + lg(v)) ? 20 : 0);
@@ -1307,6 +1309,7 @@ const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>�
   <div class="row" style="gap:8px;flex-wrap:wrap">${Object.entries(KIEU_GIONG).map(([k, g]) => `<button type="button" class="btn sm ${CAI_GIONG.kieu === k ? 'pri' : 'soft'}" data-be-kieu="${k}" aria-pressed="${CAI_GIONG.kieu === k}">${g.ten}</button>`).join('')}</div>
   ${coGemini() ? `<div class="be-gemvi"><button type="button" class="btn sm ${gemViBat() ? 'pri' : 'soft'}" data-be-gemvi aria-pressed="${gemViBat()}">🎙️ Đọc tiếng Việt bằng giọng Gemini Leda: <b>${gemViBat() ? 'Đang bật' : 'Đang tắt'}</b></button><p class="small muted" style="margin:4px 0 0">Câu đã thu sẵn luôn đọc bằng giọng Leda. Câu chưa thu sẵn đọc bằng giọng tiếng Việt của máy. Chỉ bật nút này trên máy đọc tiếng Việt sai giọng: khi bật, câu chưa thu sẵn được tạo bằng Gemini (chờ vài giây; gói miễn phí chỉ khoảng 10 câu/ngày). Tiếng Anh vẫn dùng giọng Anh – Anh của máy.</p></div>` : ''}
   ${(!GIONG.vi || gemViBat()) && coGemini() ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng Gemini</b> (câu đã nghe được lưu lại, lần sau đọc ngay):</p><select id="beChonGem" class="be-chon-giong">${Object.entries(TTS_CFG.ds).map(([k, t]) => `<option value="${k}"${(CAI_GIONG.gem || 'Leda') === k ? ' selected' : ''}>${t}</option>`).join('')}</select>` : ''}
+  ${GIONG.chiNam ? `<p class="small" style="margin:10px 0 4px;color:var(--bad)">Máy này chỉ có giọng tiếng Việt nam. Trên máy tính Windows, Má mở trang bằng <b>Microsoft Edge</b> để có giọng nữ Hoài My.</p>` : ''}
   ${GIONG.dsVi.length > 1 ? `<p class="small" style="margin:10px 0 4px"><b>Chọn giọng tiếng Việt:</b></p><select id="beChonGiong" class="be-chon-giong">${GIONG.dsVi.map(v => `<option value="${esc(v.name)}"${GIONG.vi && GIONG.vi.name === v.name ? ' selected' : ''}>${esc(v.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</option>`).join('')}</select>` : ''}
   <p class="small" style="margin-top:12px">Để có giọng <b>nữ tiếng Việt nhẹ nhàng</b>:</p>
   <ul class="small"><li><b>Máy tính Windows:</b> mở trang này bằng trình duyệt <b>Microsoft Edge</b> (có sẵn trên Windows) — Edge có giọng nữ <b>Hoài My</b> rất tự nhiên. Chrome trên Windows không có giọng tiếng Việt.</li>

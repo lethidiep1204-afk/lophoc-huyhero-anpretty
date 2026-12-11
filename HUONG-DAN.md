@@ -470,3 +470,11 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - **Tiếng Anh:** thêm 6 chủ đề vui (Transport, My room, Feelings, Jobs, Days of the week, Nature) và 4 bài mẫu câu (What's this?, How old are you?, I like…, This is my…).
 - **Tiếng Trung:** thêm 4 bài: Đồ chơi, Phương tiện, Ngôi nhà, Hoạt động hằng ngày.
 - Câu do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt. Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzzz-be3.part.js`.
+
+## Bản 1.48 — 11/12/2026: Đề ôn cuối kì I lớp 7 các môn (Phỏng theo ma trận Phú Mỹ)
+
+- Mỗi môn thêm 1 đề ghi “Phỏng theo ma trận Phú Mỹ”, theo ma trận và đề cương ôn tập cuối học kì I cô gửi: Toán 7 (Đề 6, 90 phút, 20% trắc nghiệm – 80% tự luận), KHTN 7 (Đề 6), Tiếng Anh 7, Ngữ văn 7, Lịch sử và Địa lí 7, Giáo dục công dân 7, Tin học 7, Công nghệ 7.
+- Trang mới “Đề ôn cuối kì I – các môn lớp 7” (địa chỉ #ck-lop7), mở từ mục Đề ôn cuối kì I ở trang Lớp 7.
+- Chấm như các đề cuối kì khác: máy chấm trắc nghiệm, Đúng/Sai, nhập số; tự luận (kể cả bài viết Ngữ văn) con tự chấm theo lời giải mẫu, biểu điểm; điểm gửi Góc Má; từ 8 điểm +8⭐, 10 điểm +15⭐.
+- Văn bản đọc hiểu Ngữ văn do trợ lí AI soạn để luyện tập (có ghi rõ dưới văn bản). Câu hỏi chưa được giáo viên duyệt.
+- Mã nguồn: `ma-nguon/them9-zzzzzzzzzzzzzzz-ckpm.part.js`.

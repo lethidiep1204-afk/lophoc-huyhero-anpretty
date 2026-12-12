@@ -504,3 +504,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Máy có giọng nữ tiếng Việt (Hoài My trên Microsoft Edge, Linh trên iPad/iPhone…) thì luôn đọc bằng giọng nữ, kể cả khi trước đó đã chọn giọng nam; danh sách chọn giọng chỉ còn giọng nữ.
 - Máy chỉ có giọng nam (ví dụ Chrome trên Windows chỉ có “Microsoft An”) vẫn đọc được, và mục 🔊 Giọng đọc hiện lời nhắc: mở trang bằng Microsoft Edge để có giọng nữ Hoài My.
 - Câu đã thu sẵn vẫn đọc bằng giọng Leda (nữ).
+
+## Bản 1.53 (12/12/2026)
+- Thêm **Đề ôn cuối kì I lớp 6**: Toán 6 (3 đề, 90 phút), KHTN 6 (3 đề, 60 phút), Lịch sử và Địa lí 6 (3 đề, 60 phút), phỏng theo đề cương, ma trận và đề tham khảo cô gửi. Lớp 6 có thêm nút môn "Lịch sử và Địa lí".
+- Toán và LS–ĐL có hình vẽ (hình phẳng, trục/tâm đối xứng, lược đồ đường đồng mức). Câu hỏi do trợ lí AI soạn, cô xem lại trước khi giao cho con.
+- Dữ liệu đề nằm ở `ma-nguon/them9-zzzzzzzzzzzzzzzz-ck6.part.js`.

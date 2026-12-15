@@ -509,3 +509,10 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Thêm **Đề ôn cuối kì I lớp 6**: Toán 6 (3 đề, 90 phút), KHTN 6 (3 đề, 60 phút), Lịch sử và Địa lí 6 (3 đề, 60 phút), phỏng theo đề cương, ma trận và đề tham khảo cô gửi. Lớp 6 có thêm nút môn "Lịch sử và Địa lí".
 - Toán và LS–ĐL có hình vẽ (hình phẳng, trục/tâm đối xứng, lược đồ đường đồng mức). Câu hỏi do trợ lí AI soạn, cô xem lại trước khi giao cho con.
 - Dữ liệu đề nằm ở `ma-nguon/them9-zzzzzzzzzzzzzzzz-ck6.part.js`.
+
+## Bản 1.54 (15/12/2026)
+- Cập nhật đề ôn cuối kì I theo đề cương, ma trận mới cô gửi:
+  - Toán 6: sửa 3 đề cho khớp ma trận 17 câu (6 câu trắc nghiệm 3,0 đ; tự luận câu 7–12: phép tính, thứ tự thực hiện, số nguyên, chia hết và BCNN, chu vi – diện tích, trục và tâm đối xứng).
+  - Ngữ văn 6 (mới, 3 đề): đọc hiểu thơ lục bát (6,0 đ) + viết đoạn văn cảm xúc về bài thơ lục bát (4,0 đ). Ba bài thơ ngữ liệu do trợ lí AI viết.
+  - Tiếng Anh 6 (mới, 3 đề) và Tiếng Anh 7 (thêm 3 đề, giữ đề Phú Mỹ): 40 câu × 0,25 đ.
+- Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzz-ck6.part.js` (Toán, KHTN, LS–ĐL 6) và `ma-nguon/them9-zzzzzzzzzzzzzzzzz-ck6b.part.js` (Văn 6, Anh 6, Anh 7).

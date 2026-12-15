@@ -516,3 +516,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
   - Ngữ văn 6 (mới, 3 đề): đọc hiểu thơ lục bát (6,0 đ) + viết đoạn văn cảm xúc về bài thơ lục bát (4,0 đ). Ba bài thơ ngữ liệu do trợ lí AI viết.
   - Tiếng Anh 6 (mới, 3 đề) và Tiếng Anh 7 (thêm 3 đề, giữ đề Phú Mỹ): 40 câu × 0,25 đ.
 - Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzz-ck6.part.js` (Toán, KHTN, LS–ĐL 6) và `ma-nguon/them9-zzzzzzzzzzzzzzzzz-ck6b.part.js` (Văn 6, Anh 6, Anh 7).
+
+## Bản 1.55 (15/12/2026)
+- Thêm 3 đề ôn cuối kì I KHTN 6 (Đề 4, 5, 6), cùng cấu trúc đề 1–3 theo đề cương cô gửi, câu hỏi mới. Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzzzz-ck6c.part.js`.

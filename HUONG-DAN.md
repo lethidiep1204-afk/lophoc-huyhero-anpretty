@@ -536,3 +536,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 
 ## Bản 1.59 (17/12/2026)
 - **Chuỗi ngày học 🔥** (Hũ sao, Góc Má) tính cả ngày làm đề (đề ôn chương, đề ôn cuối kì) và ngày gửi bài lồng tiếng, không chỉ ngày làm bài học. Mỗi ngày học liên tiếp vẫn được +2⭐ như cũ.
+
+## Bản 1.60 (17/12/2026)
+- **Bé Nhiên – giọng nữ ổn định hơn trên Chrome máy tính:** tiếng Anh ưu tiên giọng nữ cài sẵn trên máy (Microsoft Zira) thay cho giọng Google trực tuyến (giọng trực tuyến lỗi mạng thì Chrome tự đọc bằng giọng nam mặc định); tiếng Trung ưu tiên giọng nữ, không dùng giọng nam (Kangkang, Yunxi…).
+- **Lời chào tiếng Trung:** khi bé đang ở môn Tiếng Trung, bấm 🔊 lời chào thì cô nói 你好！我们一起学中文吧！ (bài học tiếng Trung vốn đã chỉ đọc và khen bằng tiếng Trung).
+- **Nút “🌐 Mở bằng Microsoft Edge”** ở Góc của bé khi máy tính dùng Chrome chỉ có giọng tiếng Việt nam: bấm là mở trang bằng Edge để có giọng nữ Hoài My.

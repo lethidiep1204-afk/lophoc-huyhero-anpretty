@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=1d5b5357"></script>
+<script src="hoc-lieu.js?v=1347278a"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v79'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v80'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1058,9 +1058,10 @@ function chonGiong() {
   GIONG.dsVi = nuVi; GIONG.chiNam = !nuVi.length && tatCaVi.length > 0;
   GIONG.vi = GIONG.dsVi.find(v => v.name === CAI_GIONG.vi) || tot(GIONG.dsVi.slice()) || null;
   { const tatCaEn = vs.filter(v => lg(v).startsWith('en')), nuEn = tatCaEn.filter(v => !laNam(v) && nu.test(v.name)), nuEn2 = nuEn.length ? nuEn : tatCaEn.filter(v => !laNam(v));
-    GIONG.enNu = tot(nuEn2.filter(v => lg(v).startsWith('en-gb'))) || tot(nuEn2.slice()) || null; } // tiếng Anh của bé: giọng nữ (UK trước)
+    const nuEnMay = nuEn2.filter(v => v.localService); // giọng cài sẵn trên máy: ổn định hơn giọng Google trực tuyến (lỗi mạng thì Chrome tự đọc bằng giọng nam mặc định)
+    GIONG.enNu = tot(nuEnMay.filter(v => lg(v).startsWith('en-gb'))) || tot(nuEnMay.slice()) || tot(nuEn2.filter(v => lg(v).startsWith('en-gb'))) || tot(nuEn2.slice()) || null; } // tiếng Anh của bé: giọng nữ (UK trước)
   GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-gb'))) || tot(vs.filter(v => lg(v).startsWith('en'))); // tiếng Anh: giọng Anh – Anh (UK)
-  { const dz = v => (/xiaoxiao|xiaoyi|xiaohan|xiaomo|huihui|yaoyao|tingting|ting-ting|meijia|普通话|mandarin/i.test(v.name) ? 6 : 0) - (/yunxi|yunyang|yunjian|kangkang|male/i.test(v.name) && !/female/i.test(v.name) ? 12 : 0) + (/natural|online|neural|enhanced|premium|google/i.test(v.name) ? 4 : 0) + (/^(zh-cn|cmn)/.test(lg(v)) ? 3 : 0) - (/hk|yue|canton|粤/i.test(v.name + lg(v)) ? 20 : 0);
+  { const dz = v => (/xiaoxiao|xiaoyi|xiaohan|xiaomo|huihui|yaoyao|tingting|ting-ting|meijia|普通话|mandarin/i.test(v.name) ? 6 : 0) - (/yunxi|yunyang|yunjian|kangkang|male/i.test(v.name) && !/female/i.test(v.name) ? 12 : 0) + (/natural|online|neural|enhanced|premium|google/i.test(v.name) ? 4 : 0) + (v.localService && /xiaoxiao|huihui|yaoyao|tingting|meijia|female/i.test(v.name) ? 5 : 0) + (/^(zh-cn|cmn)/.test(lg(v)) ? 3 : 0) - (/hk|yue|canton|粤/i.test(v.name + lg(v)) ? 20 : 0);
     GIONG.zh = vs.filter(v => /^(zh|cmn)/.test(lg(v))).sort((a, b) => dz(b) - dz(a)).filter(v => dz(v) > -10)[0] || null; } // tiếng Trung phổ thông: ưu tiên giọng tự nhiên (Xiaoxiao, Google 普通话…)
   GIONG.xong = true;
 }
@@ -1336,6 +1337,7 @@ function viewBe() {
   app.innerHTML = `<div class="wrap be-wrap">
     <section class="be-hero card ruled"><div class="be-gau" aria-hidden="true">🧸</div><div><h1>Chào ${esc(n)}! 🎀</h1><p class="be-loi">${esc(loi.chinh)} <button class="be-loa-nho in" data-be-chao aria-label="Nghe lời chào">🔊</button></p>
       <p class="be-kpi"><span>🧸 ${gau} gấu bông</span><a href="#sao">⭐ ${x.soDu} sao</a></p><p class="syncline be-sync" id="syncLine">${syncText()}</p></div></section>
+    ${GIONG.chiNam && /Windows/.test(navigator.userAgent) && !/Edg\//.test(navigator.userAgent) ? `<section class="card ruled be-edge"><p>🎀 <b>Máy tính này (Chrome) chỉ có giọng tiếng Việt nam.</b> Để bé nghe <b>giọng nữ</b> ở mọi bài, Má mở trang bằng <b>Microsoft Edge</b> nhé (Edge có giọng nữ Hoài My).</p><p><a class="btn pri" href="microsoft-edge:${esc(location.href.split('#')[0])}#trang-chu">🌐 Mở bằng Microsoft Edge</a></p></section>` : ''}
     ${beNhacHTML(true)}
     <div class="be-mon" role="group" aria-label="Chọn môn">${BE_MON.map(([k, ic, ten]) => `<button data-bemon="${k}" aria-pressed="${k === mon}"><span aria-hidden="true">${ic}</span>${ten}</button>`).join('')}</div>
     ${mon === 'anh' ? ltTheHTML() : ''}
@@ -1417,6 +1419,7 @@ function beChon(k) {
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-bemon]'); if (m) { S.beMon = m.dataset.bemon; save(); return viewBe(); }
   const kb = e.target.closest('[data-be-kieu]'); if (kb) { CAI_GIONG.kieu = kb.dataset.beKieu; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi('Chào con! Mình cùng học thật vui nhé.'); return; }
+  if (e.target.closest('[data-be-chao]') && S.beMon === 'trung') { noiTrung('你好！我们一起学中文吧！'); return; }
   if (e.target.closest('[data-be-chao]')) { beNoi('Chào ' + ROOT.current.replace(/CUTE$/, '').replace(/^AN(?=N)/, 'An ') + '! ' + loiNhanMa(ROOT.current).chinh.replace(/[^\p{L}\p{N}\s,!.?]/gu, '')); return; }
   if (e.target.closest('[data-be-thu]')) { e.preventDefault(); chonGiong(); beNoi('Chào con! Hôm nay mình cùng học thật vui nhé.'); return; }
   if (e.target.closest('[data-be-gemvi]')) { CAI_GIONG.gemVi = !CAI_GIONG.gemVi; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi(CAI_GIONG.gemVi ? 'Chào con! Từ giờ cô đọc tiếng Việt bằng giọng mới nhé.' : 'Chào con! Cô dùng lại giọng có sẵn trên máy nhé.'); return; }

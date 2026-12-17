@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=1fbf9117"></script>
+<script src="hoc-lieu.js?v=b003c0ae"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v75'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v76'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2382,7 +2382,7 @@ function deMaHTML(att) {
 /* ---------- ĐỀ ÔN CUỐI KÌ I (10/12/2026) ----------
    Đề cố định theo ma trận (dữ liệu: window.DE_CUOI_KI trong hoc-lieu.js). Làm cả đề trên một trang, có đồng hồ (không ép nộp).
    Máy chấm: trắc nghiệm, Đúng/Sai, ý nhập số. Ý tự luận: nộp xong con đối chiếu lời giải mẫu và tự chọn điểm theo biểu điểm.
-   Kết quả lưu "de|<mã đề>|<thời điểm>" (có ck: true) nên Góc Má thấy; từ 8 điểm +8⭐, 10 điểm +15⭐ (mỗi đề, mỗi ngày 1 lần). */
+   Kết quả lưu "de|<mã đề>|<thời điểm>" (có ck: true) nên Góc Má thấy; lần đầu làm xong mỗi đề +30⭐ (làm lại không cộng thêm). */
 const CK = {}, CK_DS = window.DE_CUOI_KI || [];
 const CK_MON_TEN = { tv: 'Tiếng Việt', van: 'Ngữ văn', lsdl: 'Lịch sử và Địa lí', gdcd: 'Giáo dục công dân', tin: 'Tin học', cn: 'Công nghệ' };
 const CK_MON_IC = { van: '📖', lsdl: '🌏', gdcd: '🤝', tin: '💻', cn: '🌱' };
@@ -2424,7 +2424,7 @@ function ckTheHTML(lop, mon, tatCa) {
 function viewCkTatCa(lop) {
   V.q = null; V.de = null; V.ck = null;
   const mons = [...new Set(CK_DS.filter(d => d.lop === lop).map(d => d.mon))];
-  app.innerHTML = `<div class="wrap"><p class="small"><a href="#trang-chu">← Trang chủ</a></p><p class="washi">📘 Đề ôn cuối kì I · Lớp ${lop}</p><h1>Đề ôn cuối kì I – các môn lớp ${lop}</h1><p class="muted">Máy chấm phần trắc nghiệm, Đúng/Sai, nhập số; phần tự luận con làm ra giấy rồi tự chấm theo lời giải mẫu. Điểm gửi cho Má.</p>${mons.map(m => `<h2 style="margin-top:20px">${esc(ckMonTen(m))}</h2>${ckTheHTML(lop, m, true)}`).join('')}</div>`;
+  app.innerHTML = `<div class="wrap"><p class="small"><a href="#trang-chu">← Trang chủ</a></p><p class="washi">📘 Đề ôn cuối kì I · Lớp ${lop}</p><h1>Đề ôn cuối kì I – các môn lớp ${lop}</h1><p class="muted">Máy chấm phần trắc nghiệm, Đúng/Sai, nhập số; phần tự luận con làm ra giấy rồi tự chấm theo lời giải mẫu. Điểm gửi cho Má. Làm xong mỗi đề lần đầu được <b>+30⭐</b>.</p>${mons.map(m => `<h2 style="margin-top:20px">${esc(ckMonTen(m))}</h2>${ckTheHTML(lop, m, true)}`).join('')}</div>`;
 }
 function ckNhapHTML(c, a, khoa) {
   const ma = esc(c.ma), dis = khoa ? ' disabled' : '';
@@ -2449,7 +2449,7 @@ function viewCk(d) {
   const dau = `<p class="small">${ckVe(d)}</p><p class="washi">📘 Đề ôn cuối kì I · Lớp ${d.lop} · ${esc(monTen)}</p><h1>${esc(d.ten)}</h1>`;
   const nguon = `<p class="small muted" style="margin-top:18px">📎 ${esc(d.nguon)}</p>`;
   if (!L) { app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
-    <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề gồm <b>${d.phan.map(p => esc(p.ten)).join('; ')}</b>.</li><li>Thời gian: <b>${d.phut} phút</b>. Đồng hồ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>Các câu chọn đáp án và câu nhập số: máy tự chấm. Các ý <b>tự luận</b> (chứng minh, trình bày): con làm ra giấy; nộp bài xong con xem <b>lời giải mẫu</b>, đối chiếu biểu điểm và <b>tự chọn điểm</b> cho mình thật trung thực nhé.</li><li>Điểm được gửi cho Má. Đạt từ <b>8 điểm</b> được <b>+8⭐</b>, đạt <b>10 điểm</b> được <b>+15⭐</b> (mỗi đề, mỗi ngày tính một lần).</li></ul>
+    <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề gồm <b>${d.phan.map(p => esc(p.ten)).join('; ')}</b>.</li><li>Thời gian: <b>${d.phut} phút</b>. Đồng hồ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>${cu.length ? 'Con đã nhận <b>30⭐</b> cho đề này; làm lại để luyện thêm (không cộng sao nữa).' : 'Làm xong đề này lần đầu (nộp và chấm xong): <b>+30⭐</b>.'}</li><li>Các câu chọn đáp án và câu nhập số: máy tự chấm. Các ý <b>tự luận</b> (chứng minh, trình bày): con làm ra giấy; nộp bài xong con xem <b>lời giải mẫu</b>, đối chiếu biểu điểm và <b>tự chọn điểm</b> cho mình thật trung thực nhé.</li><li>Điểm được gửi cho Má. Đạt từ <b>8 điểm</b> được <b>+8⭐</b>, đạt <b>10 điểm</b> được <b>+15⭐</b> (mỗi đề, mỗi ngày tính một lần).</li></ul>
     <button class="btn pri" data-ck="batDau">▶ Bắt đầu làm đề</button></div>
     ${cu.length ? `<h2 style="margin-top:22px">Các lần con đã làm</h2><div class="card" style="padding:6px 16px">${cu.slice(0, 8).map(x => `<div class="giao-li"><span>${fmtTime(x.t)} · làm trong ${gioVN(x.giay)}</span><b class="tay">${ckDiem(x.diem)} điểm</b></div>`).join('')}</div>` : ''}${nguon}</div>`; return; }
   if (L.kq) return ckKetQua(d, L, dau, nguon);
@@ -2488,12 +2488,12 @@ function ckXong(d) {
   const kq = { id: d.id, ten: 'Đề ôn cuối kì I · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true };
   S.att['de|' + d.id + '|' + t] = { de: kq, tries: [{ t, ok: diem >= 8 }] };
   L.kq = kq; L.ct = ct; save();
-  const sau = saoCua(S.att, ROOT.current); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, `🎉 Đề ôn cuối kì được ${ckDiem(diem)} điểm!`), 300);
+  const sau = saoCua(S.att, ROOT.current); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, `🎉 Làm xong đề ôn cuối kì (${ckDiem(diem)} điểm)!`), 300);
   viewCk(d); scrollTo(0, 0);
 }
 function ckKetQua(d, L, dau, nguon) {
   const k = L.kq, cs = ckCau(d), ct = L.ct || [];
-  const loiKhen = k.diem >= 9 ? 'Xuất sắc! Con đã sẵn sàng cho bài kiểm tra cuối kì.' : k.diem >= 8 ? 'Giỏi lắm! Con được cộng sao rồi đó.' : k.diem >= 6.5 ? 'Khá tốt! Con xem lại các câu chưa trọn điểm rồi làm đề khác nhé.' : k.diem >= 5 ? 'Con đã nắm phần cơ bản. Ôn lại phần còn thiếu rồi thử đề khác nha.' : 'Con ôn lại các chủ đề của học kì rồi làm lại đề nhé. Má tin con!';
+  const loiKhen = k.diem >= 9 ? 'Xuất sắc! Con đã sẵn sàng cho bài kiểm tra cuối kì.' : k.diem >= 8 ? 'Giỏi lắm! Con nắm bài rất chắc.' : k.diem >= 6.5 ? 'Khá tốt! Con xem lại các câu chưa trọn điểm rồi làm đề khác nhé.' : k.diem >= 5 ? 'Con đã nắm phần cơ bản. Ôn lại phần còn thiếu rồi thử đề khác nha.' : 'Con ôn lại các chủ đề của học kì rồi làm lại đề nhé. Má tin con!';
   const nhom = d.phan.map(p => { const ids = p.cau.map(c => c.ma); const dat = ct.filter(c => ids.includes(c.ma)).reduce((s, c) => s + c.diem, 0), max = p.cau.reduce((s, c) => s + c.diem, 0); return `<div class="giao-li"><span>${esc(p.ten.replace(/\s*\(.*\)$/, ''))}</span><b>${ckDiem(dat)} / ${ckDiem(max)}</b></div>`; }).join('');
   app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
   <div class="card ruled de-diem"><p class="big">${ckDiem(k.diem)}<small>/10</small></p><p>Làm trong <b>${gioVN(k.giay)}</b>${k.giay > d.phut * 60 ? ' (quá thời gian của đề)' : ''}</p><p>${loiKhen} ${stkOf(ROOT.current)[0]}</p>
@@ -2710,7 +2710,7 @@ async function luuAnh(n, dataUrl) {
 /* ---------- THƯỞNG SAO, HUY HIỆU, QUÀ ĐỔI SAO ----------
    Sao được TÍNH LẠI từ kết quả làm bài (không lưu riêng), nên con không tự cộng được; mỗi câu chỉ tính một lần.
    Quà (qua) do Má đặt; con xin đổi (doiQua, trạng thái "cho"); Má đồng ý/từ chối. */
-const SAO_LUAT = [['+5⭐', 'Đề ôn chương đạt từ 8 điểm (10 điểm: +10⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['+8⭐', 'Đề ôn cuối kì đạt từ 8 điểm (10 điểm: +15⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
+const SAO_LUAT = [['+5⭐', 'Đề ôn chương đạt từ 8 điểm (10 điểm: +10⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['+30⭐', 'Làm xong (nộp và chấm xong) một đề ôn cuối kì — mỗi đề chỉ tính lần đầu'], ['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
 function saoCua(att, n) {
   const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0, thucTe: 0, tuLuan: 0, thuThach: 0, thang: 0, dung: 0, xongMon: 0 };
   const okT = r => { const k = (r.tries || []).find(x => x.ok); return k ? k.t || 0 : 0; };
@@ -2740,8 +2740,11 @@ function saoCua(att, n) {
     if (xong && (!g.han || xong <= g.han)) { ds.push({ s: 5, t: xong }); st.giaoXong++; }
   });
   { // Đề ôn chương: từ 8 điểm +5 ⭐, 10 điểm +10 ⭐ — mỗi đề, mỗi ngày tính lần cao nhất
-    const tot = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || !(r.de.diem >= 8)) return; const kk = r.de.id + '|' + dauNgay(r.de.t); if (!tot[kk] || r.de.diem > tot[kk].diem) tot[kk] = r.de; });
-    st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.ck ? (x.diem >= 10 ? 15 : 8) : x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; }); }
+    // Đề ôn cuối kì: lần đầu làm xong mỗi đề +30 ⭐ (bất kể điểm; làm lại không cộng thêm)
+    const ckDau = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || !r.de.ck) return; const o = ckDau[r.de.id]; if (!o || (r.de.t || 0) < (o.t || 0)) ckDau[r.de.id] = r.de; });
+    st.ckXong = 0; Object.values(ckDau).forEach(x => { ds.push({ s: 30, t: x.t }); st.ckXong++; });
+    const tot = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || r.de.ck || !(r.de.diem >= 8)) return; const kk = r.de.id + '|' + dauNgay(r.de.t); if (!tot[kk] || r.de.diem > tot[kk].diem) tot[kk] = r.de; });
+    st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; }); }
   // Lồng tiếng: gửi bài +1 ⭐, Má thưởng thêm 1–5 ⭐
   st.longTieng = 0; (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { st.longTieng++; ds.push({ s: 1, t: x.tao || x.luc || 0 }); if (+x.saoMa > 0) ds.push({ s: Math.min(5, +x.saoMa), t: x.chamLuc || x.luc || 0 }); });
   const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;

@@ -524,3 +524,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - **Thưởng sao mới:** làm xong (nộp và chấm xong) mỗi đề ôn cuối kì lần đầu được **+30⭐**, bất kể điểm; làm lại cùng đề không cộng thêm. (Trước đây: từ 8 điểm +8⭐, 10 điểm +15⭐.)
 - **Thêm 14 đề ôn cuối kì I** (mỗi môn 2 đề, cùng cấu trúc các đề đã có): Toán 6 (Đề 4, 5), Ngữ văn 6 (Đề 4, 5), Tiếng Anh 6 (Đề 4, 5), Ngữ văn 7 (Đề 2, 3), Toán 7 (Đề 7, 8), KHTN 7 (Đề 7, 8), Tiếng Anh 7 (Đề 5, 6).
 - Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzzzzz-ck67a.part.js` và `ma-nguon/them9-zzzzzzzzzzzzzzzzzzzz-ck67b.part.js`.
+
+## Bản 1.57 (17/12/2026)
+- Thêm 2 đề **Toán 6 nâng cao** (Đề 6, 7; ghi "Nâng cao" cạnh tên đề), giữ ma trận 17 câu nhưng khó hơn: nhiều bước, bài toán "thừa", lối đi, kết hợp nhiều hình.
+- **Giọng đọc cho bé:** Góc Má (mục 🎙️ Giọng đọc thu sẵn cho bé) có thêm nút **🔤 Thu Tiếng Việt và Thơ truyện** — chỉ thu giọng cô Leda (giống bài “Cái Bống”) cho phần Tiếng Việt và Thơ truyện (khoảng 1 860 câu). Cần bật gói trả phí Gemini; thu dở chừng thì bấm lại, máy thu tiếp câu còn thiếu.
+- **Bé Nhiên – Thơ Má đọc từ sách** (be-doc-46 … 53): 8 bài trong "Tuyển tập thơ hay sách Tiếng Việt cũ cấp Tiểu học" (Đi học, Làm anh, Bàn tay mẹ, Lời chào, Mẹ mẹ ơi! Cô dạy, Nhà em, Thăm nhà bà, Tạm biệt lớp Một). Trang ghi tên bài, tác giả, nguồn; lời thơ không chép lên web vì còn bản quyền — Má đọc từ sách, con trả lời 4 câu hỏi. Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzzzzzzzz-be4.part.js`.

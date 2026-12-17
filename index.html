@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=73814f09"></script>
+<script src="hoc-lieu.js?v=dd0b705d"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v77'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v78'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -949,7 +949,7 @@ function viewPicker() {
     <p class="washi">📒 Sổ tay của các bạn nhỏ</p>
     <h1>Hôm nay ai mở sổ tay nào? ✨</h1>
     <p class="lead" style="margin:0 auto">${sanSang && CLOUD.vaiTro === 'me' ? 'Má đã đăng nhập: Má bấm vào tên con để mở sổ tay của con, không cần mật khẩu.' : sanSang ? 'Chọn tên của em rồi nhập mật khẩu. Em học ở máy nào thì kết quả cũng được lưu lại và gửi cho Má.' : CLOUD.tt === 'dang-tai' ? 'Đang kết nối tài khoản…' : 'Máy chưa kết nối mạng. Em vẫn học được: kết quả lưu trên máy này và tự gửi cho Má khi em đăng nhập lúc có mạng.'}</p>
-    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 3}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="stk-row nho" aria-hidden="true">${stkOf(n).slice(0, 3).map(e => `<span>${e}</span>`).join('')}</span><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : st.lam ? `Đã làm ${st.lam} câu · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
+    <div class="members">${MEMBERS.map((n, i) => { const st = memberStats(memberAtt(n)); return `<button class="member m${i % 3}" data-member="${esc(n)}" aria-pressed="${dn === n}"><span class="ava" aria-hidden="true">${anhCua(n) ? `<img src="${anhCua(n)}" alt="">` : avaOf(n)}</span><b>${esc(n)}</b><span class="stk-row nho" aria-hidden="true">${stkOf(n).slice(0, 3).map(e => `<span>${e}</span>`).join('')}</span><span class="small muted">${dangLa === n ? '✓ Đang đăng nhập trên máy này' : (st.lam || st.de) ? `Đã làm ${st.lam} câu${st.de ? ` · ${st.de} đề` : ''} · học lần cuối ${fmtTime(st.last)}` : 'Chưa làm bài nào trên máy này'}</span></button>`; }).join('')}</div>
     ${dn ? `<form class="card login" id="dnForm" autocomplete="on"><input type="text" name="username" value="${esc(emailCon(dn))}" autocomplete="username" hidden><label for="dnPass"><b class="tay" style="font-size:20px">${avaOf(dn)} Mật khẩu của ${esc(dn)}</b></label><input type="password" id="dnPass" autocomplete="current-password" required minlength="6" placeholder="Nhập mật khẩu Má đã đưa cho em"><div class="row"><button class="btn pri" type="submit">Vào học</button><button class="btn ghost" type="button" data-cl="huyDn">Chọn lại</button></div><p id="dnFb" class="small" role="status"></p></form>` : ''}
     ${dangLa ? `<p style="margin-top:14px"><button class="btn sm ghost" data-cl="xuat">Đăng xuất ${esc(dangLa)}</button></p>` : ''}
     <p class="note">Mỗi bạn có mật khẩu riêng để sổ tay không bị nhầm. Má Điệp xem kết quả của các con ở mục “Má Điệp yêu con” 🔒.</p>
@@ -957,8 +957,11 @@ function viewPicker() {
   if (dn) setTimeout(() => $('#dnPass')?.focus(), 30);
 }
 function memberStats(att) {
-  const st = { lam: 0, dungDau: 0, daSua: 0, conSai: [], goiY: 0, tt: 0, last: 0, loi: {}, recent: [], muc: {}, chuDe: {} };
+  const st = { lam: 0, dungDau: 0, daSua: 0, conSai: [], goiY: 0, tt: 0, last: 0, loi: {}, recent: [], muc: {}, chuDe: {}, de: 0 };
+  const deDaLam = new Set();
   for (const [id, r] of Object.entries(att || {})) {
+    // Làm đề cũng tính là ngày học (17/12/2026): lấy thời điểm nộp đề cho “học lần cuối”, đếm số đề khác nhau đã làm
+    if (id.startsWith('de|') && r && r.de) { deDaLam.add(r.de.id || id); st.last = Math.max(st.last, r.de.t || 0, lastT(r)); continue; }
     const x = ALLQ[id]; if (!x || !r.tries || !r.tries.length) continue;
     st.lam++; if (x.tt) st.tt++;
     const tid = x.t.id, c = (st.chuDe[tid] ??= { lam: 0, dungDau: 0, daSua: 0, conSai: 0, tt: 0 });
@@ -970,6 +973,7 @@ function memberStats(att) {
     st.goiY += r.goiY || 0;
     r.tries.forEach(tr => { st.last = Math.max(st.last, tr.t || 0); if (!tr.ok) { const k = tr.nhan === 'Chưa đúng' ? 'Chọn sai phương án' : (tr.nhan || 'Sai (chưa rõ lỗi)'); (st.loi[k] ??= { n: 0, chuDe: new Set() }).n++; st.loi[k].chuDe.add(x.t.ten); } st.recent.push({ x, tr }); });
   }
+  st.de = deDaLam.size;
   st.recent.sort((a, b) => (b.tr.t || 0) - (a.tr.t || 0));
   return st;
 }
@@ -1050,10 +1054,13 @@ function chonGiong() {
   const tot = arr => arr.sort((a, b) => diem(b) - diem(a))[0] || null;
   const laNam = v => nam.test(v.name) && !/female/i.test(v.name); // 11/12/2026: bé Nhiên cần giọng nữ — máy có giọng nữ thì chỉ dùng giọng nữ
   const tatCaVi = vs.filter(v => lg(v).startsWith('vi')), nuVi = tatCaVi.filter(v => !laNam(v));
-  GIONG.dsVi = nuVi.length ? nuVi : tatCaVi; GIONG.chiNam = !nuVi.length && tatCaVi.length > 0;
-  GIONG.vi = GIONG.dsVi.find(v => v.name === CAI_GIONG.vi) || tot(GIONG.dsVi.slice());
+  // 17/12/2026: bé Nhiên CHỈ dùng giọng nữ — máy chỉ có giọng nam thì không dùng giọng máy (đọc bằng giọng thu sẵn / Gemini Leda, hoặc nhắc mở Edge)
+  GIONG.dsVi = nuVi; GIONG.chiNam = !nuVi.length && tatCaVi.length > 0;
+  GIONG.vi = GIONG.dsVi.find(v => v.name === CAI_GIONG.vi) || tot(GIONG.dsVi.slice()) || null;
+  { const tatCaEn = vs.filter(v => lg(v).startsWith('en')), nuEn = tatCaEn.filter(v => !laNam(v) && nu.test(v.name)), nuEn2 = nuEn.length ? nuEn : tatCaEn.filter(v => !laNam(v));
+    GIONG.enNu = tot(nuEn2.filter(v => lg(v).startsWith('en-gb'))) || tot(nuEn2.slice()) || null; } // tiếng Anh của bé: giọng nữ (UK trước)
   GIONG.en = tot(vs.filter(v => lg(v).startsWith('en-gb'))) || tot(vs.filter(v => lg(v).startsWith('en'))); // tiếng Anh: giọng Anh – Anh (UK)
-  { const dz = v => (/xiaoxiao|xiaoyi|xiaohan|xiaomo|yunxi|huihui|yaoyao|tingting|ting-ting|meijia|普通话|mandarin/i.test(v.name) ? 6 : 0) + (/natural|online|neural|enhanced|premium|google/i.test(v.name) ? 4 : 0) + (/^(zh-cn|cmn)/.test(lg(v)) ? 3 : 0) - (/hk|yue|canton|粤/i.test(v.name + lg(v)) ? 20 : 0);
+  { const dz = v => (/xiaoxiao|xiaoyi|xiaohan|xiaomo|huihui|yaoyao|tingting|ting-ting|meijia|普通话|mandarin/i.test(v.name) ? 6 : 0) - (/yunxi|yunyang|yunjian|kangkang|male/i.test(v.name) && !/female/i.test(v.name) ? 12 : 0) + (/natural|online|neural|enhanced|premium|google/i.test(v.name) ? 4 : 0) + (/^(zh-cn|cmn)/.test(lg(v)) ? 3 : 0) - (/hk|yue|canton|粤/i.test(v.name + lg(v)) ? 20 : 0);
     GIONG.zh = vs.filter(v => /^(zh|cmn)/.test(lg(v))).sort((a, b) => dz(b) - dz(a)).filter(v => dz(v) > -10)[0] || null; } // tiếng Trung phổ thông: ưu tiên giọng tự nhiên (Xiaoxiao, Google 普通话…)
   GIONG.xong = true;
 }
@@ -1069,7 +1076,7 @@ function beNoi(x, khongGs) {
   try {
     speechSynthesis.cancel(); ttsLan++; try { ttsNguon && ttsNguon.stop(); } catch (e) {} let thieuVi = false;
     parts.forEach(([l, t]) => {
-      const v = l === 'en' ? GIONG.en : GIONG.vi;
+      const v = l === 'en' ? (GIONG.enNu || GIONG.en) : GIONG.vi;
       if (l !== 'en' && (!v || gemViBat())) { thieuVi = true; return; } // không đọc tiếng Việt bằng giọng Tây; Má bật “giọng Gemini” thì đọc bằng Gemini
       const u = new SpeechSynthesisUtterance(String(t)); u.lang = l === 'en' ? (v && v.lang ? v.lang.replace('_', '-') : 'en-GB') : 'vi-VN'; if (v) u.voice = v;
       const kg = KIEU_GIONG[CAI_GIONG.kieu] || KIEU_GIONG['de-thuong']; u.rate = l === 'en' ? Math.min(kg.rate, .8) : kg.rate; u.pitch = kg.pitch; speechSynthesis.speak(u);
@@ -1306,7 +1313,7 @@ function enGiai(q) {
 }
 
 function beThieuGiong() {
-  toast('Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
+  toast(GIONG.chiNam ? 'Máy này chỉ có giọng tiếng Việt nam. Má mở trang bằng Microsoft Edge để bé nghe giọng nữ Hoài My nhé.' : 'Máy này chưa có giọng đọc tiếng Việt. Má xem hướng dẫn ở Góc của bé nhé.');
   const h = $('#beGiong'); if (h) { h.open = true; h.scrollIntoView({ block: 'center' }); }
 }
 const giongHTML = () => `<details class="card be-giong" id="beGiong"><summary>🔊 Giọng đọc: ${GIONG.vi && !gemViBat() ? `<b>${esc(GIONG.vi.name.replace(/Microsoft |Online|\(Natural\)| - .*$/g, '').trim())}</b> (tiếng Việt)` : coGemini() ? `<b>Gemini ${esc(TTS_CFG.ds[CAI_GIONG.gem] || TTS_CFG.ds.Leda)}</b>` : '<b style="color:var(--bad)">máy này chưa có giọng tiếng Việt</b>'} <button class="btn sm soft" data-be-thu type="button">Nghe thử</button></summary>

@@ -529,3 +529,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Thêm 2 đề **Toán 6 nâng cao** (Đề 6, 7; ghi "Nâng cao" cạnh tên đề), giữ ma trận 17 câu nhưng khó hơn: nhiều bước, bài toán "thừa", lối đi, kết hợp nhiều hình.
 - **Giọng đọc cho bé:** Góc Má (mục 🎙️ Giọng đọc thu sẵn cho bé) có thêm nút **🔤 Thu Tiếng Việt và Thơ truyện** — chỉ thu giọng cô Leda (giống bài “Cái Bống”) cho phần Tiếng Việt và Thơ truyện (khoảng 1 860 câu). Cần bật gói trả phí Gemini; thu dở chừng thì bấm lại, máy thu tiếp câu còn thiếu.
 - **Bé Nhiên – Thơ Má đọc từ sách** (be-doc-46 … 53): 8 bài trong "Tuyển tập thơ hay sách Tiếng Việt cũ cấp Tiểu học" (Đi học, Làm anh, Bàn tay mẹ, Lời chào, Mẹ mẹ ơi! Cô dạy, Nhà em, Thăm nhà bà, Tạm biệt lớp Một). Trang ghi tên bài, tác giả, nguồn; lời thơ không chép lên web vì còn bản quyền — Má đọc từ sách, con trả lời 4 câu hỏi. Dữ liệu: `ma-nguon/them9-zzzzzzzzzzzzzzzzzzzzzz-be4.part.js`.
+
+## Bản 1.58 (17/12/2026)
+- **Làm đề cũng tính ngày học:** thẻ tên các con ở trang Chọn người học và Góc Má tính “học lần cuối” theo cả bài học lẫn lần nộp đề; thẻ ghi thêm số đề đã làm (vd. “Đã làm 1701 câu · 14 đề”).
+- **Bé Nhiên chỉ dùng giọng nữ:** tiếng Việt chỉ dùng giọng nữ của máy (Hoài My, Linh…) hoặc giọng cô Leda thu sẵn/Gemini; máy chỉ có giọng nam (Chrome trên Windows) thì không đọc bằng giọng nam mà nhắc mở bằng Microsoft Edge. Tiếng Anh, tiếng Trung của bé cũng ưu tiên giọng nữ.

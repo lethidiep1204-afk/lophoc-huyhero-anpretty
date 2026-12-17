@@ -500,7 +500,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=dd0b705d"></script>
+<script src="hoc-lieu.js?v=1d5b5357"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +541,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v78'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v79'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2759,6 +2759,9 @@ function saoCua(att, n) {
     st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; }); }
   // Lồng tiếng: gửi bài +1 ⭐, Má thưởng thêm 1–5 ⭐
   st.longTieng = 0; (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { st.longTieng++; ds.push({ s: 1, t: x.tao || x.luc || 0 }); if (+x.saoMa > 0) ds.push({ s: Math.min(5, +x.saoMa), t: x.chamLuc || x.luc || 0 }); });
+  // 17/12/2026: làm đề (đề ôn chương, đề ôn cuối kì) và gửi bài lồng tiếng cũng tính là một ngày học cho chuỗi 🔥
+  Object.entries(att || {}).forEach(([k, r]) => { if (k.startsWith('de|') && r && r.de) { const t = r.de.t || lastT(r); if (t) ngay.add(dauNgay(t)); } });
+  (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { const t = x.tao || x.luc; if (t) ngay.add(dauNgay(t)); });
   const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;
   days.forEach(d => { if (prev !== null && Math.round((d - prev) / NGAY) === 1) { run++; ds.push({ s: 2, t: d }); } else run = 1; maxChuoi = Math.max(maxChuoi, run); prev = d; });
   let chuoi = 0; const hn = dauNgay(); let d = ngay.has(hn) ? hn : hn - NGAY;

@@ -533,3 +533,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.58 (17/12/2026)
 - **Làm đề cũng tính ngày học:** thẻ tên các con ở trang Chọn người học và Góc Má tính “học lần cuối” theo cả bài học lẫn lần nộp đề; thẻ ghi thêm số đề đã làm (vd. “Đã làm 1701 câu · 14 đề”).
 - **Bé Nhiên chỉ dùng giọng nữ:** tiếng Việt chỉ dùng giọng nữ của máy (Hoài My, Linh…) hoặc giọng cô Leda thu sẵn/Gemini; máy chỉ có giọng nam (Chrome trên Windows) thì không đọc bằng giọng nam mà nhắc mở bằng Microsoft Edge. Tiếng Anh, tiếng Trung của bé cũng ưu tiên giọng nữ.
+
+## Bản 1.59 (17/12/2026)
+- **Chuỗi ngày học 🔥** (Hũ sao, Góc Má) tính cả ngày làm đề (đề ôn chương, đề ôn cuối kì) và ngày gửi bài lồng tiếng, không chỉ ngày làm bài học. Mỗi ngày học liên tiếp vẫn được +2⭐ như cũ.

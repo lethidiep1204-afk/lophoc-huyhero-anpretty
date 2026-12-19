@@ -551,3 +551,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Toán 7 – Đề 9 và Đề 10: Bài 4 ghi đầy đủ đề bài (cả ý a, b, c) ngay đầu bài.
 - Bảng vẽ hình ngay trong đề: 📏 Thước (kéo để kẻ đoạn thẳng, đầu thước tự hút vào điểm có sẵn), ✏️ Bút vẽ tự do, 🔤 Tên điểm (tự chuyển A → B → C…), 🧽 Tẩy, ↩️ Hoàn tác, 🗑 Xoá hết. Ô ghi giả thiết – kết luận bên dưới.
 - Hình con vẽ được lưu cùng bài làm: hiện ở trang tự chấm (cạnh lời giải mẫu), trang kết quả, và trong Góc Má (bảng "Đề ôn con đã làm" → "Xem hình con vẽ").
+
+## Bản 1.63 — 20/12/2026
+- Toán 7 (cả 10 chương) và Toán 6 học kì I (5 chương): mỗi bài học có thêm mục 🧩 "Các dạng bài thường gặp" (cách làm từng dạng + ví dụ có lời giải) và 10 câu luyện mới theo dạng, mỗi câu có câu tương tự (tổng 150 câu + 150 câu tương tự).
+- Dạng bài tổng hợp theo tài liệu cô gửi (TOANMATH.com): "Phân dạng và bài tập Toán 7 tập 1 – KNTT", bộ "Tóm tắt lý thuyết và các dạng bài tập" Toán 7, "Thực hành giải toán Toán 6 – KNTT tập 1". Chương Đa thức, Quan hệ trong tam giác (Toán 7) và Hình phẳng, Đối xứng (Toán 6) theo SGK KNTT. Câu hỏi do trợ lí AI tự soạn, không chép tài liệu, chưa được giáo viên duyệt.

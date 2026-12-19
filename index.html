@@ -168,6 +168,7 @@ details>div{padding-bottom:12px}
 .be-gemvi{margin-top:12px}.be-gemvi .btn{display:block;width:100%;text-align:left;line-height:1.4}
 .subj .ck-ic{font-size:2rem;line-height:1;display:grid;place-items:center;width:48px;height:48px}
 .ve-bang{margin-top:10px;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px;background:#fff}.ve-cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ve-cc .btn[aria-pressed="true"]{background:var(--m,#c96);color:#fff;border-color:var(--m,#c96)}.ve-cc input{width:3.2em;font-size:1rem;padding:4px 6px;text-align:center}.ve-svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;touch-action:none;background:#fff;border-radius:8px;cursor:crosshair;color:#222}.ve-xem{max-width:520px;width:100%;height:auto;display:block;margin:6px 0;background:#fff;border:1px solid var(--line,#ddd);border-radius:8px;color:#222}
+details.dang{border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px 12px;margin:8px 0}details.dang>summary{cursor:pointer}details.dang>summary>b{margin-right:5px}
 .ck-tu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}article.card.item.ck-cau{padding:14px 16px}
 .dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
 .dots button.cur{border-color:var(--m);color:var(--m)}
@@ -501,7 +502,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=1631f2e4"></script>
+<script src="hoc-lieu.js?v=4ba258eb"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -542,7 +543,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v82'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v83'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1777,6 +1778,7 @@ function learnHTML(t) {
   <div class="sec"><h3>💭 Khởi động</h3><p>${b.khoiDong.hoi}</p><details><summary>Xem gợi ý trả lời</summary><div>${b.khoiDong.goiY}</div></details></div>
   <div class="sec"><h3>📌 Kiến thức trọng tâm</h3><ul class="kn">${b.trongTam.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="sec"><h3>✏️ Ví dụ có lời giải</h3><div class="ex"><p><b>Đề:</b> ${b.viDu.de}</p><details><summary>Xem lời giải</summary><div>${b.viDu.loiGiai}</div></details></div></div>
+  ${(b.dangBai || []).length ? `<div class="sec"><h3>🧩 Các dạng bài thường gặp</h3>${b.dangBai.map((d, i) => `<details class="dang"${i ? '' : ' open'}><summary><b>Dạng ${i + 1}.</b> ${d.ten}</summary><p><b>Cách làm:</b> ${d.cach}</p>${d.viDu ? `<div class="ex"><p><b>Ví dụ:</b> ${d.viDu.de}</p><details><summary>Xem lời giải</summary><div>${d.viDu.loiGiai}</div></details></div>` : ''}</details>`).join('')}${b.dangNguon ? `<p class="small muted">📎 ${esc(b.dangNguon)}</p>` : ''}</div>` : ''}
   <div class="row"><button class="btn pri" data-tab="luyen">Sang phần luyện tập →</button><button class="btn ghost" data-act="srcLesson">Xem nguồn bài giảng</button></div>
   <div id="srcLesson" hidden>${srcHTML({ nguon: b.nguon, kiemTra: { dapAn: 'khong-ap-dung', doiChieuNguon: /^Đã đối chiếu/.test(b.nguon?.canCu || '') ? 'da-doi-chieu' : 'cho-doi-chieu', giaoVienDuyet: false } }, true)}</div>`;
 }

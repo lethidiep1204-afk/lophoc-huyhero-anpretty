@@ -546,3 +546,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Toán 7 – Đề 9 (Đề tham khảo): đề kiểm tra học kì I năm học 2026–2027 của Trường THCS & THPT Lê Quý Đôn (Hà Nội) cô gửi, ghi nguồn; đáp án và lời giải chi tiết. Bài 1, 2, 3, 5 nhập số (máy chấm); Bài 4 hình học con tự chấm theo lời giải mẫu.
 - Toán 7 – Đề 10 (Theo mẫu đề tham khảo): đề mới cùng cấu trúc (12 câu trắc nghiệm; 5 bài tự luận).
 - Làm xong mỗi đề lần đầu được +30⭐.
+
+## Bản 1.62 — 19/12/2026
+- Toán 7 – Đề 9 và Đề 10: Bài 4 ghi đầy đủ đề bài (cả ý a, b, c) ngay đầu bài.
+- Bảng vẽ hình ngay trong đề: 📏 Thước (kéo để kẻ đoạn thẳng, đầu thước tự hút vào điểm có sẵn), ✏️ Bút vẽ tự do, 🔤 Tên điểm (tự chuyển A → B → C…), 🧽 Tẩy, ↩️ Hoàn tác, 🗑 Xoá hết. Ô ghi giả thiết – kết luận bên dưới.
+- Hình con vẽ được lưu cùng bài làm: hiện ở trang tự chấm (cạnh lời giải mẫu), trang kết quả, và trong Góc Má (bảng "Đề ôn con đã làm" → "Xem hình con vẽ").

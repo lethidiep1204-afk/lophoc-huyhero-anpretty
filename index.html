@@ -167,6 +167,7 @@ details>div{padding-bottom:12px}
 .ck-bang{border-collapse:collapse;margin:8px 0;font-size:.95rem}.ck-bang th,.ck-bang td{border:1px solid var(--line,#ccc);padding:4px 10px;text-align:center}.ck-doc{background:var(--paper2,#fffaf0);border-left:4px solid var(--m,#c96);padding:10px 14px;border-radius:8px;margin:8px 0;line-height:1.6}
 .be-gemvi{margin-top:12px}.be-gemvi .btn{display:block;width:100%;text-align:left;line-height:1.4}
 .subj .ck-ic{font-size:2rem;line-height:1;display:grid;place-items:center;width:48px;height:48px}
+.ve-bang{margin-top:10px;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px;background:#fff}.ve-cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ve-cc .btn[aria-pressed="true"]{background:var(--m,#c96);color:#fff;border-color:var(--m,#c96)}.ve-cc input{width:3.2em;font-size:1rem;padding:4px 6px;text-align:center}.ve-svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;touch-action:none;background:#fff;border-radius:8px;cursor:crosshair;color:#222}.ve-xem{max-width:520px;width:100%;height:auto;display:block;margin:6px 0;background:#fff;border:1px solid var(--line,#ddd);border-radius:8px;color:#222}
 .ck-tu{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}article.card.item.ck-cau{padding:14px 16px}
 .dots button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:700;font-size:14px}
 .dots button.cur{border-color:var(--m);color:var(--m)}
@@ -500,7 +501,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=277dd627"></script>
+<script src="hoc-lieu.js?v=1631f2e4"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -541,7 +542,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v81'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v82'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2391,7 +2392,7 @@ setInterval(() => { const el = $('#deGio'), d = DE[V.de], L = d && S.deLam && S.
 window.__de = { DE_DS, deBoc, deMaHTML: a => deMaHTML(a), ALLQ, saoCua: (a, n) => saoCua(a, n), get S() { return S; }, get ten() { return ROOT.current; } }; // cho kiểm thử tự động
 function deMaHTML(att) {
   const ds = deKqCua(att).slice(0, 15); if (!ds.length) return '';
-  return `<h3>📝 Đề ôn con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">${x.mon === 'trung' ? '' : 'Lớp ' + x.lop + ' · '}${esc(ckMonTen(x.mon))} · ${esc(x.ten)}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${x.ck ? ckDiem(x.diem) : diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.ck ? 'tự luận tự chấm' : x.dung + '/' + x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<h3>📝 Đề ôn con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">${x.mon === 'trung' ? '' : 'Lớp ' + x.lop + ' · '}${esc(ckMonTen(x.mon))} · ${esc(x.ten)}${x.ve ? Object.values(x.ve).map(h => `<details><summary class="small">✏️ Xem hình con vẽ</summary>${veXemSVG(h)}</details>`).join('') : ''}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${x.ck ? ckDiem(x.diem) : diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.ck ? 'tự luận tự chấm' : x.dung + '/' + x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- ĐỀ ÔN CUỐI KÌ I (10/12/2026) ----------
@@ -2429,6 +2430,59 @@ function ckConTL(c, a) {
   if (c.k === 'so') return (a || '') + (a && c.donVi ? ' ' + c.donVi : '');
   return a ? a : '(làm trên giấy)';
 }
+/* ===== Bảng vẽ hình (Toán, câu tự luận có ve: true) — 19/12/2026
+   Dữ liệu một hình: mảng nét ['l',x1,y1,x2,y2] | ['p',[x,y,…]] | ['t',x,y,'A'] trên khung 600×420.
+   Lưu trong S.ckLam[mã đề].ve[mã câu]; nộp xong đưa vào kết quả (kq.ve) để Má xem. */
+const VE_W = 600, VE_H = 420, VE_TOI_DA = 3000;
+const VE = { cu: 'thuoc', chu: 'A', keo: null, xoa: 0 };
+function veNet(h, tuongTac) {
+  return (h || []).map((n, i) => { const di = tuongTac ? ` data-vi="${i}"` : '';
+    if (n[0] === 'l') return `<g${di}><line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>${tuongTac ? `<line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="transparent" stroke-width="14"/>` : ''}</g>`;
+    if (n[0] === 'p') { const d = []; for (let k = 0; k < n[1].length; k += 2) d.push(n[1][k] + ',' + n[1][k + 1]); return `<g${di}><polyline points="${d.join(' ')}" fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${tuongTac ? `<polyline points="${d.join(' ')}" fill="none" stroke="transparent" stroke-width="14"/>` : ''}</g>`; }
+    if (n[0] === 't') return `<g${di}><circle cx="${n[1]}" cy="${n[2]}" r="3.5" fill="currentColor"/><text x="${n[1] - 8}" y="${n[2] - 9}" font-size="20" font-style="italic" text-anchor="middle" fill="currentColor">${esc(n[3])}</text>${tuongTac ? `<circle cx="${n[1]}" cy="${n[2]}" r="14" fill="transparent"/>` : ''}</g>`;
+    return ''; }).join('');
+}
+const veLuoi = () => { let s = ''; for (let x = 30; x < VE_W; x += 30) for (let y = 30; y < VE_H; y += 30) s += `<circle cx="${x}" cy="${y}" r="1.2" fill="#c9c9c9"/>`; return s; };
+const veXemSVG = h => `<svg class="ve-xem" viewBox="0 0 ${VE_W} ${VE_H}" xmlns="http://www.w3.org/2000/svg">${veNet(h, false)}</svg>`;
+function veBangHTML(ma, h, khoa) {
+  if (khoa) return h && h.length ? veXemSVG(h) : '';
+  const nut = (cu, nhan) => `<button type="button" class="btn sm" data-ve-cu="${cu}" aria-pressed="${VE.cu === cu}">${nhan}</button>`;
+  return `<div class="ve-bang" data-ve-ma="${esc(ma)}"><div class="ve-cc">${nut('thuoc', '📏 Thước')}${nut('but', '✏️ Bút')}${nut('chu', '🔤 Tên điểm')}<input type="text" maxlength="2" data-ve-chu value="${esc(VE.chu)}" aria-label="Tên điểm sẽ ghi">${nut('tay', '🧽 Tẩy')}<button type="button" class="btn sm" data-ve-lam="lui">↩️ Hoàn tác</button><button type="button" class="btn sm" data-ve-lam="xoa">🗑 Xoá hết</button></div>
+  <p class="small muted" style="margin:0 0 6px">📏 Thước: kéo từ điểm này tới điểm kia (đầu thước tự hút vào điểm có sẵn). ✏️ Bút: kéo để vẽ. 🔤 Tên điểm: gõ chữ vào ô rồi bấm vào chỗ đặt điểm (tự chuyển sang chữ tiếp theo). 🧽 Tẩy: bấm vào nét cần xoá.</p>
+  <svg class="ve-svg" viewBox="0 0 ${VE_W} ${VE_H}" xmlns="http://www.w3.org/2000/svg">${veLuoi()}<g class="ve-net">${veNet(h, true)}</g><g class="ve-tam"></g></svg></div>`;
+}
+function veCuaCau(ma) { const d = CK[V.ck], L = d && S.ckLam && S.ckLam[d.id]; if (!L || L.nop) return null; L.ve ??= {}; L.ve[ma] ??= []; return L.ve[ma]; }
+function veVeLai(bang) { const h = veCuaCau(bang.dataset.veMa); if (!h) return; $('.ve-net', bang).innerHTML = veNet(h, true); $('.ve-tam', bang).innerHTML = ''; saveSoon(); }
+function veToaDo(svgEl, e) { const p = svgEl.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svgEl.getScreenCTM().inverse()); return [Math.max(0, Math.min(VE_W, Math.round(q.x))), Math.max(0, Math.min(VE_H, Math.round(q.y)))]; }
+function veHut(h, q) { let tot = null, kc = 15; h.forEach(n => { const ds = n[0] === 'l' ? [[n[1], n[2]], [n[3], n[4]]] : n[0] === 't' ? [[n[1], n[2]]] : []; ds.forEach(p => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < kc) { kc = d; tot = p; } }); }); return tot ? [tot[0], tot[1]] : q; }
+const veSoDiem = h => h.reduce((s, n) => s + (n[0] === 'p' ? n[1].length / 2 : 2), 0);
+function veChuTiep(c) { if (!/^[A-Y]$/.test(c)) return c; return String.fromCharCode(c.charCodeAt(0) + 1); }
+app.addEventListener('pointerdown', e => {
+  const svgEl = e.target.closest('.ve-svg'); if (!svgEl) return; const bang = svgEl.closest('.ve-bang'), h = veCuaCau(bang.dataset.veMa); if (!h) return;
+  e.preventDefault(); VE.xoa = 0; const q = veToaDo(svgEl, e);
+  if (VE.cu === 'tay') { const g = e.target.closest('[data-vi]'); if (g) { h.splice(+g.dataset.vi, 1); veVeLai(bang); } return; }
+  if (VE.cu === 'chu') { const o = $('[data-ve-chu]', bang), c = (o.value || '').trim().toUpperCase().slice(0, 2); if (!c) { o.focus(); return; } h.push(['t', q[0], q[1], c]); VE.chu = veChuTiep(c); o.value = VE.chu; veVeLai(bang); return; }
+  if (veSoDiem(h) > VE_TOI_DA) { toast('Hình đã khá nhiều nét, con xoá bớt nét thừa nhé.'); return; }
+  svgEl.setPointerCapture?.(e.pointerId);
+  VE.keo = { bang, svgEl, h, dau: VE.cu === 'thuoc' ? veHut(h, q) : q, diem: [q[0], q[1]] };
+});
+app.addEventListener('pointermove', e => {
+  const k = VE.keo; if (!k) return; const q = veToaDo(k.svgEl, e), tam = $('.ve-tam', k.bang);
+  if (VE.cu === 'thuoc') { const c = veHut(k.h, q); tam.innerHTML = `<line x1="${k.dau[0]}" y1="${k.dau[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#e15759" stroke-width="2" stroke-dasharray="6 4"/>`; }
+  else { const n = k.diem.length; if (Math.hypot(q[0] - k.diem[n - 2], q[1] - k.diem[n - 1]) >= 4 && n < 800) { k.diem.push(q[0], q[1]); const d = []; for (let i = 0; i < k.diem.length; i += 2) d.push(k.diem[i] + ',' + k.diem[i + 1]); tam.innerHTML = `<polyline points="${d.join(' ')}" fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-linecap="round"/>`; } }
+});
+const veTha = e => { const k = VE.keo; if (!k) return; VE.keo = null; const q = veToaDo(k.svgEl, e);
+  if (VE.cu === 'thuoc') { const c = veHut(k.h, q); if (Math.hypot(c[0] - k.dau[0], c[1] - k.dau[1]) >= 6) k.h.push(['l', k.dau[0], k.dau[1], c[0], c[1]]); }
+  else if (k.diem.length >= 4) k.h.push(['p', k.diem]);
+  veVeLai(k.bang); };
+app.addEventListener('pointerup', veTha); app.addEventListener('pointercancel', veTha);
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-ve-cu],[data-ve-lam]'); if (!b) return; const bang = b.closest('.ve-bang'), h = veCuaCau(bang.dataset.veMa); if (!h) return;
+  if (b.dataset.veCu) { VE.cu = b.dataset.veCu; VE.xoa = 0; $$('[data-ve-cu]', bang).forEach(x => x.setAttribute('aria-pressed', x.dataset.veCu === VE.cu)); if (VE.cu === 'chu') $('[data-ve-chu]', bang).select(); return; }
+  if (b.dataset.veLam === 'lui') { VE.xoa = 0; h.pop(); veVeLai(bang); return; }
+  if (b.dataset.veLam === 'xoa') { if (!h.length) return; if (!VE.xoa) { VE.xoa = 1; b.textContent = '🗑 Bấm lần nữa để xoá hết'; return; } VE.xoa = 0; h.length = 0; b.textContent = '🗑 Xoá hết'; veVeLai(bang); }
+});
+app.addEventListener('input', e => { if (e.target.matches('[data-ve-chu]')) VE.chu = e.target.value.trim().toUpperCase(); });
 function ckTheHTML(lop, mon, tatCa) {
   const ds = CK_DS.filter(d => d.lop === lop && (mon == null || d.mon === mon)), coLop = CK_DS.some(d => d.lop === lop);
   const linkTatCa = '';
@@ -2446,6 +2500,7 @@ function ckNhapHTML(c, a, khoa) {
   if (c.k === 'tn') return `<div class="ck-lc" role="radiogroup">${c.lc.map((t, k) => `<label class="ck-opt"><input type="radio" name="${ma}" value="${k}"${a !== '' && a != null && +a === k ? ' checked' : ''}${dis}><b>${'ABCD'[k]}.</b> <span>${t}</span></label>`).join('')}</div>`;
   if (c.k === 'ds') return `<div class="ck-ds">${c.y.map((y, i) => `<div class="ck-ds-y"><span><b>${'abcd'[i]})</b> ${y[0]}</span><span class="ck-ds-c">${['D', 'S'].map(v => `<label><input type="radio" name="${ma}-${i}" value="${v}"${Array.isArray(a) && a[i] === v ? ' checked' : ''}${dis}> ${v === 'D' ? 'Đúng' : 'Sai'}</label>`).join('')}</span></div>`).join('')}</div>`;
   if (c.k === 'so') return `<label class="ck-so">Đáp số: <input type="text" inputmode="text" autocomplete="off" data-ck-so="${ma}" value="${esc(a ?? '')}" placeholder="vd: 2,5 hoặc −3/4"${dis}>${c.donVi ? ' <span>' + esc(c.donVi) + '</span>' : ''}</label>`;
+  if (c.ve) { const L = S.ckLam && S.ckLam[V.ck]; return `<p class="small muted">✏️ Con vẽ hình vào bảng dưới đây (hoặc vẽ ra giấy). Giả thiết – kết luận ghi vào ô cuối.</p>${veBangHTML(c.ma, L && L.ve && L.ve[c.ma], khoa)}<textarea data-ck-tl="${ma}" rows="3" placeholder="GT: …&#10;KL: …"${dis}>${esc(a ?? '')}</textarea>`; }
   return `<p class="small muted">✍️ Con làm ý này ra giấy. Có thể ghi nhanh ý chính vào ô dưới (không bắt buộc, không chấm).</p><textarea data-ck-tl="${ma}" rows="3" placeholder="Ghi nhanh các bước chính…"${dis}>${esc(a ?? '')}</textarea>`;
 }
 function ckDocDapAn(d) {
@@ -2490,7 +2545,7 @@ function ckTuCham(d, L, dau) {
   app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
   <div class="card ruled de-diem"><p>Phần máy chấm: <b>${ckDiem(may)}</b> / ${ckDiem(10 - maxTl)} điểm</p><p>Bây giờ con <b>tự chấm ${tls.length} ý tự luận</b> (tối đa ${ckDiem(maxTl)} điểm): đọc lời giải mẫu, so với bài làm trên giấy, rồi bấm số điểm theo biểu điểm. Chấm thật trung thực để biết mình còn thiếu ở đâu nha!</p></div>
   ${tls.map(c => { const ds = []; for (let x = 0; x <= c.diem + 1e-9; x += 0.25) ds.push(Math.round(x * 100) / 100);
-    return `<article class="card item ck-cau" style="margin-top:14px"><div class="row"><span class="badge">${esc(c.nhan)}</span><span class="badge plain">tối đa ${ckDiem(c.diem)} đ</span></div><div class="de" style="margin-top:8px">${c.de}</div>${L.ans[c.ma] ? `<div class="box"><b>Con ghi nhanh:</b> ${esc(L.ans[c.ma])}</div>` : ''}
+    return `<article class="card item ck-cau" style="margin-top:14px"><div class="row"><span class="badge">${esc(c.nhan)}</span><span class="badge plain">tối đa ${ckDiem(c.diem)} đ</span></div><div class="de" style="margin-top:8px">${c.de}</div>${c.ve && L.ve && L.ve[c.ma] && L.ve[c.ma].length ? `<div class="box"><b>Hình con vẽ:</b>${veXemSVG(L.ve[c.ma])}</div>` : ''}${L.ans[c.ma] ? `<div class="box"><b>Con ghi nhanh:</b> ${esc(L.ans[c.ma])}</div>` : ''}
     <details open><summary>📖 Lời giải mẫu</summary><div class="box">${c.giai}</div></details>${c.bd ? `<p class="small"><b>Biểu điểm:</b> ${esc(c.bd)}</p>` : ''}
     <div class="ck-tu" role="group" aria-label="Con tự chấm ${esc(c.nhan)}"><span class="small">Con tự chấm:</span>${ds.map(x => `<button class="btn sm${L.tu[c.ma] === x ? ' pri' : ''}" data-ck-tu="${esc(c.ma)}|${x}" aria-pressed="${L.tu[c.ma] === x}">${ckDiem(x)}</button>`).join('')}</div></article>`; }).join('')}
   <div class="qnav"><button class="btn pri" data-ck="xong" ${thieu ? 'disabled' : ''}>✅ Hoàn tất chấm${thieu ? ` (còn ${thieu} ý chưa chấm)` : ''}</button></div></div>`;
@@ -2501,6 +2556,7 @@ function ckXong(d) {
   const diem = Math.round(ct.reduce((s, c) => s + c.diem, 0) * 100) / 100, t = L.nop.t;
   const dung = cs.filter((c, i) => ct[i].diem >= c.diem - 1e-9).length;
   const kq = { id: d.id, ten: 'Đề ôn cuối kì I · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true };
+  const ve = {}; Object.entries(L.ve || {}).forEach(([m, h]) => { if (h && h.length) ve[m] = h; }); if (Object.keys(ve).length) kq.ve = ve;
   S.att['de|' + d.id + '|' + t] = { de: kq, tries: [{ t, ok: diem >= 8 }] };
   L.kq = kq; L.ct = ct; save();
   const sau = saoCua(S.att, ROOT.current); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, `🎉 Làm xong đề ôn cuối kì (${ckDiem(diem)} điểm)!`), 300);
@@ -2516,7 +2572,7 @@ function ckKetQua(d, L, dau, nguon) {
   <div class="card" style="padding:6px 16px;margin-top:14px">${nhom}</div>
   <h2 style="margin-top:22px">Xem lại từng câu</h2><div class="rv">${cs.map((c, n) => { const r = ct[n] || { diem: 0 }, a = L.ans[c.ma], du = r.diem >= c.diem - 1e-9, cl = du ? 'ok' : r.diem > 0 ? 'wait' : 'bad';
     return `<div class="card item m-${d.mon}"><div class="row"><span class="badge ${cl}">${esc(c.nhan)} · ${ckDiem(r.diem)}/${ckDiem(c.diem)} đ${c.k === 'tl' ? ' (con tự chấm)' : r.boTrong ? ' · bỏ trống' : ''}</span></div>
-    <div class="de" style="margin-top:8px">${c.de}</div>${c.hinh || ''}
+    <div class="de" style="margin-top:8px">${c.de}</div>${c.hinh || ''}${c.ve && L.ve && L.ve[c.ma] && L.ve[c.ma].length ? `<p class="small"><b>Hình con vẽ:</b></p>${veXemSVG(L.ve[c.ma])}` : ''}
     ${c.k === 'tl' ? '' : `<div class="cols"><div><b>Con trả lời</b>${r.boTrong ? '<span class="muted">(bỏ trống)</span>' : esc(ckConTL(c, a))}</div><div><b>Đáp án đúng</b>${esc(ckDapAn(c))}</div></div>`}
     <details style="margin-top:6px"${du ? '' : ' open'}><summary>📖 ${c.k === 'tl' ? 'Lời giải mẫu' : 'Lời giải'}</summary><div class="box">${c.giai}</div></details></div>`; }).join('')}</div>${nguon}</div>`;
 }
@@ -2533,7 +2589,7 @@ app.addEventListener('click', e => {
 const ckCapNhat = e => { if (!e.target.closest('.ck-form')) return; const d = CK[V.ck]; if (!d) return; ckDocDapAn(d); const L = S.ckLam[d.id], el = $('#ckDaLam'); if (el && L) { const cs = ckCau(d).filter(c => c.k !== 'tl'); el.textContent = cs.filter(c => !ckTrong(c, L.ans[c.ma])).length + '/' + cs.length; } };
 app.addEventListener('input', ckCapNhat); app.addEventListener('change', ckCapNhat);
 setInterval(() => { const el = $('#ckGio'), d = CK[V.ck], L = d && S.ckLam && S.ckLam[d.id]; if (!el || !L || L.nop) return; const s = (Date.now() - L.t0) / 1000; el.textContent = gioVN(s); el.style.color = s > d.phut * 60 ? 'var(--bad)' : ''; }, 1000);
-window.__ck = { CK_DS, ckCham, ckCau, viewCk: d => viewCk(d), get S() { return S; } }; // cho kiểm thử tự động
+window.__ck = { CK, CK_DS, ckCham, ckCau, ckXong: d => ckXong(d), viewCk: d => viewCk(d), get S() { return S; } }; // cho kiểm thử tự động
 
 /* ---------- GIÁO VIÊN ---------- */
 function inventory() {

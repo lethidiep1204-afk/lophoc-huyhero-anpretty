@@ -541,3 +541,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - **Bé Nhiên – giọng nữ ổn định hơn trên Chrome máy tính:** tiếng Anh ưu tiên giọng nữ cài sẵn trên máy (Microsoft Zira) thay cho giọng Google trực tuyến (giọng trực tuyến lỗi mạng thì Chrome tự đọc bằng giọng nam mặc định); tiếng Trung ưu tiên giọng nữ, không dùng giọng nam (Kangkang, Yunxi…).
 - **Lời chào tiếng Trung:** khi bé đang ở môn Tiếng Trung, bấm 🔊 lời chào thì cô nói 你好！我们一起学中文吧！ (bài học tiếng Trung vốn đã chỉ đọc và khen bằng tiếng Trung).
 - **Nút “🌐 Mở bằng Microsoft Edge”** ở Góc của bé khi máy tính dùng Chrome chỉ có giọng tiếng Việt nam: bấm là mở trang bằng Edge để có giọng nữ Hoài My.
+
+## Bản 1.61 — 19/12/2026
+- Toán 7 – Đề 9 (Đề tham khảo): đề kiểm tra học kì I năm học 2026–2027 của Trường THCS & THPT Lê Quý Đôn (Hà Nội) cô gửi, ghi nguồn; đáp án và lời giải chi tiết. Bài 1, 2, 3, 5 nhập số (máy chấm); Bài 4 hình học con tự chấm theo lời giải mẫu.
+- Toán 7 – Đề 10 (Theo mẫu đề tham khảo): đề mới cùng cấu trúc (12 câu trắc nghiệm; 5 bài tự luận).
+- Làm xong mỗi đề lần đầu được +30⭐.

@@ -572,17 +572,14 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Video: ưu tiên giọng đọc tự nhiên của Microsoft Edge — Thầy Vẹt đọc giọng HoaiMy, Thầy Khủng Long đọc giọng NamMinh. Trên Chrome (Windows) trang video có nút "🌐 Mở video này bằng Microsoft Edge". Với giọng máy thường, giảm chỉnh cao/trầm để đỡ méo tiếng.
 
 ## Bản 1.68 (20/12/2026)
-- Bảng vẽ hình có thêm: 📐 Đo góc, 📏 Hiện độ dài (mỗi ô lưới = 1 cm, thước tự làm tròn 0,5 cm), ∟ Góc vuông, 〃 Cạnh bằng nhau, ⟂ Kẻ vuông góc, ∥ Kẻ song song.
-- Đề ôn Toán 7 số 1–8 có bảng vẽ ở bài hình (Đề 6: Bài 5b); Đề ôn Toán 6 có bảng vẽ ở các bài chu vi, diện tích.
-- Bài luyện các chương hình học (Toán 6, Toán 7) có "✏️ Bảng vẽ nháp".
+- Bảng vẽ hình có thêm: 📐 Đo góc, 📏 Hiện độ dài, ∟ Góc vuông, 〃 Cạnh bằng nhau, ⟂ Kẻ vuông góc, ∥ Kẻ song song; bảng vẽ cho Đề ôn Toán 6, 7 và bài luyện hình học.
 
 ## Bản 1.69 (20/12/2026)
-- 🏅 Máy chấm hình vẽ theo tiêu chí: con đặt đúng tên điểm như đề, máy xét từng yêu cầu.
-  - Đề Toán 7 (Đề 1–5, 7–12): máy chấm 0,25 đ "Vẽ hình đúng"; con tự chấm 0,25 đ GT – KL.
-  - Đề 6 (Bài 5b), Đề 13 (HSG) và các đề Toán 6: máy nhận xét theo tiêu chí, không đổi điểm của đề.
-- Bảng vẽ có thêm 📍 Trung điểm và ↗ Phân giác.
+- 🏅 Máy chấm hình vẽ theo tiêu chí (Đề Toán 7: 0,25 đ "Vẽ hình đúng"; Đề 6, 13 và Toán 6: nhận xét). Thêm 📍 Trung điểm, ↗ Phân giác.
 
 ## Bản 1.70 (20/12/2026)
-- ✏️ Bài luyện vẽ hình có máy chấm: 6 chương hình học (Toán 6: Hình phẳng, Đối xứng, Hình cơ bản; Toán 7: Góc và song song, Tam giác bằng nhau, Quan hệ trong tam giác), mỗi chương 3 bài (cơ bản, vận dụng, nâng cao) + câu tương tự.
-- Máy chấm từng tiêu chí, con sửa ngay trên bảng rồi nộp lại; "Xem lời giải" có hình mẫu.
-- Cách thêm bài vẽ mới: mở parts/them9-…-vebai.part.js, chép một khối { id, muc, de, goi, tc, mau, cach, tt }.
+- ✏️ Bài luyện vẽ hình có máy chấm: 6 chương hình học, mỗi chương 3 bài + câu tương tự.
+
+## Bản 1.71 (20/12/2026)
+- 🎬 Video: Cô Vẹt (giọng nữ, xưng "cô") và Thầy Khủng Long (giọng nam, xưng "thầy"); gọi học sinh là "các con".
+- Máy chọn giọng theo giới tính nhân vật; máy chưa có đủ giọng nam và nữ tiếng Việt thì hiện nút mở video bằng Microsoft Edge.

@@ -583,3 +583,10 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.71 (20/12/2026)
 - 🎬 Video: Cô Vẹt (giọng nữ, xưng "cô") và Thầy Khủng Long (giọng nam, xưng "thầy"); gọi học sinh là "các con".
 - Máy chọn giọng theo giới tính nhân vật; máy chưa có đủ giọng nam và nữ tiếng Việt thì hiện nút mở video bằng Microsoft Edge.
+
+## Bản 1.72 – 1.76 (20/12/2026)
+- 🎬 96 video đồ họa động cho mọi dạng bài Toán 6, 7 (Số và Đại số, Hình học, Thống kê – Xác suất): tranh mở đầu/kết thúc, nền theo nội dung, chữ bay, dấu ✓/✗, vòng tập hợp, trục số, bánh phân số, cân thăng bằng, biểu đồ, hình vẽ tự hiện nét; nhạc nền có nút tắt.
+- Mỗi video: mở màn → kiến thức → ví dụ → bẫy hay nhầm → thử thách (đếm ngược 3 giây) → ghi nhớ.
+- Xem hết video tính là một ngày học; Góc Má có ô "🎬 video đã xem".
+- Dữ liệu video ở `video.js`: video viết thẳng dùng `VM(...)`, video chuyển từ kịch bản bảng đen dùng `chuyen(...)`; thêm hình riêng cho một cảnh bằng `THEM(mã chủ đề, dạng, cảnh, hình)`.
+- Lưu ý khi đăng bản mới: tăng số phiên bản ở `sw.js` và `BAN_WEB` trong `index.html` cho khớp nhau (web chỉ tự tải lại 1 lần mỗi bản, không tự tải lại khi đang xem video).

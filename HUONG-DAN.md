@@ -555,3 +555,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.63 — 20/12/2026
 - Toán 7 (cả 10 chương) và Toán 6 học kì I (5 chương): mỗi bài học có thêm mục 🧩 "Các dạng bài thường gặp" (cách làm từng dạng + ví dụ có lời giải) và 10 câu luyện mới theo dạng, mỗi câu có câu tương tự (tổng 150 câu + 150 câu tương tự).
 - Dạng bài tổng hợp theo tài liệu cô gửi (TOANMATH.com): "Phân dạng và bài tập Toán 7 tập 1 – KNTT", bộ "Tóm tắt lý thuyết và các dạng bài tập" Toán 7, "Thực hành giải toán Toán 6 – KNTT tập 1". Chương Đa thức, Quan hệ trong tam giác (Toán 7) và Hình phẳng, Đối xứng (Toán 6) theo SGK KNTT. Câu hỏi do trợ lí AI tự soạn, không chép tài liệu, chưa được giáo viên duyệt.
+
+## Bản 1.64 — 20/12/2026
+- Toán 6 học kì II (Phân số; Số thập phân; Những hình hình học cơ bản; Dữ liệu và xác suất thực nghiệm): mục 🧩 "Các dạng bài thường gặp" + 10 câu luyện mới mỗi chương, mỗi câu có câu tương tự (40 câu + 40 câu tương tự), theo SGK Toán 6 KNTT.
+- 4 đề tham khảo cô gửi (ghi nguồn TOANMATH.com): Toán 6 – Đề 8 (THCS Đàm Quang Trung, Đà Nẵng); Toán 7 – Đề 11 (THCS Marie Curie, Hà Nội), Đề 12 (THCS Đàm Quang Trung, Đà Nẵng), Đề 13 (đề HSG cấp xã Đức Thọ, Hà Tĩnh — 120 phút, thang 20 quy về 10). Câu có đáp số máy chấm; bài hình có bảng vẽ; câu Đúng/Sai tách từng câu.

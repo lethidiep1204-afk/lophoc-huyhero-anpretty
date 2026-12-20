@@ -167,7 +167,7 @@ details>div{padding-bottom:12px}
 .ck-bang{border-collapse:collapse;margin:8px 0;font-size:.95rem}.ck-bang th,.ck-bang td{border:1px solid var(--line,#ccc);padding:4px 10px;text-align:center}.ck-doc{background:var(--paper2,#fffaf0);border-left:4px solid var(--m,#c96);padding:10px 14px;border-radius:8px;margin:8px 0;line-height:1.6}
 .be-gemvi{margin-top:12px}.be-gemvi .btn{display:block;width:100%;text-align:left;line-height:1.4}
 .subj .ck-ic{font-size:2rem;line-height:1;display:grid;place-items:center;width:48px;height:48px}
-.ve-bang{margin-top:10px;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px;background:#fff}.ve-cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ve-cc .btn[aria-pressed="true"]{background:var(--m,#c96);color:#fff;border-color:var(--m,#c96)}.ve-cc input{width:3.2em;font-size:1rem;padding:4px 6px;text-align:center}.ve-svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;touch-action:none;background:#fff;border-radius:8px;cursor:crosshair;color:#222}.ve-xem{max-width:520px;width:100%;height:auto;display:block;margin:6px 0;background:#fff;border:1px solid var(--line,#ddd);border-radius:8px;color:#222}
+.ve-bang{margin-top:10px;border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px;background:#fff}.ve-cc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.ve-cc .btn[aria-pressed="true"]{background:var(--m,#c96);color:#fff;border-color:var(--m,#c96)}.ve-cc input{width:3.2em;font-size:1rem;padding:4px 6px;text-align:center}.ve-svg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;touch-action:none;background:#fff;border-radius:8px;cursor:crosshair;color:#222}.ve-lt{margin:10px 0}.ve-cc .btn{width:auto;min-height:34px;padding:4px 9px;font-size:.88rem;flex:0 0 auto}.ve-lt>summary{cursor:pointer;font-weight:600;padding:6px 0}.ve-cc+.ve-cc{margin-top:-2px}@media (max-width:520px){.ve-cc{gap:4px}.ve-cc .btn{font-size:.78rem;padding:3px 7px;min-height:30px}.ve-bang{padding:6px}}.ve-xem{max-width:520px;width:100%;height:auto;display:block;margin:6px 0;background:#fff;border:1px solid var(--line,#ddd);border-radius:8px;color:#222}
 details.dang{border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px 12px;margin:8px 0}details.dang>summary{cursor:pointer}details.dang>summary>b{margin-right:5px}
 
 /* ===== 🎬 Video hoạt hình các dạng bài ===== */
@@ -551,7 +551,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=0d1ea1de"></script>
+<script src="hoc-lieu.js?v=34df53a3"></script>
 <script src="video.js?v=a3770c1d"></script>
 <script>
 {
@@ -593,7 +593,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v87'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v88'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1940,6 +1940,7 @@ function renderQ(t, i, tt) {
     <div class="de">${q.de}</div>
     ${q.bang ? tableHTML(q.bang) : ''}
     ${yeuCau(q, t)}
+    ${VE_LT_CHU_DE.has(t.id) ? `<details class="ve-lt"${VE_LT[q.id] && VE_LT[q.id].length ? ' open' : ''}><summary>✏️ Bảng vẽ nháp — vẽ hình, đo góc, kẻ vuông góc/song song</summary>${veBangHTML(q.id, VE_LT[q.id] || [], false, 'lt')}<p class="small muted" style="margin:4px 0 0">Bảng nháp chỉ để con vẽ cho dễ làm, không chấm và không lưu khi tải lại trang.</p></details>` : ''}
     <div class="ans">${inputHTML(q, draft)}</div>
     <div class="acts">
       <button class="btn pri" data-act="check" id="checkBtn">${q.loai === 'mo' ? 'Kiểm tra sơ bộ' : r?.tries?.some(x => !x.ok) ? 'Nộp lại' : 'Kiểm tra'}</button>
@@ -2483,57 +2484,135 @@ function ckConTL(c, a) {
   if (c.k === 'so') return (a || '') + (a && c.donVi ? ' ' + c.donVi : '');
   return a ? a : '(làm trên giấy)';
 }
-/* ===== Bảng vẽ hình (Toán, câu tự luận có ve: true) — 19/12/2026
-   Dữ liệu một hình: mảng nét ['l',x1,y1,x2,y2] | ['p',[x,y,…]] | ['t',x,y,'A'] trên khung 600×420.
-   Lưu trong S.ckLam[mã đề].ve[mã câu]; nộp xong đưa vào kết quả (kq.ve) để Má xem. */
-const VE_W = 600, VE_H = 420, VE_TOI_DA = 3000;
-const VE = { cu: 'thuoc', chu: 'A', keo: null, xoa: 0 };
-function veNet(h, tuongTac) {
+/* ===== Bảng vẽ hình (Toán) — 19/12/2026, thêm đo góc, độ dài, kí hiệu, vuông góc/song song 20/12/2026
+   Nét trên khung 600×420 (mỗi ô lưới 30 = 1 cm):
+   ['l',x1,y1,x2,y2] đoạn thẳng | ['p',[x,y,…]] nét bút | ['t',x,y,'A'] điểm có tên
+   ['g',ax,ay,ox,oy,bx,by] góc đo (đỉnh O) | ['v',ax,ay,ox,oy,bx,by] kí hiệu góc vuông | ['k',x1,y1,x2,y2,n] n gạch cạnh bằng nhau
+   Đề ôn: lưu trong S.ckLam[mã đề].ve[mã câu]; nộp xong đưa vào kq.ve để Má xem.
+   Luyện tập (data-ve-kho="lt"): bảng nháp, giữ trong phiên (VE_LT), không gửi Má. */
+const VE_W = 600, VE_H = 420, VE_TOI_DA = 3000, VE_CM = 30;
+const VE = { cu: 'thuoc', chu: 'A', keo: null, xoa: 0, dai: false, chon: null, nen: null };
+const VE_LT = {};
+const VE_LT_CHU_DE = new Set(['toan6-hinh-phang', 'toan6-doi-xung', 'toan6-hinh-co-ban', 'toan7-goc-song-song', 'toan7-tam-giac-bang-nhau', 'toan7-quan-he-tam-giac']);
+const VE_GOI = {
+  thuoc: '📏 Thước: kéo từ điểm này tới điểm kia. Đầu thước tự hút vào điểm có sẵn; độ dài tự làm tròn 0,5 cm (mỗi ô lưới = 1 cm).',
+  but: '✏️ Bút: kéo để vẽ tự do.',
+  chu: '🔤 Tên điểm: gõ chữ vào ô rồi bấm vào chỗ đặt điểm (tự chuyển sang chữ tiếp theo).',
+  goc: '📐 Đo góc: bấm lần lượt 3 điểm — điểm trên cạnh thứ nhất → ĐỈNH góc → điểm trên cạnh thứ hai.',
+  vuong: '∟ Góc vuông: bấm 3 điểm như đo góc (điểm → đỉnh → điểm) để đánh dấu góc vuông.',
+  bang: '〃 Cạnh bằng nhau: bấm vào một đoạn thẳng để thêm gạch; bấm tiếp vào đoạn đó để đổi 1 → 2 → 3 gạch.',
+  vg: '⟂ Vuông góc: bấm chọn đoạn thẳng gốc (tô cam), rồi kéo từ một điểm. Thả gần chân đường vuông góc sẽ tự hút và đánh dấu góc vuông.',
+  ss: '∥ Song song: bấm chọn đoạn thẳng gốc (tô cam), rồi kéo từ một điểm để kẻ đường song song.',
+  tay: '🧽 Tẩy: bấm vào nét, góc hay kí hiệu cần xoá.'
+};
+const veSo = x => String(Math.round(x * 10) / 10).replace('.', ',');
+const veCmTxt = d => veSo(d / VE_CM) + ' cm';
+function veGocDo(a, o, b) { const ux = a[0] - o[0], uy = a[1] - o[1], vx = b[0] - o[0], vy = b[1] - o[1], lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy); if (lu < 1 || lv < 1) return null; const c = Math.max(-1, Math.min(1, (ux * vx + uy * vy) / (lu * lv))); return Math.acos(c) * 180 / Math.PI; }
+function veGocSVG(n, tuongTac) {
+  const [, ax, ay, ox, oy, bx, by] = n, lu = Math.hypot(ax - ox, ay - oy), lv = Math.hypot(bx - ox, by - oy), d = veGocDo([ax, ay], [ox, oy], [bx, by]); if (d == null) return '';
+  const r = Math.max(12, Math.min(26, .45 * Math.min(lu, lv))), u = [(ax - ox) / lu, (ay - oy) / lu], v = [(bx - ox) / lv, (by - oy) / lv];
+  const p1 = [ox + u[0] * r, oy + u[1] * r], p2 = [ox + v[0] * r, oy + v[1] * r], cr = u[0] * v[1] - u[1] * v[0];
+  let m = [u[0] + v[0], u[1] + v[1]], lm = Math.hypot(m[0], m[1]); if (lm < 1e-3) { m = [-u[1], u[0]]; lm = 1; } m = [m[0] / lm, m[1] / lm];
+  const tx = ox + m[0] * (r + 20), ty = oy + m[1] * (r + 20) + 6, cung = `M${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 0 ${cr > 0 ? 1 : 0} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  return `<path d="${cung}" fill="none" stroke="#d9480f" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="16" font-weight="700" text-anchor="middle" fill="#d9480f" stroke="#fff" stroke-width="4" paint-order="stroke">${Math.round(d)}°</text>${tuongTac ? `<path d="${cung}" fill="none" stroke="transparent" stroke-width="16"/><circle cx="${tx.toFixed(1)}" cy="${(ty - 6).toFixed(1)}" r="14" fill="transparent"/>` : ''}`;
+}
+function veVuongSVG(n, tuongTac) {
+  const [, ax, ay, ox, oy, bx, by] = n, lu = Math.hypot(ax - ox, ay - oy), lv = Math.hypot(bx - ox, by - oy); if (lu < 1 || lv < 1) return '';
+  const s = Math.min(13, .4 * Math.min(lu, lv)), u = [(ax - ox) / lu * s, (ay - oy) / lu * s], v = [(bx - ox) / lv * s, (by - oy) / lv * s];
+  const d = `${(ox + u[0]).toFixed(1)},${(oy + u[1]).toFixed(1)} ${(ox + u[0] + v[0]).toFixed(1)},${(oy + u[1] + v[1]).toFixed(1)} ${(ox + v[0]).toFixed(1)},${(oy + v[1]).toFixed(1)}`;
+  return `<polyline points="${d}" fill="none" stroke="currentColor" stroke-width="1.8"/>${tuongTac ? `<polyline points="${d}" fill="none" stroke="transparent" stroke-width="14"/>` : ''}`;
+}
+function veGachSVG(n, tuongTac) {
+  const [, x1, y1, x2, y2, k] = n, l = Math.hypot(x2 - x1, y2 - y1); if (l < 1) return ''; const d = [(x2 - x1) / l, (y2 - y1) / l], p = [-d[1], d[0]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  let s = ''; for (let i = 0; i < k; i++) { const t = (i - (k - 1) / 2) * 5, cx = mx + d[0] * t, cy = my + d[1] * t; s += `<line x1="${(cx - p[0] * 7).toFixed(1)}" y1="${(cy - p[1] * 7).toFixed(1)}" x2="${(cx + p[0] * 7).toFixed(1)}" y2="${(cy + p[1] * 7).toFixed(1)}" stroke="currentColor" stroke-width="2"/>`; }
+  return s + (tuongTac ? `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="12" fill="transparent"/>` : '');
+}
+function veDaiSVG(n) { const [, x1, y1, x2, y2] = n, l = Math.hypot(x2 - x1, y2 - y1); if (l < 20) return ''; let p = [-(y2 - y1) / l, (x2 - x1) / l]; if (p[1] > 0) p = [-p[0], -p[1]]; const x = (x1 + x2) / 2 + p[0] * 14, y = (y1 + y2) / 2 + p[1] * 14 + 5;
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="15" text-anchor="middle" fill="#2b6cb0" stroke="#fff" stroke-width="3" paint-order="stroke">${veCmTxt(l)}</text>`; }
+function veNet(h, tuongTac, dai) {
   return (h || []).map((n, i) => { const di = tuongTac ? ` data-vi="${i}"` : '';
-    if (n[0] === 'l') return `<g${di}><line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>${tuongTac ? `<line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="transparent" stroke-width="14"/>` : ''}</g>`;
+    if (n[0] === 'l') return `<g${di}><line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>${tuongTac ? `<line x1="${n[1]}" y1="${n[2]}" x2="${n[3]}" y2="${n[4]}" stroke="transparent" stroke-width="14"/>` : ''}${dai ? veDaiSVG(n) : ''}</g>`;
     if (n[0] === 'p') { const d = []; for (let k = 0; k < n[1].length; k += 2) d.push(n[1][k] + ',' + n[1][k + 1]); return `<g${di}><polyline points="${d.join(' ')}" fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${tuongTac ? `<polyline points="${d.join(' ')}" fill="none" stroke="transparent" stroke-width="14"/>` : ''}</g>`; }
     if (n[0] === 't') return `<g${di}><circle cx="${n[1]}" cy="${n[2]}" r="3.5" fill="currentColor"/><text x="${n[1] - 8}" y="${n[2] - 9}" font-size="20" font-style="italic" text-anchor="middle" fill="currentColor">${esc(n[3])}</text>${tuongTac ? `<circle cx="${n[1]}" cy="${n[2]}" r="14" fill="transparent"/>` : ''}</g>`;
+    if (n[0] === 'g') return `<g${di}>${veGocSVG(n, tuongTac)}</g>`;
+    if (n[0] === 'v') return `<g${di}>${veVuongSVG(n, tuongTac)}</g>`;
+    if (n[0] === 'k') return `<g${di}>${veGachSVG(n, tuongTac)}</g>`;
     return ''; }).join('');
 }
 const veLuoi = () => { let s = ''; for (let x = 30; x < VE_W; x += 30) for (let y = 30; y < VE_H; y += 30) s += `<circle cx="${x}" cy="${y}" r="1.2" fill="#c9c9c9"/>`; return s; };
 const veXemSVG = h => `<svg class="ve-xem" viewBox="0 0 ${VE_W} ${VE_H}" xmlns="http://www.w3.org/2000/svg">${veNet(h, false)}</svg>`;
-function veBangHTML(ma, h, khoa) {
+function veBangHTML(ma, h, khoa, kho) {
   if (khoa) return h && h.length ? veXemSVG(h) : '';
-  const nut = (cu, nhan) => `<button type="button" class="btn sm" data-ve-cu="${cu}" aria-pressed="${VE.cu === cu}">${nhan}</button>`;
-  return `<div class="ve-bang" data-ve-ma="${esc(ma)}"><div class="ve-cc">${nut('thuoc', '📏 Thước')}${nut('but', '✏️ Bút')}${nut('chu', '🔤 Tên điểm')}<input type="text" maxlength="2" data-ve-chu value="${esc(VE.chu)}" aria-label="Tên điểm sẽ ghi">${nut('tay', '🧽 Tẩy')}<button type="button" class="btn sm" data-ve-lam="lui">↩️ Hoàn tác</button><button type="button" class="btn sm" data-ve-lam="xoa">🗑 Xoá hết</button></div>
-  <p class="small muted" style="margin:0 0 6px">📏 Thước: kéo từ điểm này tới điểm kia (đầu thước tự hút vào điểm có sẵn). ✏️ Bút: kéo để vẽ. 🔤 Tên điểm: gõ chữ vào ô rồi bấm vào chỗ đặt điểm (tự chuyển sang chữ tiếp theo). 🧽 Tẩy: bấm vào nét cần xoá.</p>
-  <svg class="ve-svg" viewBox="0 0 ${VE_W} ${VE_H}" xmlns="http://www.w3.org/2000/svg">${veLuoi()}<g class="ve-net">${veNet(h, true)}</g><g class="ve-tam"></g></svg></div>`;
+  const nut = (cu, nhan, tieuDe) => `<button type="button" class="btn sm" data-ve-cu="${cu}" aria-pressed="${VE.cu === cu}" title="${tieuDe}">${nhan}</button>`;
+  return `<div class="ve-bang" data-ve-ma="${esc(ma)}"${kho ? ` data-ve-kho="${kho}"` : ''}><div class="ve-cc">${nut('thuoc', '📏 Thước', 'Kẻ đoạn thẳng')}${nut('but', '✏️ Bút', 'Vẽ tự do')}${nut('chu', '🔤 Tên điểm', 'Đặt tên điểm')}<input type="text" maxlength="2" data-ve-chu value="${esc(VE.chu)}" aria-label="Tên điểm sẽ ghi">${nut('tay', '🧽 Tẩy', 'Xoá nét')}<button type="button" class="btn sm" data-ve-lam="lui">↩️ Hoàn tác</button><button type="button" class="btn sm" data-ve-lam="xoa">🗑 Xoá hết</button></div>
+  <div class="ve-cc">${nut('goc', '📐 Đo góc', 'Đo số đo góc')}${nut('vuong', '∟ Góc vuông', 'Đánh dấu góc vuông')}${nut('bang', '〃 Cạnh bằng nhau', 'Gạch đánh dấu cạnh bằng nhau')}${nut('vg', '⟂ Vuông góc', 'Kẻ đường vuông góc')}${nut('ss', '∥ Song song', 'Kẻ đường song song')}<button type="button" class="btn sm" data-ve-lam="dai" aria-pressed="${VE.dai}">📏 Hiện độ dài</button></div>
+  <p class="small muted ve-goi" style="margin:0 0 6px">${VE_GOI[VE.cu] || ''}</p>
+  <svg class="ve-svg" viewBox="0 0 ${VE_W} ${VE_H}" xmlns="http://www.w3.org/2000/svg">${veLuoi()}<g class="ve-net">${veNet(h, true, VE.dai)}</g><g class="ve-tam"></g></svg></div>`;
 }
 function veCuaCau(ma) { const d = CK[V.ck], L = d && S.ckLam && S.ckLam[d.id]; if (!L || L.nop) return null; L.ve ??= {}; L.ve[ma] ??= []; return L.ve[ma]; }
-function veVeLai(bang) { const h = veCuaCau(bang.dataset.veMa); if (!h) return; $('.ve-net', bang).innerHTML = veNet(h, true); $('.ve-tam', bang).innerHTML = ''; saveSoon(); }
+function veCua(bang) { const ma = bang.dataset.veMa; if (bang.dataset.veKho === 'lt') return (VE_LT[ma] ??= []); return veCuaCau(ma); }
+function veTamVe(bang) { const tam = $('.ve-tam', bang); let s = '';
+  if (VE.nen && VE.nen.bang === bang) { const g = VE.nen.seg; s += `<line x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}" stroke="#f08c00" stroke-width="6" stroke-linecap="round" opacity=".55"/>`; }
+  if (VE.chon && VE.chon.bang === bang) VE.chon.pts.forEach((p, i) => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="none" stroke="#d9480f" stroke-width="2.5"/>${i === 1 ? `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#d9480f"/>` : ''}`; });
+  tam.innerHTML = s; }
+function veVeLai(bang) { const h = veCua(bang); if (!h) return; $('.ve-net', bang).innerHTML = veNet(h, true, VE.dai); veTamVe(bang); if (bang.dataset.veKho !== 'lt') saveSoon(); }
 function veToaDo(svgEl, e) { const p = svgEl.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svgEl.getScreenCTM().inverse()); return [Math.max(0, Math.min(VE_W, Math.round(q.x))), Math.max(0, Math.min(VE_H, Math.round(q.y)))]; }
-function veHut(h, q) { let tot = null, kc = 15; h.forEach(n => { const ds = n[0] === 'l' ? [[n[1], n[2]], [n[3], n[4]]] : n[0] === 't' ? [[n[1], n[2]]] : []; ds.forEach(p => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < kc) { kc = d; tot = p; } }); }); return tot ? [tot[0], tot[1]] : q; }
+function veCacDiem(h) { const ds = []; h.forEach(n => { if (n[0] === 'l') ds.push([n[1], n[2]], [n[3], n[4]]); else if (n[0] === 't') ds.push([n[1], n[2]]); });
+  const ls = h.filter(n => n[0] === 'l'); for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) { const c = veCat(ls[i], ls[j]); if (c) ds.push(c); } return ds; }
+function veCat(a, b) { const [, x1, y1, x2, y2] = a, [, x3, y3, x4, y4] = b, d = (x2 - x1) * (y4 - y3) - (y2 - y1) * (x4 - x3); if (Math.abs(d) < 1e-6) return null;
+  const t = ((x3 - x1) * (y4 - y3) - (y3 - y1) * (x4 - x3)) / d, s = ((x3 - x1) * (y2 - y1) - (y3 - y1) * (x2 - x1)) / d; if (t < -.01 || t > 1.01 || s < -.01 || s > 1.01) return null; return [Math.round(x1 + t * (x2 - x1)), Math.round(y1 + t * (y2 - y1))]; }
+function veHut(h, q, kc0) { let tot = null, kc = kc0 || 15; veCacDiem(h).forEach(p => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < kc) { kc = d; tot = p; } }); return tot ? [tot[0], tot[1]] : null; }
+function veDoan(h, q) { let tot = null, kc = 14; h.forEach(n => { if (n[0] !== 'l') return; const [, x1, y1, x2, y2] = n, dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((q[0] - x1) * dx + (q[1] - y1) * dy) / l2)), d = Math.hypot(q[0] - x1 - t * dx, q[1] - y1 - t * dy); if (d < kc) { kc = d; tot = n; } }); return tot; }
+function veLamTron(dau, q) { const dx = q[0] - dau[0], dy = q[1] - dau[1], l = Math.hypot(dx, dy); if (l < 1) return q; const l2 = Math.round(l / (VE_CM / 2)) * (VE_CM / 2) || VE_CM / 2; return [Math.round(dau[0] + dx / l * l2), Math.round(dau[1] + dy / l * l2)]; }
+function veThuocCuoi(h, dau, q) { return veHut(h, q) || veLamTron(dau, q); }
+/* Kẻ theo phương cố định (vuông góc/song song với đoạn gốc) */
+function veTheoPhuong(h, k, q) { const d = k.huong, t0 = (q[0] - k.dau[0]) * d[0] + (q[1] - k.dau[1]) * d[1]; let t = t0, hut = null;
+  if (k.chan) { const tc = (k.chan[0] - k.dau[0]) * d[0] + (k.chan[1] - k.dau[1]) * d[1]; if (Math.abs(t0 - tc) < 15) { t = tc; hut = 'chan'; } }
+  if (!hut) veCacDiem(h).forEach(p => { const tp = (p[0] - k.dau[0]) * d[0] + (p[1] - k.dau[1]) * d[1], lech = Math.hypot(p[0] - k.dau[0] - tp * d[0], p[1] - k.dau[1] - tp * d[1]); if (lech < 6 && Math.abs(tp - t0) < 15 && Math.abs(tp) > 3) { t = tp; hut = 'diem'; } });
+  if (!hut) t = Math.round(t / (VE_CM / 2)) * (VE_CM / 2);
+  return { p: [Math.round(k.dau[0] + d[0] * t), Math.round(k.dau[1] + d[1] * t)], chan: hut === 'chan' }; }
 const veSoDiem = h => h.reduce((s, n) => s + (n[0] === 'p' ? n[1].length / 2 : 2), 0);
 function veChuTiep(c) { if (!/^[A-Y]$/.test(c)) return c; return String.fromCharCode(c.charCodeAt(0) + 1); }
+function veDoiCu(bang, cu) { VE.cu = cu; VE.xoa = 0; VE.chon = null; VE.nen = null; $$('[data-ve-cu]', bang).forEach(x => x.setAttribute('aria-pressed', x.dataset.veCu === VE.cu)); const g = $('.ve-goi', bang); if (g) g.textContent = VE_GOI[cu] || ''; veTamVe(bang); }
 app.addEventListener('pointerdown', e => {
-  const svgEl = e.target.closest('.ve-svg'); if (!svgEl) return; const bang = svgEl.closest('.ve-bang'), h = veCuaCau(bang.dataset.veMa); if (!h) return;
+  const svgEl = e.target.closest('.ve-svg'); if (!svgEl) return; const bang = svgEl.closest('.ve-bang'), h = veCua(bang); if (!h) return;
   e.preventDefault(); VE.xoa = 0; const q = veToaDo(svgEl, e);
   if (VE.cu === 'tay') { const g = e.target.closest('[data-vi]'); if (g) { h.splice(+g.dataset.vi, 1); veVeLai(bang); } return; }
-  if (VE.cu === 'chu') { const o = $('[data-ve-chu]', bang), c = (o.value || '').trim().toUpperCase().slice(0, 2); if (!c) { o.focus(); return; } h.push(['t', q[0], q[1], c]); VE.chu = veChuTiep(c); o.value = VE.chu; veVeLai(bang); return; }
+  if (VE.cu === 'chu') { const o = $('[data-ve-chu]', bang), c = (o.value || '').trim().toUpperCase().slice(0, 2); if (!c) { o.focus(); return; } const p = veHut(h, q, 10) || q; h.push(['t', p[0], p[1], c]); VE.chu = veChuTiep(c); o.value = VE.chu; veVeLai(bang); return; }
+  if (VE.cu === 'goc' || VE.cu === 'vuong') { const p = veHut(h, q, 18) || q; if (!VE.chon || VE.chon.bang !== bang) VE.chon = { bang, pts: [] }; VE.chon.pts.push(p);
+    if (VE.chon.pts.length === 3) { const [a, o, b] = VE.chon.pts; VE.chon = null; if (veGocDo(a, o, b) == null) { toast('Ba điểm phải khác nhau, con bấm lại nhé.'); veTamVe(bang); return; } h.push([VE.cu === 'goc' ? 'g' : 'v', a[0], a[1], o[0], o[1], b[0], b[1]]); veVeLai(bang); }
+    else veTamVe(bang); return; }
+  if (VE.cu === 'bang') { const n = veDoan(h, q); if (!n) { toast('Con bấm đúng vào một đoạn thẳng nhé.'); return; } const cu = h.find(m => m[0] === 'k' && m[1] === n[1] && m[2] === n[2] && m[3] === n[3] && m[4] === n[4]);
+    if (cu) cu[5] = cu[5] % 3 + 1; else h.push(['k', n[1], n[2], n[3], n[4], 1]); veVeLai(bang); return; }
+  if (VE.cu === 'vg' || VE.cu === 'ss') {
+    if (!VE.nen || VE.nen.bang !== bang) { const n = veDoan(h, q); if (!n) { toast('Con bấm chọn một đoạn thẳng làm gốc trước nhé.'); return; } VE.nen = { bang, seg: [n[1], n[2], n[3], n[4]] }; veTamVe(bang); return; }
+    const g = VE.nen.seg, l = Math.hypot(g[2] - g[0], g[3] - g[1]) || 1, u = [(g[2] - g[0]) / l, (g[3] - g[1]) / l], huong = VE.cu === 'vg' ? [-u[1], u[0]] : u, dau = veHut(h, q) || q;
+    const tc = (dau[0] - g[0]) * u[0] + (dau[1] - g[1]) * u[1], chan = VE.cu === 'vg' ? [g[0] + u[0] * tc, g[1] + u[1] * tc] : null;
+    svgEl.setPointerCapture?.(e.pointerId); VE.keo = { bang, svgEl, h, dau, huong, chan, goc: g, phuong: true }; return; }
   if (veSoDiem(h) > VE_TOI_DA) { toast('Hình đã khá nhiều nét, con xoá bớt nét thừa nhé.'); return; }
   svgEl.setPointerCapture?.(e.pointerId);
-  VE.keo = { bang, svgEl, h, dau: VE.cu === 'thuoc' ? veHut(h, q) : q, diem: [q[0], q[1]] };
+  VE.keo = { bang, svgEl, h, dau: VE.cu === 'thuoc' ? (veHut(h, q) || q) : q, diem: [q[0], q[1]] };
 });
 app.addEventListener('pointermove', e => {
   const k = VE.keo; if (!k) return; const q = veToaDo(k.svgEl, e), tam = $('.ve-tam', k.bang);
-  if (VE.cu === 'thuoc') { const c = veHut(k.h, q); tam.innerHTML = `<line x1="${k.dau[0]}" y1="${k.dau[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#e15759" stroke-width="2" stroke-dasharray="6 4"/>`; }
+  if (k.phuong) { const r = veTheoPhuong(k.h, k, q); veTamVe(k.bang); tam.insertAdjacentHTML('beforeend', `<line x1="${k.dau[0]}" y1="${k.dau[1]}" x2="${r.p[0]}" y2="${r.p[1]}" stroke="#e15759" stroke-width="2" stroke-dasharray="6 4"/><text x="${r.p[0] + 10}" y="${r.p[1] - 10}" font-size="14" fill="#e15759" stroke="#fff" stroke-width="3" paint-order="stroke">${veCmTxt(Math.hypot(r.p[0] - k.dau[0], r.p[1] - k.dau[1]))}${r.chan ? ' ⟂' : ''}</text>`); return; }
+  if (VE.cu === 'thuoc') { const c = veThuocCuoi(k.h, k.dau, q); tam.innerHTML = `<line x1="${k.dau[0]}" y1="${k.dau[1]}" x2="${c[0]}" y2="${c[1]}" stroke="#e15759" stroke-width="2" stroke-dasharray="6 4"/><text x="${c[0] + 10}" y="${c[1] - 10}" font-size="14" fill="#e15759" stroke="#fff" stroke-width="3" paint-order="stroke">${veCmTxt(Math.hypot(c[0] - k.dau[0], c[1] - k.dau[1]))}</text>`; }
   else { const n = k.diem.length; if (Math.hypot(q[0] - k.diem[n - 2], q[1] - k.diem[n - 1]) >= 4 && n < 800) { k.diem.push(q[0], q[1]); const d = []; for (let i = 0; i < k.diem.length; i += 2) d.push(k.diem[i] + ',' + k.diem[i + 1]); tam.innerHTML = `<polyline points="${d.join(' ')}" fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-linecap="round"/>`; } }
 });
 const veTha = e => { const k = VE.keo; if (!k) return; VE.keo = null; const q = veToaDo(k.svgEl, e);
-  if (VE.cu === 'thuoc') { const c = veHut(k.h, q); if (Math.hypot(c[0] - k.dau[0], c[1] - k.dau[1]) >= 6) k.h.push(['l', k.dau[0], k.dau[1], c[0], c[1]]); }
+  if (k.phuong) { const r = veTheoPhuong(k.h, k, q); if (Math.hypot(r.p[0] - k.dau[0], r.p[1] - k.dau[1]) >= 6) { k.h.push(['l', k.dau[0], k.dau[1], r.p[0], r.p[1]]);
+      if (r.chan) { const g = k.goc, xa = Math.hypot(g[0] - r.p[0], g[1] - r.p[1]) > Math.hypot(g[2] - r.p[0], g[3] - r.p[1]) ? [g[0], g[1]] : [g[2], g[3]]; if (Math.hypot(xa[0] - r.p[0], xa[1] - r.p[1]) > 3) k.h.push(['v', k.dau[0], k.dau[1], r.p[0], r.p[1], xa[0], xa[1]]); } }
+    veVeLai(k.bang); return; }
+  if (VE.cu === 'thuoc') { const c = veThuocCuoi(k.h, k.dau, q); if (Math.hypot(c[0] - k.dau[0], c[1] - k.dau[1]) >= 6) k.h.push(['l', k.dau[0], k.dau[1], c[0], c[1]]); }
   else if (k.diem.length >= 4) k.h.push(['p', k.diem]);
   veVeLai(k.bang); };
 app.addEventListener('pointerup', veTha); app.addEventListener('pointercancel', veTha);
 app.addEventListener('click', e => {
-  const b = e.target.closest('[data-ve-cu],[data-ve-lam]'); if (!b) return; const bang = b.closest('.ve-bang'), h = veCuaCau(bang.dataset.veMa); if (!h) return;
-  if (b.dataset.veCu) { VE.cu = b.dataset.veCu; VE.xoa = 0; $$('[data-ve-cu]', bang).forEach(x => x.setAttribute('aria-pressed', x.dataset.veCu === VE.cu)); if (VE.cu === 'chu') $('[data-ve-chu]', bang).select(); return; }
-  if (b.dataset.veLam === 'lui') { VE.xoa = 0; h.pop(); veVeLai(bang); return; }
-  if (b.dataset.veLam === 'xoa') { if (!h.length) return; if (!VE.xoa) { VE.xoa = 1; b.textContent = '🗑 Bấm lần nữa để xoá hết'; return; } VE.xoa = 0; h.length = 0; b.textContent = '🗑 Xoá hết'; veVeLai(bang); }
+  const b = e.target.closest('[data-ve-cu],[data-ve-lam]'); if (!b) return; const bang = b.closest('.ve-bang'), h = veCua(bang); if (!h) return;
+  if (b.dataset.veCu) { veDoiCu(bang, b.dataset.veCu); if (VE.cu === 'chu') $('[data-ve-chu]', bang).select(); return; }
+  if (b.dataset.veLam === 'dai') { VE.dai = !VE.dai; $$('[data-ve-lam="dai"]').forEach(x => x.setAttribute('aria-pressed', VE.dai)); $$('.ve-bang').forEach(x => { const hh = veCua(x); if (hh) $('.ve-net', x).innerHTML = veNet(hh, true, VE.dai); }); return; }
+  if (b.dataset.veLam === 'lui') { VE.xoa = 0; VE.chon = null; h.pop(); veVeLai(bang); return; }
+  if (b.dataset.veLam === 'xoa') { if (!h.length) return; if (!VE.xoa) { VE.xoa = 1; b.textContent = '🗑 Bấm lần nữa để xoá hết'; return; } VE.xoa = 0; VE.chon = null; VE.nen = null; h.length = 0; b.textContent = '🗑 Xoá hết'; veVeLai(bang); }
 });
 app.addEventListener('input', e => { if (e.target.matches('[data-ve-chu]')) VE.chu = e.target.value.trim().toUpperCase(); });
 /* ===== 🎬 VIDEO HOẠT HÌNH: Thầy Vẹt & Thầy Khủng Long (dữ liệu: video.js) — 20/12/2026 ===== */
@@ -2637,7 +2716,8 @@ function ckNhapHTML(c, a, khoa) {
   const ma = esc(c.ma), dis = khoa ? ' disabled' : '';
   if (c.k === 'tn') return `<div class="ck-lc" role="radiogroup">${c.lc.map((t, k) => `<label class="ck-opt"><input type="radio" name="${ma}" value="${k}"${a !== '' && a != null && +a === k ? ' checked' : ''}${dis}><b>${'ABCD'[k]}.</b> <span>${t}</span></label>`).join('')}</div>`;
   if (c.k === 'ds') return `<div class="ck-ds">${c.y.map((y, i) => `<div class="ck-ds-y"><span><b>${'abcd'[i]})</b> ${y[0]}</span><span class="ck-ds-c">${['D', 'S'].map(v => `<label><input type="radio" name="${ma}-${i}" value="${v}"${Array.isArray(a) && a[i] === v ? ' checked' : ''}${dis}> ${v === 'D' ? 'Đúng' : 'Sai'}</label>`).join('')}</span></div>`).join('')}</div>`;
-  if (c.k === 'so') return `<label class="ck-so">Đáp số: <input type="text" inputmode="text" autocomplete="off" data-ck-so="${ma}" value="${esc(a ?? '')}" placeholder="vd: 2,5 hoặc −3/4"${dis}>${c.donVi ? ' <span>' + esc(c.donVi) + '</span>' : ''}</label>`;
+  if (c.k === 'so') { const o = `<label class="ck-so">Đáp số: <input type="text" inputmode="text" autocomplete="off" data-ck-so="${ma}" value="${esc(a ?? '')}" placeholder="vd: 2,5 hoặc −3/4"${dis}>${c.donVi ? ' <span>' + esc(c.donVi) + '</span>' : ''}</label>`; if (!c.ve || khoa) return o; const L = S.ckLam && S.ckLam[V.ck], hv = L && L.ve && L.ve[c.ma]; return o + `<details class="ve-lt"${hv && hv.length ? ' open' : ''}><summary>✏️ Vẽ hình nháp cho bài này (đo độ dài, đo góc…)</summary>${veBangHTML(c.ma, hv, false)}<p class="small muted" style="margin:4px 0 0">Không chấm phần vẽ; hình con vẽ được gửi cho Má xem cùng bài làm.</p></details>`; }
+  if (c.ve === 'nhap') { const L = S.ckLam && S.ckLam[V.ck]; return `<p class="small muted">✏️ Con vẽ hình của bài vào bảng dưới đây để dễ làm (có thể đo góc, đánh dấu kí hiệu). Hình được gửi cho Má xem cùng bài làm.</p>${veBangHTML(c.ma, L && L.ve && L.ve[c.ma], khoa)}<p class="small muted">✍️ Con làm ý này ra giấy. Có thể ghi nhanh ý chính vào ô dưới (không bắt buộc, không chấm).</p><textarea data-ck-tl="${ma}" rows="3" placeholder="Ghi nhanh các bước chính…"${dis}>${esc(a ?? '')}</textarea>`; }
   if (c.ve) { const L = S.ckLam && S.ckLam[V.ck]; return `<p class="small muted">✏️ Con vẽ hình vào bảng dưới đây (hoặc vẽ ra giấy). Giả thiết – kết luận ghi vào ô cuối.</p>${veBangHTML(c.ma, L && L.ve && L.ve[c.ma], khoa)}<textarea data-ck-tl="${ma}" rows="3" placeholder="GT: …&#10;KL: …"${dis}>${esc(a ?? '')}</textarea>`; }
   return `<p class="small muted">✍️ Con làm ý này ra giấy. Có thể ghi nhanh ý chính vào ô dưới (không bắt buộc, không chấm).</p><textarea data-ck-tl="${ma}" rows="3" placeholder="Ghi nhanh các bước chính…"${dis}>${esc(a ?? '')}</textarea>`;
 }

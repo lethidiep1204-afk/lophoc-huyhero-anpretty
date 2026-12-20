@@ -570,3 +570,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 
 ## Bản 1.67 — 20/12/2026
 - Video: ưu tiên giọng đọc tự nhiên của Microsoft Edge — Thầy Vẹt đọc giọng HoaiMy, Thầy Khủng Long đọc giọng NamMinh. Trên Chrome (Windows) trang video có nút "🌐 Mở video này bằng Microsoft Edge". Với giọng máy thường, giảm chỉnh cao/trầm để đỡ méo tiếng.
+
+## Bản 1.68 (20/12/2026)
+- Bảng vẽ hình có thêm: 📐 Đo góc (bấm điểm → đỉnh → điểm, hiện số đo), 📏 Hiện độ dài (mỗi ô lưới = 1 cm, thước tự làm tròn 0,5 cm), ∟ Góc vuông, 〃 Cạnh bằng nhau, ⟂ Kẻ vuông góc, ∥ Kẻ song song.
+- Đề ôn Toán 7 số 1–8 có bảng vẽ ở bài hình (Đề 6: Bài 5b); Đề ôn Toán 6 có bảng vẽ nháp ở các bài chu vi, diện tích. Hình con vẽ gửi cho Má cùng bài làm.
+- Bài luyện các chương hình học (Toán 6, Toán 7) có "✏️ Bảng vẽ nháp" (không chấm, không lưu khi tải lại trang).

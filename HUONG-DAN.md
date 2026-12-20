@@ -559,3 +559,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.64 — 20/12/2026
 - Toán 6 học kì II (Phân số; Số thập phân; Những hình hình học cơ bản; Dữ liệu và xác suất thực nghiệm): mục 🧩 "Các dạng bài thường gặp" + 10 câu luyện mới mỗi chương, mỗi câu có câu tương tự (40 câu + 40 câu tương tự), theo SGK Toán 6 KNTT.
 - 4 đề tham khảo cô gửi (ghi nguồn TOANMATH.com): Toán 6 – Đề 8 (THCS Đàm Quang Trung, Đà Nẵng); Toán 7 – Đề 11 (THCS Marie Curie, Hà Nội), Đề 12 (THCS Đàm Quang Trung, Đà Nẵng), Đề 13 (đề HSG cấp xã Đức Thọ, Hà Tĩnh — 120 phút, thang 20 quy về 10). Câu có đáp số máy chấm; bài hình có bảng vẽ; câu Đúng/Sai tách từng câu.
+
+## Bản 1.65 — 20/12/2026 (bản thử video)
+- 🎬 Video hoạt hình các dạng bài: Thầy Vẹt và Thầy Khủng Long giảng trên bảng đen, máy đọc lời bằng giọng tiếng Việt của thiết bị (có phụ đề), nút Phát/Dừng, Lùi, Tiến, Xem lại, Tốc độ, Tắt tiếng, Toàn màn hình. Xem xong được đánh dấu ✓.
+- Bản thử: 5 video cho 5 dạng của chương "Tỉ lệ thức và đại lượng tỉ lệ" (Toán 7). Nút "🎬 Xem video dạng này" nằm trong mục 🧩 Các dạng bài của bài học.
+- Dữ liệu video ở tệp riêng video.js (không làm nặng hoc-lieu.js).

@@ -712,4 +712,72 @@
       HET())
   ];
   V['toan7-ti-le-thuc'].nen = 'radial-gradient(circle at 50% 120%,#fde2c8,#fff3e6 60%)';
+  /* ============ 20/12/2026 — CHUYỂN SANG VIDEO ĐỒ HỌA ĐỘNG (kiểu tranh động) ============
+     Mỗi cảnh có hinh: tranh nền + chữ bay lên (bang2), hoặc hình riêng (tapHop, trucSo, banh, tieuDe).
+     Dạng 1 chương Tập hợp làm tay (TAY); các video khác tự chuyển từ kịch bản bảng đen ở trên, cộng thêm hình riêng (RIENG). */
+  const C = (ai, noi, hinh, them) => Object.assign({ ai, noi, hinh }, them || {});
+  const hl = t => '<span class="hl">' + t + '</span>', lam = t => '<span class="lam">' + t + '</span>', xanh = t => '<span class="xanh">' + t + '</span>';
+  const TAY = { 'toan6-so-tu-nhien': { 0: { phut: 3, dong: true, canh: [
+    C('vet', 'Xin chào các bạn! Cô Vẹt và Thầy Khủng Long đến rồi đây! Hôm nay mình học bài một, Tập hợp. Dạng một: viết tập hợp và dùng kí hiệu thuộc, không thuộc.', { k: 'tieuDe', nen: 'troi', bai: 'Bài 1. Tập hợp', dang: 'Dạng 1. Viết tập hợp, dùng kí hiệu ∈, ∉' }, { cam: 'vui' }),
+    C('khung', 'Thầy có bốn cầu thủ mặc áo số bốn, năm, sáu, bảy. Gom cả đội vào một vòng tròn nào!', { k: 'tapHop', nen: 'san', ten: 'A', icon: '⚽', pt: ['4', '5', '6', '7'], duoi: 'Đội bóng của Thầy Khủng Long' }),
+    C('vet', 'Một nhóm các đối tượng như thế gọi là một tập hợp. Mỗi cầu thủ là một phần tử của tập hợp.', { k: 'chu', nen: 'giay', tren: 'Tập hợp là gì?', dong: ['Nhóm các đối tượng → một ' + hl('tập hợp'), 'Mỗi đối tượng → một ' + lam('phần tử')] }),
+    C('vet', 'Tên tập hợp viết bằng chữ in hoa. Các phần tử nằm trong dấu ngoặc nhọn, ngăn cách bởi dấu chấm phẩy.', { k: 'chu', nen: 'giay', tren: 'Cách viết', dong: ['Tên: chữ in hoa  A, B, C …', 'Phần tử trong ngoặc nhọn ' + hl('{ }'), 'Ngăn cách bằng dấu chấm phẩy ' + hl(';')] }),
+    C('khung', 'Cách một: liệt kê từng phần tử. A bằng bốn, năm, sáu, bảy.', { k: 'chu', nen: 'san', tren: 'Cách 1 – Liệt kê các phần tử', dong: ['A = {' + hl('4') + '; ' + hl('5') + '; ' + hl('6') + '; ' + hl('7') + '}'] }),
+    C('vet', 'Cách hai: chỉ ra tính chất đặc trưng. A là tập hợp các số tự nhiên x lớn hơn ba và nhỏ hơn tám.', { k: 'chu', nen: 'giay', tren: 'Cách 2 – Chỉ ra tính chất đặc trưng', dong: ['A = {x ∈ ℕ | ' + lam('3 < x < 8') + '}'] }),
+    C('khung', 'Số năm ở trong vòng, ta nói năm thuộc A. Số tám đứng ngoài vòng, tám không thuộc A.', { k: 'tapHop', nen: 'san', ten: 'A', icon: '⚽', pt: ['4', '5', '6', '7'], ngoai: ['8'], duoi: '5 ' + xanh('∈') + ' A          8 ' + hl('∉') + ' A' }),
+    C('vet', 'Kí hiệu này đọc là thuộc. Kí hiệu có gạch chéo đọc là không thuộc.', { k: 'chu', nen: 'giay', tren: 'Kí hiệu', dong: [xanh('∈') + '  đọc là “thuộc”', hl('∉') + '  đọc là “không thuộc”'] }),
+    C('vet', 'Ví dụ nhé: Cô Vẹt có mấy khay bánh đánh số là các số tự nhiên nhỏ hơn năm. Viết tập hợp M nào!', { k: 'chu', nen: 'bep', tren: 'Ví dụ', dong: ['Viết tập hợp M các số tự nhiên nhỏ hơn 5'] }),
+    C('khung', 'Dễ ợt! Một, hai, ba, bốn!', { k: 'chu', nen: 'bep', tren: 'Thầy Khủng Long làm', dong: ['M = {1; 2; 3; 4}'], dau: 'sai' }, { cam: 'nham' }),
+    C('vet', 'Khoan! Thầy quên số không rồi! Số tự nhiên bắt đầu từ số không. Nhắc lại, nhắc lại: bắt đầu từ số không!', { k: 'tapHop', nen: 'bep', ten: 'M', icon: '🧁', pt: ['0', '1', '2', '3', '4'], duoi: 'Số tự nhiên bắt đầu từ ' + hl('0') + '!' }, { cam: 'ngac' }),
+    C('vet', 'Viết đúng là: M bằng không, một, hai, ba, bốn. Hoặc M là tập hợp các x thuộc N mà x nhỏ hơn năm.', { k: 'chu', nen: 'bep', tren: 'Viết đúng', dong: ['M = {' + hl('0') + '; 1; 2; 3; 4}', 'M = {x ∈ ℕ | x < 5}'], dau: 'dung' }),
+    C('khung', 'Đến lượt thầy! Các chữ số của hai nghìn không trăm hai mươi sáu là: hai, không, hai, sáu!', { k: 'chu', nen: 'giay', tren: 'Bẫy hay nhầm', dong: ['Tập hợp C các chữ số của 2026', 'C = {2; 0; 2; 6}'], dau: 'sai' }, { cam: 'nham' }),
+    C('vet', 'Ối, số hai bị viết hai lần! Mỗi phần tử chỉ viết một lần thôi. Đúng là: không, hai, sáu.', { k: 'tapHop', nen: 'giay', ten: 'C', pt: ['0', '2', '6'], duoi: 'Mỗi phần tử chỉ viết ' + hl('một lần') }, { cam: 'ngac' }),
+    C('vet', 'Thử thách cho các bạn: A bằng bốn, năm, sáu, bảy. Số mười thuộc hay không thuộc A? Nghĩ nhanh nào!', { k: 'chu', nen: 'troi', tren: '⏳ Thử thách', dong: ['A = {4; 5; 6; 7}', '10  …  A ?'] }, { cho: 3 }),
+    C('khung', 'Mười không có trong A, nên mười không thuộc A!', { k: 'tapHop', nen: 'san', ten: 'A', icon: '⚽', pt: ['4', '5', '6', '7'], ngoai: ['10'], duoi: '10 ' + hl('∉') + ' A ✓' }, { cam: 'vui' }),
+    C('vet', 'Ghi nhớ nè: Ngoặc nhọn ôm phần tử, mỗi bạn chỉ một lần, chấm phẩy ngăn ở giữa!', { k: 'chu', nen: 'giay', tren: '📌 Ghi nhớ', dong: ['Ngoặc nhọn ôm phần tử', 'Mỗi bạn chỉ một lần', 'Chấm phẩy ngăn ở giữa'] }),
+    C('khung', 'Đập tay nào! Gràooo! Làm bài trên web để nhận sao nhé!', { k: 'tieuDe', nen: 'troi', bai: '🎉 Đập tay nào!', dang: 'Làm bài trên web để nhận ⭐' }, { cam: 'vui' })
+  ] } } };
+
+  const TEN_CHUONG = { 'toan6-so-tu-nhien': 'Tập hợp các số tự nhiên', 'toan6-chia-het': 'Tính chia hết', 'toan6-so-nguyen': 'Số nguyên', 'toan6-phan-so': 'Phân số', 'toan6-so-thap-phan': 'Số thập phân', 'toan7-so-huu-ti': 'Số hữu tỉ', 'toan7-so-thuc': 'Số thực', 'toan7-ti-le-thuc': 'Tỉ lệ thức và đại lượng tỉ lệ', 'toan7-da-thuc': 'Biểu thức đại số và đa thức' };
+  const LOP = tid => tid.startsWith('toan7') ? 7 : 6;
+  const RIENG = {
+    'toan6-chia-het': { 0: { 3: { k: 'tapHop', ten: 'Ư(18)', icon: '⚽', pt: ['1', '2', '3', '6', '9', '18'], ngoai: ['4', '5'], duoi: 'Ư(18) = {1; 2; 3; 6; 9; 18}' } } },
+    'toan6-so-nguyen': {
+      0: { 2: { k: 'trucSo', tu: -4, den: 4, nhan2: '💡 Kiến thức', duoi: '← số âm    0    số dương →' },
+           3: { k: 'trucSo', tu: -6, den: 4, diem: [{ x: -5, ten: '−5 °C' }, { x: 3, ten: '3 °C', mau: '#1f9d55' }], nhay: { tu: -5, den: 3, nhan: '+8' }, duoi: '−5 + 8 = 3 (°C) ✓' },
+           4: { k: 'trucSo', tu: -4, den: 4, diem: [{ x: -3, ten: '−3' }, { x: 3, ten: '3' }], duoi: 'Số đối: 3 và −3 cách đều 0' } },
+      1: { 4: { k: 'trucSo', tu: -8, den: 3, diem: [{ x: -7, ten: '−7' }, { x: -3, ten: '−3' }, { x: 0, ten: '0' }, { x: 2, ten: '2' }], duoi: '−7 < −3 < 0 < 2 ✓' } },
+      2: { 1: { k: 'trucSo', tu: -4, den: 3, diem: [{ x: -3, ten: '−3' }, { x: 2, ten: '2', mau: '#1f9d55' }], nhay: { tu: -3, den: 2, nhan: '+5' }, duoi: '(−3) + 5 = 2' } }
+    },
+    'toan6-phan-so': {
+      0: { 1: { k: 'banh', ds: [{ tu: 1, mau: 2, ten: F(1, 2) }, { tu: 2, mau: 4, ten: F(2, 4) }], duoi: F(1, 2) + ' = ' + F(2, 4) + ' ✓' } },
+      2: { 2: { k: 'banh', ds: [{ tu: 2, mau: 3, ten: F(2, 3) }, { tu: 3, mau: 4, ten: F(3, 4) }], duoi: F(2, 3) + ' < ' + F(3, 4) },
+           7: { k: 'banh', ds: [{ tu: 1, mau: 3, ten: F(1, 3) }, { tu: 1, mau: 5, ten: F(1, 5) }], duoi: '✓ ' + F(1, 3) + ' > ' + F(1, 5) } },
+      4: { 2: { k: 'banh', ds: [{ tu: 2, mau: 5, ten: F(2, 5) + ' số bánh' }], duoi: '30 · ' + F(2, 5) + ' = 12 cái ✓' } }
+    },
+    'toan7-so-thuc': { 4: { 1: { k: 'trucSo', tu: -6, den: 6, diem: [{ x: -5, ten: '−5' }, { x: 0, ten: '🏠', mau: '#2f6fd6' }, { x: 5, ten: '5' }], duoi: '|−5| = |5| = 5' } } }
+  };
+  const nenCua = t => /⚽|♟️|bóng|cầu thủ|sân/.test(t) ? 'san' : /🧁|🎂|🍕|🍪|🍬|🧶|👚|bánh|len/.test(t) ? 'bep' : 'giay';
+  function chuyen(tid, i, v) {
+    const c = v.canh, ra = [], nenVd = nenCua(c.map(x => (x.bang || '') + x.noi).slice(0, 2).join(' '));
+    ra.push({ ai: 'vet', noi: 'Xin chào các bạn! Cô Vẹt và Thầy Khủng Long đến rồi đây! Cùng học dạng bài hôm nay nhé!', cam: 'vui', hinh: { k: 'tieuDe', nen: 'troi', bai: 'Toán ' + LOP(tid) + ' · ' + TEN_CHUONG[tid], dang: '' } });
+    let seg = [], nhan = '🎬 Mở màn', nk = '', nen = nenVd;
+    c.forEach((x, k) => {
+      const y = Object.assign({}, x); delete y.xoa;
+      if (x.xoa) { seg = []; nen = x.bang ? nenCua(x.bang + ' ' + x.noi) === 'giay' ? (k === 0 ? nenVd : 'giay') : nenCua(x.bang + ' ' + x.noi) : nen; }
+      if (x.cho) { nhan = '⏳ Thử thách'; nk = 'tt'; }
+      else if (/^Ghi nhớ/.test(x.noi)) { nhan = '📌 Ghi nhớ'; nk = 'nho'; }
+      else if (x.xoa && /^Ví dụ/.test(x.bang || '')) { nhan = '✏️ Ví dụ'; nk = ''; }
+      else if (x.xoa && x.kieu === 'sai' && x.ai === 'khung') { nhan = '⚠️ Bẫy hay nhầm'; nk = 'bay'; }
+      else if (x.kieu === 'meo' && k > 0 && !/Thử thách|Ví dụ|Bẫy/.test(nhan)) { nhan = '💡 Kiến thức'; nk = 'kt'; }
+      if (x.bang) seg.push({ t: x.bang, kieu: x.kieu || '' });
+      const r = RIENG[tid] && RIENG[tid][i] && RIENG[tid][i][k];
+      if (r) y.hinh = Object.assign({ nen }, r);
+      else if (x.bang) y.hinh = { k: 'bang2', nen, nhan, nhanKieu: nk, dong: seg.slice(-3).map((d, j, a) => ({ t: d.t, kieu: d.kieu, moi: j === a.length - 1 })), dau: x.kieu === 'sai' && /\?|✗/.test(x.bang) ? 'sai' : x.kieu === 'dung' && /✓/.test(x.bang) ? 'dung' : '' };
+      else if (k === c.length - 1) y.hinh = { k: 'tieuDe', nen: 'troi', bai: '🎉 Đập tay nào!', dang: 'Làm bài trên web để nhận ⭐' };
+      ra.push(y);
+    });
+    return { phut: 3, dong: true, canh: ra };
+  }
+  for (const tid in TEN_CHUONG) if (V[tid]) V[tid] = Object.assign(V[tid].map((v, i) => (TAY[tid] && TAY[tid][i]) || chuyen(tid, i, v)), { nen: V[tid].nen });
 })();

@@ -250,6 +250,25 @@ details.dang{border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px 
 .hv-banh figure{margin:0;text-align:center;font-weight:800;font-size:3.2cqw;color:#c2410c}
 .hv-banh svg{width:13cqw;height:13cqw;overflow:visible}
 .hv-banh .mieng{animation:hvNay .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:view-box;transform-origin:50px 50px}
+.hv-can{width:96%;height:82%;overflow:visible}.hv-can.co-duoi{height:64%}
+.hv-dia-chu{height:100%;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-family:Itim,'Be Vietnam Pro',sans-serif;font-size:6.4px;line-height:1.1;color:#1f2a44;font-weight:700;animation:hvNay .5s both}
+.hv-can .don{transform-box:view-box;transform-origin:50px 30px;animation:hvLac 2.2s ease-in-out both}
+.hv-can .dia{animation:hvDia 2.2s ease-in-out both}
+@keyframes hvLac{0%{transform:rotate(-9deg)}35%{transform:rotate(6deg)}65%{transform:rotate(-3deg)}100%{transform:none}}
+.hv-rao{width:68%;overflow:visible}.hv-rao .coc{animation:hvRoi .6s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box}
+.hv-rao .kh{animation:hvNay .4s both;transform-box:fill-box;transform-origin:center}
+.hv-cot{display:flex;align-items:flex-end;justify-content:center;gap:3cqw;height:62%;width:86%}
+.hv-cot div{flex:1;max-width:13cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-weight:800}
+.hv-cot b{display:block;width:100%;border-radius:1cqw 1cqw .3cqw .3cqw;background:linear-gradient(#ffd27a,#ff9a1f);transform-origin:bottom;animation:hvMoc .8s cubic-bezier(.3,1.4,.5,1) both;box-shadow:inset 0 -.6cqw 0 #0001}
+.hv-cot i{font-style:normal;font-size:2.8cqw;color:#c2410c;margin-bottom:.4cqw;animation:hvNay .4s both}
+.hv-cot span{font-size:2.1cqw;color:#3b4a6b;margin-top:.5cqw;white-space:nowrap}
+@keyframes hvMoc{from{transform:scaleY(0)}to{transform:none}}
+.hv-pt100{width:78%;background:#fff;border-radius:99px;height:7cqw;position:relative;overflow:hidden;box-shadow:inset 0 .4cqw 0 #0001,0 .4cqw 0 #0001}
+.hv-pt100 b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#5fd38d,#1f9d55);border-radius:99px;transform-origin:left;animation:hvRong 1.6s .3s ease-out both}
+.hv-pt100 span{position:absolute;inset:0;display:grid;place-items:center;font-size:3.6cqw;font-weight:800;color:#1f2a44}
+@keyframes hvRong{from{transform:scaleX(0)}to{transform:none}}
+.hv-luoi{display:grid;gap:.25cqw;width:24cqw;height:24cqw;padding:.6cqw;background:#8a5a2b;border-radius:.8cqw}
+.hv-luoi i{animation:hvNay .3s both}
 .vd-mo[hidden]{display:none}
 .vd-dem{position:absolute;top:6%;right:6%;z-index:3;display:flex;align-items:center;gap:1cqw;background:#fff;color:#c2410c;border:.5cqw solid #ffb347;border-radius:99px;padding:.6cqw 2cqw;font-weight:700;font-size:2.6cqw;box-shadow:0 .6cqw 2cqw #0003}
 .vd-dem b{font-size:5cqw;line-height:1;animation:vdNhay .5s ease-in-out infinite alternate}
@@ -599,7 +618,7 @@ setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
 <script src="hoc-lieu.js?v=98f4de6c"></script>
-<script src="video.js?v=c3f59a5b"></script>
+<script src="video.js?v=9641dae8"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -2788,6 +2807,20 @@ const HV_NEN = {
   bep: `<svg class="nen" viewBox="0 0 160 66" preserveAspectRatio="xMidYMid slice"><rect width="160" height="66" fill="#ffe9f0"/><g fill="#ffd2e1">${Array.from({ length: 40 }, (_, i) => `<rect x="${(i % 10) * 16 + ((i / 10 | 0) % 2) * 8}" y="${(i / 10 | 0) * 16}" width="8" height="8"/>`).join('')}</g><rect y="52" width="160" height="14" fill="#c98b5e"/><text x="140" y="50" font-size="10">🧁</text><text x="10" y="50" font-size="9">🎂</text></svg>`
 };
 const HV_HINH = {
+  can: h => { const chu = (x, t, tre) => `<foreignObject x="${x - 4}" y="31" width="48" height="13.5"><div xmlns="http://www.w3.org/1999/xhtml" class="hv-dia-chu" style="animation-delay:${tre}s"><span style="background:#fff;border-radius:2px;padding:0 1.5px;box-shadow:0 .6px 0 #0002">${t}</span></div></foreignObject>`;
+    return `<span class="hv-nhan kt">⚖️ Hai vế luôn cân bằng</span><div class="lop"><svg class="hv-can${h.duoi ? ' co-duoi' : ''}" viewBox="0 0 100 62"><path d="M44 60h12l-6-29z" fill="#8a5a2b"/><g class="don"><rect x="8" y="28.6" width="84" height="2.8" rx="1.4" fill="#c98b5e"/><circle cx="50" cy="30" r="2.6" fill="#ffd75e" stroke="#8a5a2b"/>
+    <line x1="20" y1="30" x2="4" y2="44" stroke="#8a5a2b" stroke-width=".6"/><line x1="20" y1="30" x2="36" y2="44" stroke="#8a5a2b" stroke-width=".6"/><path d="M0 44h40q-2 6-20 6t-20-6z" fill="#7fb7ff"/>
+    <line x1="80" y1="30" x2="64" y2="44" stroke="#8a5a2b" stroke-width=".6"/><line x1="80" y1="30" x2="96" y2="44" stroke="#8a5a2b" stroke-width=".6"/><path d="M60 44h40q-2 6-20 6t-20-6z" fill="#ffb3c7"/>
+    ${chu(0, h.trai, .3)}${chu(60, h.phai, .6)}</g></svg>${h.duoi ? `<div class="hv-dong" style="font-size:3.2cqw;animation-delay:2s">${h.duoi}</div>` : ''}</div>`; },
+  rao: h => { const n = h.coc || 5, X = i => 8 + i * 84 / (n - 1);
+    return `<div class="lop"><svg class="hv-rao" viewBox="0 0 100 40"><line x1="6" y1="16" x2="94" y2="16" stroke="#c98b5e" stroke-width="1.4"/><line x1="6" y1="24" x2="94" y2="24" stroke="#c98b5e" stroke-width="1.4"/>
+      ${Array.from({ length: n }, (_, i) => `<g class="coc" style="animation-delay:${.2 + i * .3}s"><rect x="${X(i) - 2}" y="8" width="4" height="24" rx="1" fill="#8a5a2b"/><path d="M${X(i) - 2} 8l2-3 2 3z" fill="#8a5a2b"/><text x="${X(i)}" y="38" font-size="4" font-weight="800" fill="#2f6fd6" text-anchor="middle">${i + 1}</text></g>`).join('')}
+      ${Array.from({ length: n - 1 }, (_, i) => `<text class="kh" style="animation-delay:${.4 + n * .3 + i * .25}s" x="${(X(i) + X(i + 1)) / 2}" y="6" font-size="3.4" font-weight="800" fill="#e8453c" text-anchor="middle">↔${i + 1}</text>`).join('')}</svg>
+      ${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${1 + n * .55}s">${h.duoi}</div>` : ''}</div>`; },
+  cot: h => { const m = Math.max(...h.ds.map(d => d.gt));
+    return `<div class="lop"><div class="hv-cot">${h.ds.map((d, i) => `<div><i style="animation-delay:${.5 + i * .35}s">${d.nhan ?? d.gt}</i><b style="height:${Math.max(6, d.gt / m * 78)}%;animation-delay:${.2 + i * .35}s"></b><span>${d.ten}</span></div>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${.6 + h.ds.length * .4}s">${h.duoi}</div>` : ''}</div>`; },
+  phanTram: h => `<div class="lop">${h.ten ? `<p class="hv-nho">${h.ten}</p>` : ''}<div class="hv-pt100"><b style="width:${h.pt}%"></b><span>${h.pt}%</span></div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:1.8s">${h.duoi}</div>` : ''}</div>`,
+  luoi: h => { const n = h.n || 8; return `<div class="lop"><div class="hv-luoi" style="grid-template-columns:repeat(${n},1fr)">${Array.from({ length: n * n }, (_, i) => `<i style="background:${((i / n | 0) + i) % 2 ? '#5b3a1e' : '#f4dfb8'};animation-delay:${(i % n + (i / n | 0)) * .06}s"></i>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:1.2s">${h.duoi}</div>` : ''}</div>`; },
   bang2: h => `${h.nhan ? `<span class="hv-nhan ${h.nhanKieu || ''}">${h.nhan}</span>` : ''}<div class="lop"><div class="hv-bang">${(h.dong || []).map(d => `<div class="hv-dong ${d.kieu || ''} ${d.moi ? 'moi' : 'cu'}">${d.t}</div>`).join('')}</div>${h.dau ? `<div class="hv-dau ${h.dau}">${h.dau === 'dung' ? '✓' : '✗'}</div>` : ''}</div>`,
   trucSo: h => { // trục số: tu..den, diem [{x, ten?}], nhay {tu, den, nhan}
     const a = h.tu, b = h.den, X = v => 6 + (v - a) / (b - a) * 88, so = []; for (let v = a; v <= b; v++) so.push(v);

@@ -757,6 +757,28 @@
     },
     'toan7-so-thuc': { 4: { 1: { k: 'trucSo', tu: -6, den: 6, diem: [{ x: -5, ten: '−5' }, { x: 0, ten: '🏠', mau: '#2f6fd6' }, { x: 5, ten: '5' }], duoi: '|−5| = |5| = 5' } } }
   };
+  // 20/12/2026 (đợt 2): thêm hình động — cân thăng bằng, hàng rào, cột, thanh phần trăm, bàn cờ
+  const THEM = (tid, i, k, h) => { RIENG[tid] = RIENG[tid] || {}; RIENG[tid][i] = RIENG[tid][i] || {}; RIENG[tid][i][k] = h; };
+  THEM('toan6-so-tu-nhien', 1, 6, { k: 'rao', coc: 5, duoi: '4 khoảng → 5 cọc: số cọc = số khoảng + 1' });
+  THEM('toan6-so-tu-nhien', 5, 0, { k: 'cot', ds: [1, 2, 3, 4, 5].map(n => ({ ten: 'hàng ' + n, gt: 2 ** n, nhan: 2 ** n + ' mũi' })), duoi: '🧶 2 · 2 · 2 · 2 · 2 = 2<sup>5</sup> = 32' });
+  THEM('toan6-so-tu-nhien', 6, 9, { k: 'can', trai: '(x − 15) · 3', phai: '45', duoi: '📦 x − 15 = 45 : 3 = 15' });
+  THEM('toan6-so-tu-nhien', 6, 10, { k: 'can', trai: 'x − 15', phai: '15', duoi: 'x = 15 + 15 = 30 ✓' });
+  THEM('toan6-so-nguyen', 5, 0, { k: 'can', trai: '2x + 15', phai: '−7' });
+  THEM('toan6-so-nguyen', 5, 2, { k: 'can', trai: '2x', phai: '−7 − 15 = −22', duoi: 'Chuyển vế: +15 sang bên kia thành −15' });
+  THEM('toan6-so-nguyen', 5, 3, { k: 'can', trai: 'x', phai: '(−22) : 2 = −11', duoi: 'x = −11 ✓' });
+  THEM('toan6-so-thap-phan', 3, 2, { k: 'phanTram', pt: 75, ten: '⚽ Sút 24 quả, vào 18 quả', duoi: F('18 · 100', 24) + ' % = 75% ✓' });
+  THEM('toan6-so-thap-phan', 4, 3, { k: 'phanTram', pt: 80, ten: '👚 Giảm 20% → còn trả 80% giá', duoi: '250 000 · 80% = 200 000 đồng ✓' });
+  THEM('toan7-so-huu-ti', 4, 0, { k: 'can', trai: F(2, 3) + 'x − ' + F(1, 2), phai: F(5, 6) });
+  THEM('toan7-so-huu-ti', 4, 2, { k: 'can', trai: F(2, 3) + 'x', phai: F(5, 6) + ' + ' + F(1, 2) + ' = ' + F(4, 3) });
+  THEM('toan7-so-huu-ti', 4, 3, { k: 'can', trai: 'x', phai: F(4, 3) + ' : ' + F(2, 3) + ' = 2', duoi: 'x = 2 ✓' });
+  THEM('toan7-so-thuc', 2, 0, { k: 'luoi', n: 8, duoi: '♟️ Bàn cờ 8 × 8 = 64 ô' });
+  THEM('toan7-so-thuc', 2, 1, { k: 'luoi', n: 8, duoi: '√64 = 8 vì 8<sup>2</sup> = 64 ✓' });
+  THEM('toan7-da-thuc', 2, 2, { k: 'can', trai: '2x − 6', phai: '0', duoi: '2x = 6 ⇒ x = 3 ✓' });
+  THEM('toan7-ti-le-thuc', 1, 2, { k: 'can', trai: '12 · x', phai: '3 · 20 = 60' });
+  THEM('toan7-ti-le-thuc', 1, 3, { k: 'can', trai: 'x', phai: '60 : 12 = 5', duoi: 'x = 5 ✓' });
+  THEM('toan7-ti-le-thuc', 3, 4, { k: 'cot', ds: [{ ten: 'Lớp 1 (3 phần)', gt: 30, nhan: '30 cây' }, { ten: 'Lớp 2 (4 phần)', gt: 40, nhan: '40 cây' }, { ten: 'Lớp 3 (5 phần)', gt: 50, nhan: '50 cây' }], duoi: '30 + 40 + 50 = 120 cây ✓' });
+  THEM('toan7-ti-le-thuc', 4, 0, { k: 'cot', ds: [{ ten: '1 người', gt: 6, nhan: '6 giờ' }, { ten: '2 người', gt: 3, nhan: '3 giờ' }], duoi: 'Thêm người → ít giờ hơn' });
+  THEM('toan7-ti-le-thuc', 4, 4, { k: 'cot', ds: [{ ten: '12 người', gt: 10, nhan: '10 ngày' }, { ten: '15 người', gt: 8, nhan: '8 ngày' }], duoi: '12 · 10 = 15 · 8 = 120 ✓' });
   const nenCua = t => /⚽|♟️|bóng|cầu thủ|sân/.test(t) ? 'san' : /🧁|🎂|🍕|🍪|🍬|🧶|👚|bánh|len/.test(t) ? 'bep' : 'giay';
   function chuyen(tid, i, v) {
     const c = v.canh, ra = [], nenVd = nenCua(c.map(x => (x.bang || '') + x.noi).slice(0, 2).join(' '));

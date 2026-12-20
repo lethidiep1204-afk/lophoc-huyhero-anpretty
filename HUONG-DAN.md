@@ -577,8 +577,12 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Bài luyện các chương hình học (Toán 6, Toán 7) có "✏️ Bảng vẽ nháp".
 
 ## Bản 1.69 (20/12/2026)
-- 🏅 Máy chấm hình vẽ theo tiêu chí: con đặt đúng tên điểm như đề, máy xét từng yêu cầu (tam giác cân, trung điểm, vuông góc, phân giác, tỉ lệ…).
+- 🏅 Máy chấm hình vẽ theo tiêu chí: con đặt đúng tên điểm như đề, máy xét từng yêu cầu.
   - Đề Toán 7 (Đề 1–5, 7–12): máy chấm 0,25 đ "Vẽ hình đúng"; con tự chấm 0,25 đ GT – KL.
   - Đề 6 (Bài 5b), Đề 13 (HSG) và các đề Toán 6: máy nhận xét theo tiêu chí, không đổi điểm của đề.
-  - Góc Má: bảng "Đề ôn con đã làm" ghi số tiêu chí đạt bên cạnh hình con vẽ.
 - Bảng vẽ có thêm 📍 Trung điểm và ↗ Phân giác.
+
+## Bản 1.70 (20/12/2026)
+- ✏️ Bài luyện vẽ hình có máy chấm: 6 chương hình học (Toán 6: Hình phẳng, Đối xứng, Hình cơ bản; Toán 7: Góc và song song, Tam giác bằng nhau, Quan hệ trong tam giác), mỗi chương 3 bài (cơ bản, vận dụng, nâng cao) + câu tương tự.
+- Máy chấm từng tiêu chí, con sửa ngay trên bảng rồi nộp lại; "Xem lời giải" có hình mẫu.
+- Cách thêm bài vẽ mới: mở parts/them9-…-vebai.part.js, chép một khối { id, muc, de, goi, tc, mau, cach, tt }.

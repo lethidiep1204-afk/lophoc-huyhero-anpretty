@@ -593,7 +593,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v86'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v87'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2542,7 +2542,13 @@ const NV_KHUNG = `<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M104 11
 const NV_TEN = { vet: 'Thầy Vẹt', khung: 'Thầy Khủng Long' };
 const VD = { t: null, i: 0, d: null, k: -1, chay: false, lan: 0, hen: 0, toc: 1, cam: false };
 const vdChu = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const vdGiong = () => { if (!GIONG.xong) chonGiong(); if (GIONG.vi) return GIONG.vi; try { return speechSynthesis.getVoices().find(v => /^vi([-_]|$)/i.test(v.lang)) || null; } catch (e) { return null; } };
+const vdDsVi = () => { try { return speechSynthesis.getVoices().filter(v => /^vi([-_]|$)/i.test(v.lang)); } catch (e) { return []; } };
+const vdTuNhien = v => !!v && /natural|online|neural/i.test(v.name);
+const vdGiong = ai => { if (!GIONG.xong) chonGiong(); const ds = vdDsVi(), tn = ds.filter(vdTuNhien);
+  const ten = re => tn.find(v => re.test(v.name)) || null;
+  if (ai === 'khung') return ten(/NamMinh/i) || tn.find(v => !/HoaiMy/i.test(v.name)) || tn[0] || GIONG.vi || ds[0] || null;
+  return ten(/HoaiMy/i) || tn[0] || GIONG.vi || ds[0] || null; };
+const vdCanEdge = () => /Windows/.test(navigator.userAgent) && !/Edg\//.test(navigator.userAgent) && !vdDsVi().some(vdTuNhien);
 const vdCo = (t, i) => !!(window.VIDEO && VIDEO[t.id] && VIDEO[t.id][i]);
 function vdNut(t, i) { if (!vdCo(t, i)) return ''; const xem = S.vdXem && S.vdXem[t.id + '-' + i]; return `<p style="margin:8px 0 2px"><a class="btn sm pri" href="#vd-${t.id}-${i}">🎬 Xem video dạng này (khoảng ${VIDEO[t.id][i].phut || 2} phút)${xem ? ' ✓' : ''}</a></p>`; }
 function vdDung() { VD.chay = false; VD.lan++; clearTimeout(VD.hen); try { speechSynthesis.cancel(); } catch (e) {} $$('.vd-nv').forEach(n => n.classList.remove('noi')); }
@@ -2550,7 +2556,7 @@ function viewVideo(t, i) {
   vdDung(); const ds = VIDEO[t.id], d = ds[i], dang = (t.bai.dangBai || [])[i] || { ten: 'Dạng ' + (i + 1) };
   Object.assign(VD, { t, i, d, k: -1, chay: false });
   if (!GIONG.xong) chonGiong();
-  const coGiong = 'speechSynthesis' in window && !!vdGiong();
+  const coGiong = 'speechSynthesis' in window && !!vdGiong('vet');
   app.innerHTML = `<div class="wrap"><a class="btn sm ghost" href="#bai-${t.id}">← Về bài ${esc(t.ten)}</a>
   <section class="card" style="margin-top:10px"><p class="small muted" style="margin:0">🎬 Video dạng bài · Lớp ${t.lop} · ${esc(t.ten)}</p><h1 style="margin:4px 0 10px;font-size:clamp(20px,4vw,28px)">Dạng ${i + 1}. ${dang.ten}</h1>
   <div class="vd-san" id="vdSan"><div class="vd-bang"><p class="vd-tieu">Dạng ${i + 1}. ${dang.ten}</p><div class="vd-nd"></div></div>
@@ -2560,6 +2566,7 @@ function viewVideo(t, i) {
   <div class="vd-dk"><button class="btn sm" type="button" data-vd="lui" title="Bước trước">⏮ Lùi</button><button class="btn sm pri" type="button" data-vd="chay">▶ Phát</button><button class="btn sm" type="button" data-vd="toi" title="Bước sau">Tiến ⏭</button><button class="btn sm ghost" type="button" data-vd="lai">⟲ Xem lại</button>
     <label class="small">Tốc độ <select data-vd="toc"><option value=".8">Chậm</option><option value="1" selected>Vừa</option><option value="1.2">Nhanh</option></select></label>
     <button class="btn sm ghost" type="button" data-vd="tieng" aria-pressed="${VD.cam}">${VD.cam ? '🔇 Đang tắt tiếng' : '🔊 Có tiếng'}</button><button class="btn sm ghost" type="button" data-vd="to">⛶ Toàn màn hình</button></div>
+  ${vdCanEdge() ? `<section class="card ruled be-edge" style="margin:8px 0"><p>🎙️ <b>Muốn nghe giọng đọc tự nhiên như người thật?</b> Trình duyệt Chrome trên máy tính này chỉ có giọng máy cứng. Mở video bằng <b>Microsoft Edge</b> (có sẵn trên Windows) để Thầy Vẹt và Thầy Khủng Long đọc bằng giọng tự nhiên.</p><p><a class="btn pri" href="microsoft-edge:${esc(location.href)}">🌐 Mở video này bằng Microsoft Edge</a></p></section>` : ''}
   ${coGiong ? '' : `<p class="small muted">🔈 Máy này chưa có giọng đọc tiếng Việt, video chạy với phụ đề. Trên máy tính, mở web bằng <b>Microsoft Edge</b> để nghe giọng đọc.</p>`}
   <h3 style="margin:14px 0 4px">Các video của bài</h3><div class="vd-ds">${ds.map((v, j) => v ? `<a href="#vd-${t.id}-${j}"${j === i ? ' aria-current="page"' : ''}>🎬 Dạng ${j + 1}. ${((t.bai.dangBai || [])[j] || {}).ten || ''}${S.vdXem && S.vdXem[t.id + '-' + j] ? ' ✓' : ''}</a>` : '').join('')}</div>
   <p style="margin-top:12px"><a class="btn" href="#bai-${t.id}">📖 Về bài học</a> <a class="btn pri" href="#bai-${t.id}" data-vd="luyen">✏️ Sang luyện tập</a></p>
@@ -2581,11 +2588,11 @@ function vdVe(k) {
 function vdNoi(x, xong) {
   const lan = ++VD.lan, chu = vdChu(x.noi), thoi = (1200 + chu.length * 62) / VD.toc;
   const het = () => { if (lan !== VD.lan) return; clearTimeout(VD.hen); const n = $('.vd-' + x.ai); if (n) n.classList.remove('noi'); xong(); };
-  const gi = 'speechSynthesis' in window ? vdGiong() : null;
+  const gi = 'speechSynthesis' in window ? vdGiong(x.ai) : null, tuNhien = vdTuNhien(gi);
   if (VD.cam || !gi) { VD.hen = setTimeout(het, thoi); return; }
   try {
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu.replace(/GRÀOOO/g, 'Gràoo'));
-    u.voice = gi; u.lang = gi.lang || 'vi-VN'; u.rate = (x.ai === 'vet' ? 1.08 : .95) * VD.toc; u.pitch = x.ai === 'vet' ? 1.55 : .6;
+    u.voice = gi; u.lang = gi.lang || 'vi-VN'; u.rate = (tuNhien ? 1 : x.ai === 'vet' ? 1.05 : .95) * VD.toc; u.pitch = tuNhien ? 1 : x.ai === 'vet' ? 1.25 : .8;
     u.onend = het; u.onerror = () => { VD.hen = setTimeout(het, 300); };
     speechSynthesis.speak(u); VD.hen = setTimeout(het, thoi * 2.2 + 3000);
   } catch (e) { VD.hen = setTimeout(het, thoi); }

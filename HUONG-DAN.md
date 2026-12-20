@@ -567,3 +567,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 
 ## Bản 1.66 — 20/12/2026
 - Sửa lỗi video không có tiếng trên máy chỉ có giọng tiếng Việt nam (Chrome trên Windows: "Microsoft An"): video được dùng mọi giọng tiếng Việt có trên máy (ưu tiên giọng nữ). Phần của bé An Nhiên vẫn chỉ dùng giọng nữ.
+
+## Bản 1.67 — 20/12/2026
+- Video: ưu tiên giọng đọc tự nhiên của Microsoft Edge — Thầy Vẹt đọc giọng HoaiMy, Thầy Khủng Long đọc giọng NamMinh. Trên Chrome (Windows) trang video có nút "🌐 Mở video này bằng Microsoft Edge". Với giọng máy thường, giảm chỉnh cao/trầm để đỡ méo tiếng.

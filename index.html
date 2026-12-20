@@ -593,7 +593,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v85'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v86'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2542,6 +2542,7 @@ const NV_KHUNG = `<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M104 11
 const NV_TEN = { vet: 'Thầy Vẹt', khung: 'Thầy Khủng Long' };
 const VD = { t: null, i: 0, d: null, k: -1, chay: false, lan: 0, hen: 0, toc: 1, cam: false };
 const vdChu = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const vdGiong = () => { if (!GIONG.xong) chonGiong(); if (GIONG.vi) return GIONG.vi; try { return speechSynthesis.getVoices().find(v => /^vi([-_]|$)/i.test(v.lang)) || null; } catch (e) { return null; } };
 const vdCo = (t, i) => !!(window.VIDEO && VIDEO[t.id] && VIDEO[t.id][i]);
 function vdNut(t, i) { if (!vdCo(t, i)) return ''; const xem = S.vdXem && S.vdXem[t.id + '-' + i]; return `<p style="margin:8px 0 2px"><a class="btn sm pri" href="#vd-${t.id}-${i}">🎬 Xem video dạng này (khoảng ${VIDEO[t.id][i].phut || 2} phút)${xem ? ' ✓' : ''}</a></p>`; }
 function vdDung() { VD.chay = false; VD.lan++; clearTimeout(VD.hen); try { speechSynthesis.cancel(); } catch (e) {} $$('.vd-nv').forEach(n => n.classList.remove('noi')); }
@@ -2549,7 +2550,7 @@ function viewVideo(t, i) {
   vdDung(); const ds = VIDEO[t.id], d = ds[i], dang = (t.bai.dangBai || [])[i] || { ten: 'Dạng ' + (i + 1) };
   Object.assign(VD, { t, i, d, k: -1, chay: false });
   if (!GIONG.xong) chonGiong();
-  const coGiong = 'speechSynthesis' in window && !!GIONG.vi;
+  const coGiong = 'speechSynthesis' in window && !!vdGiong();
   app.innerHTML = `<div class="wrap"><a class="btn sm ghost" href="#bai-${t.id}">← Về bài ${esc(t.ten)}</a>
   <section class="card" style="margin-top:10px"><p class="small muted" style="margin:0">🎬 Video dạng bài · Lớp ${t.lop} · ${esc(t.ten)}</p><h1 style="margin:4px 0 10px;font-size:clamp(20px,4vw,28px)">Dạng ${i + 1}. ${dang.ten}</h1>
   <div class="vd-san" id="vdSan"><div class="vd-bang"><p class="vd-tieu">Dạng ${i + 1}. ${dang.ten}</p><div class="vd-nd"></div></div>
@@ -2580,10 +2581,11 @@ function vdVe(k) {
 function vdNoi(x, xong) {
   const lan = ++VD.lan, chu = vdChu(x.noi), thoi = (1200 + chu.length * 62) / VD.toc;
   const het = () => { if (lan !== VD.lan) return; clearTimeout(VD.hen); const n = $('.vd-' + x.ai); if (n) n.classList.remove('noi'); xong(); };
-  if (VD.cam || !('speechSynthesis' in window) || !GIONG.vi) { VD.hen = setTimeout(het, thoi); return; }
+  const gi = 'speechSynthesis' in window ? vdGiong() : null;
+  if (VD.cam || !gi) { VD.hen = setTimeout(het, thoi); return; }
   try {
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu.replace(/GRÀOOO/g, 'Gràoo'));
-    u.voice = GIONG.vi; u.lang = 'vi-VN'; u.rate = (x.ai === 'vet' ? 1.08 : .95) * VD.toc; u.pitch = x.ai === 'vet' ? 1.55 : .6;
+    u.voice = gi; u.lang = gi.lang || 'vi-VN'; u.rate = (x.ai === 'vet' ? 1.08 : .95) * VD.toc; u.pitch = x.ai === 'vet' ? 1.55 : .6;
     u.onend = het; u.onerror = () => { VD.hen = setTimeout(het, 300); };
     speechSynthesis.speak(u); VD.hen = setTimeout(het, thoi * 2.2 + 3000);
   } catch (e) { VD.hen = setTimeout(het, thoi); }

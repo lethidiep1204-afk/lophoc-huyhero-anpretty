@@ -564,3 +564,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - 🎬 Video hoạt hình các dạng bài: Thầy Vẹt và Thầy Khủng Long giảng trên bảng đen, máy đọc lời bằng giọng tiếng Việt của thiết bị (có phụ đề), nút Phát/Dừng, Lùi, Tiến, Xem lại, Tốc độ, Tắt tiếng, Toàn màn hình. Xem xong được đánh dấu ✓.
 - Bản thử: 5 video cho 5 dạng của chương "Tỉ lệ thức và đại lượng tỉ lệ" (Toán 7). Nút "🎬 Xem video dạng này" nằm trong mục 🧩 Các dạng bài của bài học.
 - Dữ liệu video ở tệp riêng video.js (không làm nặng hoc-lieu.js).
+
+## Bản 1.66 — 20/12/2026
+- Sửa lỗi video không có tiếng trên máy chỉ có giọng tiếng Việt nam (Chrome trên Windows: "Microsoft An"): video được dùng mọi giọng tiếng Việt có trên máy (ưu tiên giọng nữ). Phần của bé An Nhiên vẫn chỉ dùng giọng nữ.

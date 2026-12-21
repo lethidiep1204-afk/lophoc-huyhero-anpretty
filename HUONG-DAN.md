@@ -590,3 +590,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Xem hết video tính là một ngày học; Góc Má có ô "🎬 video đã xem".
 - Dữ liệu video ở `video.js`: video viết thẳng dùng `VM(...)`, video chuyển từ kịch bản bảng đen dùng `chuyen(...)`; thêm hình riêng cho một cảnh bằng `THEM(mã chủ đề, dạng, cảnh, hình)`.
 - Lưu ý khi đăng bản mới: tăng số phiên bản ở `sw.js` và `BAN_WEB` trong `index.html` cho khớp nhau (web chỉ tự tải lại 1 lần mỗi bản, không tự tải lại khi đang xem video).
+
+## Bản 1.77 (21/12/2026)
+- 📘 Đề ôn cuối kì I – Toán 6 – Đề 9 (Chuyên đề Tìm x và Tính biểu thức): 30 câu nhập đáp số, máy tự chấm (15 câu tính biểu thức, 15 câu tìm x; Chương I, II, III). Mã nguồn dễ đọc nằm ở cuối `hoc-lieu.js` (khối mã hoá cuối cùng).

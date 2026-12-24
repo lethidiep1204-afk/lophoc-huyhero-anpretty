@@ -207,84 +207,7 @@ details.dang{border:1.5px solid var(--line,#ddd);border-radius:12px;padding:8px 
 .vd-loi b{color:#1f8f52}.vd-loi.k b{color:#16786f}
 .vd-loi::before{content:'';position:absolute;bottom:22%;width:0;height:0;border:1.2cqw solid transparent}
 .vd-loi.v::before{left:-2cqw;border-right-color:#fff}.vd-loi.k::before{right:-2cqw;border-left-color:#fff}
-/* 20/12/2026 — video đồ họa động: lớp hình minh họa (hinh) thay cho bảng đen */
-.vd-hinh{position:absolute;left:3%;right:3%;top:3%;height:66%;border-radius:1.6cqw;overflow:hidden;display:none;font-family:'Be Vietnam Pro',sans-serif;color:#1f2a44;box-shadow:0 .8cqw 2.4cqw #0002}
-.vd-san.co-hinh .vd-hinh{display:block}.vd-san.co-hinh .vd-bang{visibility:hidden}
-.vd-hinh .nen{position:absolute;inset:0;width:100%;height:100%}
-.vd-hinh .lop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;padding:2cqw 4cqw;text-align:center}
-.hv-the{background:#fffdf6ee;border-radius:2cqw;padding:2cqw 4cqw;box-shadow:0 .6cqw 0 #0001;animation:hvNay .7s cubic-bezier(.2,1.6,.4,1) both}
-.hv-bai{font-family:Itim,'Be Vietnam Pro',sans-serif;font-size:5.6cqw;line-height:1.1;color:#1d5c3a;margin:0}
-.hv-dang{font-size:2.6cqw;font-weight:700;color:#fff;background:#ff7a59;border-radius:99px;padding:.5cqw 2.2cqw;display:inline-block;margin-top:1cqw;animation:hvTruot .6s .5s both}
-.hv-nho{font-size:2.2cqw;font-weight:700;color:#5b6b8c;margin:0;animation:hvTruot .5s both}
-.hv-dong{font-family:Itim,'Be Vietnam Pro',sans-serif;font-size:4.6cqw;line-height:1.2;background:#fff;border-radius:1.4cqw;padding:.6cqw 2.4cqw;box-shadow:0 .5cqw 0 #0001;animation:hvTruot .55s both;white-space:pre-wrap}
-.hv-dong .hl{color:#e8453c}.hv-dong .xanh{color:#1f8f52}.hv-dong .lam{color:#2f6fd6}
-.hv-dau{position:absolute;right:7%;top:12%;font-size:9cqw;font-weight:800;animation:hvDong .5s .6s cubic-bezier(.2,1.8,.4,1) both;text-shadow:0 .4cqw 0 #0002}
-.hv-dau.dung{color:#1f9d55}.hv-dau.sai{color:#e8453c}
-.hv-th{position:relative;width:62%;height:78%}
-.hv-th svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hv-th .vien{fill:#ffffffcc;stroke:#2f6fd6;stroke-width:4;stroke-dasharray:1200;stroke-dashoffset:1200;animation:hvVe 1.1s ease-out forwards}
-.hv-ten{position:absolute;left:2%;top:0;font-family:Itim,sans-serif;font-size:5cqw;color:#2f6fd6;animation:hvNay .5s .8s both}
-.hv-pt{position:absolute;width:7.2cqw;height:7.2cqw;margin:-3.6cqw 0 0 -3.6cqw;border-radius:50%;background:#fff;border:.45cqw solid #ffb347;display:grid;place-items:center;font-weight:800;font-size:2.9cqw;color:#c2410c;box-shadow:0 .5cqw 0 #0002;animation:hvRoi .8s cubic-bezier(.3,1.5,.5,1) both}
-.hv-pt i{position:absolute;top:-1.6cqw;font-style:normal;font-size:2.6cqw}
-.hv-pt.ngoai{border-color:#9aa6bd;color:#5b6b8c;animation-name:hvBat}
-@keyframes hvNay{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-@keyframes hvTruot{from{transform:translateY(2.5cqw);opacity:0}to{transform:none;opacity:1}}
-@keyframes hvDong{from{transform:scale(3) rotate(-25deg);opacity:0}to{transform:rotate(-12deg);opacity:1}}
-@keyframes hvVe{to{stroke-dashoffset:0}}
-@keyframes hvRoi{from{transform:translateY(-30cqw) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
-@keyframes hvBat{0%{transform:translate(20cqw,-20cqw);opacity:0}60%{transform:translate(-2cqw,0)}100%{transform:none;opacity:1}}
-.hv-may{animation:hvMay 9s linear infinite alternate}@keyframes hvMay{to{transform:translateX(6%)}}
-@media (prefers-reduced-motion:reduce){.vd-hinh *{animation-duration:.01s!important;animation-delay:0s!important}}
-.hv-bang{display:flex;flex-direction:column;align-items:center;gap:.9cqw;max-width:94%}
-.hv-bang .hv-dong{font-size:3.5cqw;animation:none;max-width:100%}
-.hv-bang .hv-dong.moi{animation:hvTruot .55s both}
-.hv-bang .hv-dong.cu{opacity:.75;font-size:3cqw}
-.hv-bang .hv-dong.sai{color:#c0392b;background:#fff1ef}.hv-bang .hv-dong.dung{color:#1f7a45;background:#effbf2}.hv-bang .hv-dong.meo{color:#1d3f8f;background:#eef4ff;border:.3cqw dashed #9db8ec}
-.hv-nhan{position:absolute;left:2.5%;top:4%;font-size:2.2cqw;font-weight:800;color:#fff;background:#2f6fd6;border-radius:99px;padding:.3cqw 1.6cqw;animation:hvNay .4s both}
-.hv-nhan.bay{background:#e8453c}.hv-nhan.tt{background:#ff9a1f}.hv-nhan.nho{background:#1f8f52}.hv-nhan.kt{background:#7b5cd6}
-.hv-truc{width:88%;height:62%;overflow:visible}
-.hv-truc .duong{stroke:#1f2a44;stroke-width:.6}
-.hv-truc .cham{animation:hvNay .5s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
-.hv-truc .cung{fill:none;stroke:#e8453c;stroke-width:.8;stroke-dasharray:300;stroke-dashoffset:300;animation:hvVe 1.4s .6s ease-out forwards}
-.hv-banh{display:flex;gap:6cqw;align-items:flex-end;justify-content:center}
-.hv-banh figure{margin:0;text-align:center;font-weight:800;font-size:3.2cqw;color:#c2410c}
-.hv-banh svg{width:13cqw;height:13cqw;overflow:visible}
-.hv-banh .mieng{animation:hvNay .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:view-box;transform-origin:50px 50px}
-.hv-can{width:96%;height:82%;overflow:visible}.hv-can.co-duoi{height:64%}
-.hv-dia-chu{height:100%;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-family:Itim,'Be Vietnam Pro',sans-serif;font-size:6.4px;line-height:1.1;color:#1f2a44;font-weight:700;animation:hvNay .5s both}
-.hv-can .don{transform-box:view-box;transform-origin:50px 30px;animation:hvLac 2.2s ease-in-out both}
-.hv-can .dia{animation:hvDia 2.2s ease-in-out both}
-@keyframes hvLac{0%{transform:rotate(-9deg)}35%{transform:rotate(6deg)}65%{transform:rotate(-3deg)}100%{transform:none}}
-.hv-rao{width:68%;overflow:visible}.hv-rao .coc{animation:hvRoi .6s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box}
-.hv-rao .kh{animation:hvNay .4s both;transform-box:fill-box;transform-origin:center}
-.hv-cot{display:flex;align-items:flex-end;justify-content:center;gap:3cqw;height:62%;width:86%}
-.hv-cot div{flex:1;max-width:13cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-weight:800}
-.hv-cot b{display:block;width:100%;border-radius:1cqw 1cqw .3cqw .3cqw;background:linear-gradient(#ffd27a,#ff9a1f);transform-origin:bottom;animation:hvMoc .8s cubic-bezier(.3,1.4,.5,1) both;box-shadow:inset 0 -.6cqw 0 #0001}
-.hv-cot i{font-style:normal;font-size:2.8cqw;color:#c2410c;margin-bottom:.4cqw;animation:hvNay .4s both}
-.hv-cot span{font-size:2.1cqw;color:#3b4a6b;margin-top:.5cqw;white-space:nowrap}
-@keyframes hvMoc{from{transform:scaleY(0)}to{transform:none}}
-.hv-pt100{width:78%;background:#fff;border-radius:99px;height:7cqw;position:relative;overflow:hidden;box-shadow:inset 0 .4cqw 0 #0001,0 .4cqw 0 #0001}
-.hv-pt100 b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#5fd38d,#1f9d55);border-radius:99px;transform-origin:left;animation:hvRong 1.6s .3s ease-out both}
-.hv-pt100 span{position:absolute;inset:0;display:grid;place-items:center;font-size:3.6cqw;font-weight:800;color:#1f2a44}
-@keyframes hvRong{from{transform:scaleX(0)}to{transform:none}}
-.hv-luoi{display:grid;gap:.25cqw;width:24cqw;height:24cqw;padding:.6cqw;background:#8a5a2b;border-radius:.8cqw}
-.hv-luoi i{animation:hvNay .3s both}
-.hv-svg{width:96%;height:88%;overflow:visible}.hv-svg.co-duoi{height:72%}.hv-svg.co-duoi2{height:62%}
-.hv-svg .ve{stroke-dasharray:100;stroke-dashoffset:100;animation:hvVe 1s ease-out forwards}
-.hv-svg .hien{animation:hvNay .5s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
-.hv-svg .mo{animation:hvMo .7s both}
-.hv-svg .lat{animation:hvLat 1.6s ease-in-out both;transform-box:view-box}
-.hv-svg .xoay{animation:hvXoay 2.2s ease-in-out both;transform-box:view-box}
-.hv-svg .quay{animation:hvQuay 1.8s ease-out both;transform-box:view-box}
-@keyframes hvMo{from{opacity:0}to{opacity:1}}
-@keyframes hvLat{0%,15%{transform:scaleX(1)}85%,100%{transform:scaleX(-1)}}
-@keyframes hvXoay{0%,15%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}
-@keyframes hvQuay{from{transform:rotate(0)}to{transform:rotate(var(--g,-90deg))}}
 .vd-mo[hidden]{display:none}
-.vd-dem{position:absolute;top:6%;right:6%;z-index:3;display:flex;align-items:center;gap:1cqw;background:#fff;color:#c2410c;border:.5cqw solid #ffb347;border-radius:99px;padding:.6cqw 2cqw;font-weight:700;font-size:2.6cqw;box-shadow:0 .6cqw 2cqw #0003}
-.vd-dem b{font-size:5cqw;line-height:1;animation:vdNhay .5s ease-in-out infinite alternate}
-.vd-dong sup{font-size:.6em}
-.vd-dong{white-space:pre-wrap}
 .vd-mo{position:absolute;inset:0;display:grid;place-items:center;background:#fff8;backdrop-filter:blur(2px);z-index:3}
 .vd-mo .btn{font-size:clamp(16px,3.2cqw,26px);padding:.6em 1.2em}
 .vd-dk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
@@ -628,8 +551,9 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=034ced6e"></script>
-<script src="video.js?v=75e839f6"></script>
+<script src="hoc-lieu.js?v=4b1475df"></script>
+<script src="de-on.js?v=3ca22f29"></script>
+<script src="video.js?v=f287dba2"></script>
 <script>
 {
 const D = window.HOC_LIEU;
@@ -670,15 +594,14 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v97'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v92'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
   try { const v = ((await (await fetch('sw.js?kt=' + Date.now(), { cache: 'no-store' })).text()).match(/lophoc-v\d+/) || [])[0];
     if (!v || v === BAN_WEB) return; banMoi = true;
-    const dangLam = /^#(bai-|de-|be-|vd-)/.test(location.hash); // 20/12/2026: đang xem video cũng không tự tải lại
-    let daTai = false; try { daTai = sessionStorage.getItem('lh-tai-lai') === v; sessionStorage.setItem('lh-tai-lai', v); } catch (e) {}
-    if (!dangLam && !daTai && document.visibilityState === 'visible') { location.reload(); return; } // chỉ tự tải lại 1 lần cho mỗi bản, tránh tải lại liên tục
+    const dangLam = /^#(bai-|de-|be-)/.test(location.hash);
+    if (!dangLam && document.visibilityState === 'visible') { location.reload(); return; }
     const b = document.createElement('div'); b.className = 'ban-moi'; b.setAttribute('role', 'status');
     b.innerHTML = '✨ Có bản web mới (thêm bài, sửa lỗi). Câu trả lời của con đã được lưu. <button class="btn sm pri" type="button">Tải bản mới</button>';
     b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b);
@@ -766,9 +689,7 @@ const ngayVN = t => new Date(t).toLocaleDateString('vi-VN', { weekday: 'short', 
 const hasMember = () => !!(ROOT.current && MEMBERS.includes(ROOT.current)) && (CLOUD.tt !== 'san-sang' || (CLOUD.vaiTro === 'con' && CLOUD.ten === ROOT.current) || (CLOUD.vaiTro === 'me' && CLOUD.maXem === ROOT.current));
 function memberAtt(n) {
   const loc = (ROOT.members[n] && ROOT.members[n].att) || {}, imp = (ROOT.nhap[n] && ROOT.nhap[n].att) || {};
-  const out = Object.assign({}, imp);
-  for (const [id, r] of Object.entries(loc)) { const o = out[id]; const lt = r.tries?.length ? r.tries[r.tries.length - 1].t || 0 : 0, ot = o?.tries?.length ? o.tries[o.tries.length - 1].t || 0 : 0; if (!o || lt >= ot) out[id] = r; }
-  return out;
+  return gopAtt(imp, loc);
 }
 // Sao hiển thị: máy đang đăng nhập đúng tài khoản con (hoặc Má đang mở sổ của con) thì dùng sổ trên máy (đã gộp với mạng);
 // còn lại gộp thêm kết quả trên mạng Má đã nhận về, để số sao không bị thiếu khi mở trên máy khác (sửa 06/12/2026).
@@ -793,7 +714,20 @@ const CLOUD = { tt: 'dang-tai', user: null, vaiTro: null, ten: null, fb: null, l
 const lastT = r => r && r.tries && r.tries.length ? (r.tries[r.tries.length - 1].t || 0) : 0;
 function gopAtt(a, b) {
   const out = Object.assign({}, a || {});
-  for (const [id, r] of Object.entries(b || {})) { const o = out[id]; if (!o || lastT(r) > lastT(o) || (lastT(r) === lastT(o) && (r.tries?.length || 0) > (o.tries?.length || 0)) || (!o.done && r.done && lastT(r) >= lastT(o))) out[id] = r; }
+  for (const [id, r] of Object.entries(b || {})) { const o = out[id]; out[id] = o ? gopMot(o, r) : r; }
+  return out;
+}
+// 24/12/2026: cùng một câu làm trên hai máy — gộp TẤT CẢ các lần làm (trước đây giữ một bản nên sao/ngày học giữa các máy và Góc Má lệch nhau)
+function gopMot(o, r) {
+  if (o === r) return o;
+  const moi = lastT(r) > lastT(o) || (lastT(r) === lastT(o) && (r.tries?.length || 0) > (o.tries?.length || 0)) ? r : o, cu = moi === r ? o : r;
+  const tries = [], thay = new Set();
+  [...(o.tries || []), ...(r.tries || [])].sort((x, y) => (x.t || 0) - (y.t || 0)).forEach(tr => { const k = (tr.t || 0) + '|' + (tr.ok ? 1 : 0); if (!thay.has(k)) { thay.add(k); tries.push(tr); } });
+  const out = Object.assign({}, cu, moi, { tries });
+  const f1 = o.first, f2 = r.first; if (f1 || f2) out.first = !f1 ? f2 : !f2 ? f1 : (f2.t || Infinity) < (f1.t || Infinity) ? f2 : f1;
+  if (o.solved || r.solved) out.solved = true; if (o.done || r.done) out.done = true;
+  if (o.goiY || r.goiY) out.goiY = Math.max(o.goiY || 0, r.goiY || 0);
+  if (o.de || r.de) out.de = (moi.de && !moi.de.tam) || !cu.de ? moi.de || cu.de : cu.de; // đề: ưu tiên bản đã chấm xong
   return out;
 }
 function gopSo(loc, may) { // gộp sổ tiến độ trên máy với bản trên mạng
@@ -1077,6 +1011,11 @@ function route() {
   $('[data-nav=home]').setAttribute('aria-current', 'page'); viewHome();
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+// 24/12/2026: ở trang học (bài học, video, trang của bé, đề, lồng tiếng) từ 1 phút trở lên → tính là một ngày học (ghi vào kết quả nên Má và máy khác cũng thấy)
+let hocHen = null;
+function ghiNgayHoc() { if (!hasMember() || CLOUD.maXem) return false; const k = 'hoc|' + dauNgay(); if (S.att[k]) return false; S.att[k] = { tries: [{ t: Date.now(), ok: true }], hoc: 1 }; save(); return true; }
+function henNgayHoc() { clearTimeout(hocHen); const h = location.hash; if (!/^#(bai-|be-|vd-|de-|ck-|long-tieng)/.test(h)) return; hocHen = setTimeout(() => { if (location.hash === h && document.visibilityState === 'visible') ghiNgayHoc(); }, 60000); }
+addEventListener('hashchange', henNgayHoc); addEventListener('load', henNgayHoc);
 
 /* ---------- CHỌN NGƯỜI HỌC ---------- */
 function viewPicker() {
@@ -1094,12 +1033,12 @@ function viewPicker() {
   if (dn) setTimeout(() => $('#dnPass')?.focus(), 30);
 }
 function memberStats(att) {
-  const st = { lam: 0, dungDau: 0, daSua: 0, conSai: [], goiY: 0, tt: 0, last: 0, loi: {}, recent: [], muc: {}, chuDe: {}, de: 0, vd: 0, vdDs: [] };
+  const st = { lam: 0, dungDau: 0, daSua: 0, conSai: [], goiY: 0, tt: 0, last: 0, loi: {}, recent: [], muc: {}, chuDe: {}, de: 0 };
   const deDaLam = new Set();
   for (const [id, r] of Object.entries(att || {})) {
     // Làm đề cũng tính là ngày học (17/12/2026): lấy thời điểm nộp đề cho “học lần cuối”, đếm số đề khác nhau đã làm
     if (id.startsWith('de|') && r && r.de) { deDaLam.add(r.de.id || id); st.last = Math.max(st.last, r.de.t || 0, lastT(r)); continue; }
-    if (id.startsWith('vd|') && r && r.vd) { st.vd++; st.vdDs.push(r); st.last = Math.max(st.last, lastT(r)); continue; } // 20/12/2026: xem hết video cũng là học
+    if (id.startsWith('hoc|')) { st.last = Math.max(st.last, lastT(r)); continue; }
     const x = ALLQ[id]; if (!x || !r.tries || !r.tries.length) continue;
     st.lam++; if (x.tt) st.tt++;
     const tid = x.t.id, c = (st.chuDe[tid] ??= { lam: 0, dungDau: 0, daSua: 0, conSai: 0, tt: 0 });
@@ -1142,7 +1081,6 @@ function statsHTML(n) {
     <div class="kpi"><b>${st.daSua}</b><span>câu sai rồi tự sửa đúng</span></div>
     <div class="kpi"><b style="color:var(--bad)">${st.conSai.length}</b><span>câu còn sai, chưa sửa xong</span></div>
     <div class="kpi"><b>${st.goiY}</b><span>lần xin gợi ý</span></div>
-    <div class="kpi"><b>🎬 ${st.vd}</b><span>video dạng bài đã xem hết${st.vdDs.length ? ` (gần nhất: ${esc(st.vdDs.sort((a, b) => lastT(b) - lastT(a))[0].vd.ten)}, ${fmtTime(lastT(st.vdDs[0]))})` : ''}</span></div>
     <div class="kpi"><b style="font-size:17px">${fmtTime(st.last)}</b><span>lần học gần nhất</span></div>
   </div>
   <p class="small muted">Dữ liệu: ${imp && imp.mang ? `kết quả trên mạng của ${esc(n)}, cập nhật lúc ${fmtTime(imp.xuat)}` : `tiến độ của ${esc(n)} trên máy này${imp ? ` + kết quả nhập từ máy khác (xuất lúc ${fmtTime(imp.xuat)})` : ''}`}.</p>
@@ -2535,11 +2473,11 @@ setInterval(() => { const el = $('#deGio'), d = DE[V.de], L = d && S.deLam && S.
 window.__de = { DE_DS, deBoc, deMaHTML: a => deMaHTML(a), ALLQ, saoCua: (a, n) => saoCua(a, n), get S() { return S; }, get ten() { return ROOT.current; } }; // cho kiểm thử tự động
 function deMaHTML(att) {
   const ds = deKqCua(att).slice(0, 15); if (!ds.length) return '';
-  return `<h3>📝 Đề ôn con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">${x.mon === 'trung' ? '' : 'Lớp ' + x.lop + ' · '}${esc(ckMonTen(x.mon))} · ${esc(x.ten)}${x.ve ? Object.entries(x.ve).map(([m, h]) => `<details><summary class="small">✏️ Xem hình con vẽ${x.veKq && x.veKq[m] ? ` (máy chấm: đạt ${x.veKq[m][0]}/${x.veKq[m][1]} tiêu chí)` : ''}</summary>${veXemSVG(h)}</details>`).join('') : ''}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${x.ck ? ckDiem(x.diem) : diemVN(x.diem)}</b></td><td data-l="Đúng" class="n">${x.ck ? 'tự luận tự chấm' : x.dung + '/' + x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<h3>📝 Đề ôn con đã làm</h3><div class="scroll card"><table class="inv stack"><thead><tr><th>Thời gian</th><th>Đề</th><th class="n">Điểm</th><th class="n">Đúng</th><th class="n">Làm trong</th></tr></thead><tbody>${ds.map(x => `<tr><td data-l="Thời gian">${fmtTime(x.t)}</td><td data-l="Đề">${x.mon === 'trung' ? '' : 'Lớp ' + x.lop + ' · '}${esc(ckMonTen(x.mon))} · ${esc(x.ten)}${x.ve ? Object.entries(x.ve).map(([m, h]) => `<details><summary class="small">✏️ Xem hình con vẽ${x.veKq && x.veKq[m] ? ` (máy chấm: đạt ${x.veKq[m][0]}/${x.veKq[m][1]} tiêu chí)` : ''}</summary>${veXemSVG(h)}</details>`).join('') : ''}</td><td data-l="Điểm" class="n"><b style="color:var(${x.diem >= 8 ? '--ok' : x.diem < 5 ? '--bad' : '--ink'})">${x.ck ? ckDiem(x.diem) : diemVN(x.diem)}</b>${x.tam ? '<br><span class="small muted">phần máy chấm — con chưa tự chấm tự luận</span>' : ''}</td><td data-l="Đúng" class="n">${x.ck ? 'tự luận tự chấm' : x.dung + '/' + x.tong}</td><td data-l="Làm trong" class="n">${gioVN(x.giay)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ---------- ĐỀ ÔN CUỐI KÌ I (10/12/2026) ----------
-   Đề cố định theo ma trận (dữ liệu: window.DE_CUOI_KI trong hoc-lieu.js). Làm cả đề trên một trang, có đồng hồ (không ép nộp).
+   Đề cố định theo ma trận (dữ liệu: window.DE_CUOI_KI trong de-on.js). Làm cả đề trên một trang, có đồng hồ (không ép nộp).
    Máy chấm: trắc nghiệm, Đúng/Sai, ý nhập số. Ý tự luận: nộp xong con đối chiếu lời giải mẫu và tự chọn điểm theo biểu điểm.
    Kết quả lưu "de|<mã đề>|<thời điểm>" (có ck: true) nên Góc Má thấy; lần đầu làm xong mỗi đề +30⭐ (làm lại không cộng thêm). */
 const CK = {}, CK_DS = window.DE_CUOI_KI || [];
@@ -2772,23 +2710,25 @@ function veChamHTML(c, h) { const r = veCham(c, h); if (!r) return '';
 window.__veCham = { veChamTC, veCham }; // cho kiểm thử tự động
 const veChamGoi = c => c.veCham ? `<p class="small ve-goi-cham">🏅 <b>Máy sẽ chấm hình con vẽ</b>${c.veCham.diem ? ` (${ckDiem(c.veCham.diem)} điểm)` : ' (nhận xét)'}: ${esc(c.veCham.goi || 'con dùng 🔤 Tên điểm đặt đúng tên các điểm như đề.')} Kẻ cạnh bằng 📏 Thước (không dùng ✏️ Bút).</p>` : '';
 /* ===== 🎬 VIDEO HOẠT HÌNH: Cô Vẹt & Thầy Khủng Long (dữ liệu: video.js) — 20/12/2026 ===== */
-const NV_VET = `<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M40 120 L26 158 L48 130Z" fill="#2f6fd6"/><path d="M52 124 L50 160 L62 128Z" fill="#e8453c"/><ellipse cx="58" cy="98" rx="34" ry="40" fill="#2fb36d"/><ellipse cx="64" cy="106" rx="20" ry="27" fill="#ffd75e"/><path d="M30 86q-10 32 14 48q10-26-2-50z" fill="#1f8f52"/><path d="M46 140v10M41 150h10M66 140v10M61 150h10" stroke="#ff9a1f" stroke-width="4" stroke-linecap="round"/><path d="M50 22q-6-18 8-21q-2 11 4 15q2-15 15-12q-8 8-4 17z" fill="#e8453c"/><circle cx="62" cy="46" r="30" fill="#36c47a"/><circle cx="54" cy="58" r="5" fill="#ff8aa0" opacity=".6"/><g class="mat"><circle cx="70" cy="40" r="10" fill="#fff"/><circle cx="72" cy="41" r="5" fill="#222"/><circle cx="73.6" cy="39" r="1.7" fill="#fff"/></g><circle cx="70" cy="40" r="12.5" fill="none" stroke="#3a2a1a" stroke-width="2.6"/><path d="M57.5 38q-6-3-13 1" stroke="#3a2a1a" stroke-width="2.6" fill="none"/><path d="M84 44q22 2 18 22q-8-12-20-8z" fill="#ff9a1f"/><path class="ham" d="M84 58q12 0 14 8q-10 5-16-2z" fill="#e07a00"/><g class="no"><path d="M80 20l-13-9v18z" fill="#ff6fa8"/><path d="M80 20l13-9v18z" fill="#ff6fa8"/><circle cx="80" cy="20" r="4" fill="#e0457f"/></g><path d="M47 47l-4-3M50 44l-2-4M76 44l3-3" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const NV_VET = `<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M40 120 L26 158 L48 130Z" fill="#2f6fd6"/><path d="M52 124 L50 160 L62 128Z" fill="#e8453c"/><ellipse cx="58" cy="98" rx="34" ry="40" fill="#2fb36d"/><ellipse cx="64" cy="106" rx="20" ry="27" fill="#ffd75e"/><path d="M30 86q-10 32 14 48q10-26-2-50z" fill="#1f8f52"/><path d="M46 140v10M41 150h10M66 140v10M61 150h10" stroke="#ff9a1f" stroke-width="4" stroke-linecap="round"/><path d="M50 22q-6-18 8-21q-2 11 4 15q2-15 15-12q-8 8-4 17z" fill="#e8453c"/><circle cx="62" cy="46" r="30" fill="#36c47a"/><circle cx="54" cy="58" r="5" fill="#ff8aa0" opacity=".6"/><g class="mat"><circle cx="70" cy="40" r="10" fill="#fff"/><circle cx="72" cy="41" r="5" fill="#222"/><circle cx="73.6" cy="39" r="1.7" fill="#fff"/></g><circle cx="70" cy="40" r="12.5" fill="none" stroke="#3a2a1a" stroke-width="2.6"/><path d="M57.5 38q-6-3-13 1" stroke="#3a2a1a" stroke-width="2.6" fill="none"/><path d="M84 44q22 2 18 22q-8-12-20-8z" fill="#ff9a1f"/><path class="ham" d="M84 58q12 0 14 8q-10 5-16-2z" fill="#e07a00"/></svg>`;
 const NV_KHUNG = `<svg viewBox="0 0 160 160" aria-hidden="true"><path d="M104 118q48 8 54-24q-18 24-54 8z" fill="#2aa198"/><path d="M110 84l8-12 4 13 8-8v14l9-4-5 13z" fill="#ff8c42"/><ellipse cx="88" cy="110" rx="38" ry="36" fill="#34b3a6"/><ellipse cx="78" cy="118" rx="22" ry="24" fill="#c8f0d2"/><rect x="66" y="136" width="14" height="20" rx="7" fill="#2aa198"/><rect x="96" y="136" width="14" height="20" rx="7" fill="#2aa198"/><path d="M60 102q-12 2-12 11" stroke="#2aa198" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="102" cy="104" r="4" fill="#2aa198" opacity=".6"/><circle cx="110" cy="116" r="3" fill="#2aa198" opacity=".6"/><path d="M28 42q0-28 42-30q38 0 38 30q0 14-10 22H32q-8-6-4-22z" fill="#34b3a6"/><circle cx="88" cy="20" r="3" fill="#2aa198" opacity=".7"/><circle cx="62" cy="16" r="2.5" fill="#2aa198" opacity=".7"/><circle cx="38" cy="36" r="2.2" fill="#1d7a71"/><g class="mat"><circle cx="80" cy="34" r="9" fill="#fff"/><circle cx="77" cy="35" r="4.6" fill="#222"/><circle cx="75.8" cy="33.4" r="1.5" fill="#fff"/></g><path d="M71 22q9-5 18 1" stroke="#1d7a71" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 64l4 6 4-6 4 6 4-6 4 6 4-6" fill="#fff"/><path class="ham" d="M32 64h62q-4 15-31 15q-24 0-31-15z" fill="#2aa198"/><path d="M68 80l-12-7v14zM68 80l12-7v14z" fill="#e8453c"/><circle cx="68" cy="80" r="3.2" fill="#b92d26"/></svg>`;
-const NV_TEN = { vet: 'Cô Vẹt', khung: 'Thầy Khủng Long' };
+const NV_TEN = { vet: 'Cô Vẹt', khung: 'Thầy Khủng Long' }; // 20/12/2026: Khủng Long là thầy (giọng nam), Vẹt là cô (giọng nữ)
 const VD = { t: null, i: 0, d: null, k: -1, chay: false, lan: 0, hen: 0, toc: 1, cam: false };
 const vdChu = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const vdDsVi = () => { try { return speechSynthesis.getVoices().filter(v => /^vi([-_]|$)/i.test(v.lang)); } catch (e) { return []; } };
 const vdTuNhien = v => !!v && /natural|online|neural/i.test(v.name);
-// 20/12/2026: Cô Vẹt luôn giọng nữ, Thầy Khủng Long luôn giọng nam (mọi lớp); máy không có giọng nam thì hạ thấp giọng
-const VD_NU = /HoaiMy|Hoai ?My|Linh|Google|female|\bnữ\b/i, VD_NAM = /NamMinh|Nam ?Minh|Microsoft An\b|\bmale\b|\bnam\b(?!e)/i;
-const vdGioi = ai => ai === 'vet' ? 'nu' : 'nam';
-const vdGiong = ai => { if (!GIONG.xong) chonGiong(); const ds = vdDsVi(), tn = ds.filter(vdTuNhien), re = vdGioi(ai) === 'nam' ? VD_NAM : VD_NU;
-  return tn.find(v => re.test(v.name)) || ds.find(v => re.test(v.name)) || tn[0] || GIONG.vi || ds[0] || null; };
-const vdDungGioi = (v, ai) => !!v && (vdGioi(ai) === 'nam' ? VD_NAM : VD_NU).test(v.name);
-const vdCanEdge = () => /Windows/.test(navigator.userAgent) && !/Edg\//.test(navigator.userAgent) && !vdDsVi().some(vdTuNhien);
+/* Giọng: Thầy Khủng Long = giọng NAM, Cô Vẹt = giọng NỮ. Ưu tiên giọng tự nhiên (Edge: NamMinh, HoaiMy). */
+const VD_NAM = /namminh|nam minh|\ban\b|male/i, VD_NU = /hoaimy|hoài my|hoai my|linh|female|nữ|google/i;
+const vdLaNam = v => VD_NAM.test(v.name) && !/female/i.test(v.name), vdLaNu = v => !vdLaNam(v) && VD_NU.test(v.name);
+const vdGiong = ai => { if (!GIONG.xong) chonGiong(); const ds = vdDsVi(), uu = arr => arr.filter(vdTuNhien)[0] || arr[0] || null;
+  if (ai === 'khung') return uu(ds.filter(vdLaNam)) || uu(ds.filter(v => !vdLaNu(v))) || uu(ds) || null;
+  return uu(ds.filter(vdLaNu)) || uu(ds.filter(v => !vdLaNam(v))) || uu(ds) || null; };
+window.__vd = { vdGiong: ai => vdGiong(ai), vdDungGioi: (ai, v) => vdDungGioi(ai, v), vdCanEdge: () => vdCanEdge() }; // cho kiểm thử tự động
+const vdDungGioi = (ai, v) => !!v && (ai === 'khung' ? !vdLaNu(v) : !vdLaNam(v)); // giọng đúng giới tính của nhân vật
+const vdCanEdge = () => /Windows/.test(navigator.userAgent) && !/Edg\//.test(navigator.userAgent) && (!vdDsVi().some(vdTuNhien) || !vdDsVi().some(vdLaNu) || !vdDsVi().some(vdLaNam));
 const vdCo = (t, i) => !!(window.VIDEO && VIDEO[t.id] && VIDEO[t.id][i]);
 function vdNut(t, i) { if (!vdCo(t, i)) return ''; const xem = S.vdXem && S.vdXem[t.id + '-' + i]; return `<p style="margin:8px 0 2px"><a class="btn sm pri" href="#vd-${t.id}-${i}">🎬 Xem video dạng này (khoảng ${VIDEO[t.id][i].phut || 2} phút)${xem ? ' ✓' : ''}</a></p>`; }
-function vdDung() { nhacDung(); VD.chay = false; VD.lan++; clearTimeout(VD.hen); try { speechSynthesis.cancel(); } catch (e) {} $$('.vd-nv').forEach(n => n.classList.remove('noi')); }
+function vdDung() { VD.chay = false; VD.lan++; clearTimeout(VD.hen); try { speechSynthesis.cancel(); } catch (e) {} $$('.vd-nv').forEach(n => n.classList.remove('noi')); }
 function viewVideo(t, i) {
   vdDung(); const ds = VIDEO[t.id], d = ds[i], dang = (t.bai.dangBai || [])[i] || { ten: 'Dạng ' + (i + 1) };
   Object.assign(VD, { t, i, d, k: -1, chay: false });
@@ -2796,95 +2736,25 @@ function viewVideo(t, i) {
   const coGiong = 'speechSynthesis' in window && !!vdGiong('vet');
   app.innerHTML = `<div class="wrap"><a class="btn sm ghost" href="#bai-${t.id}">← Về bài ${esc(t.ten)}</a>
   <section class="card" style="margin-top:10px"><p class="small muted" style="margin:0">🎬 Video dạng bài · Lớp ${t.lop} · ${esc(t.ten)}</p><h1 style="margin:4px 0 10px;font-size:clamp(20px,4vw,28px)">Dạng ${i + 1}. ${dang.ten}</h1>
-  <div class="vd-san" id="vdSan"${ds.nen ? ` style="background:${ds.nen}"` : ''}><div class="vd-bang"><p class="vd-tieu">Dạng ${i + 1}. ${dang.ten}</p><div class="vd-nd"></div></div><div class="vd-hinh" data-k=""></div>
+  <div class="vd-san" id="vdSan"><div class="vd-bang"><p class="vd-tieu">Dạng ${i + 1}. ${dang.ten}</p><div class="vd-nd"></div></div>
     <div class="vd-nv vd-vet">${NV_VET}</div><div class="vd-nv vd-khung">${NV_KHUNG}</div><div class="vd-loi"></div>
     <div class="vd-mo"><button class="btn pri" type="button" data-vd="batdau">▶ Bắt đầu xem</button></div></div>
   <div class="vd-tien" aria-hidden="true"><span></span></div>
   <div class="vd-dk"><button class="btn sm" type="button" data-vd="lui" title="Bước trước">⏮ Lùi</button><button class="btn sm pri" type="button" data-vd="chay">▶ Phát</button><button class="btn sm" type="button" data-vd="toi" title="Bước sau">Tiến ⏭</button><button class="btn sm ghost" type="button" data-vd="lai">⟲ Xem lại</button>
     <label class="small">Tốc độ <select data-vd="toc"><option value=".8">Chậm</option><option value="1" selected>Vừa</option><option value="1.2">Nhanh</option></select></label>
-    <button class="btn sm ghost" type="button" data-vd="tieng" aria-pressed="${VD.cam}">${VD.cam ? '🔇 Đang tắt tiếng' : '🔊 Có tiếng'}</button><button class="btn sm ghost" type="button" data-vd="to">⛶ Toàn màn hình</button>${d.dong ? `<button class="btn sm ghost" type="button" data-vd="nhac" aria-pressed="${NHAC.bat}">${NHAC.bat ? '🎵 Nhạc nền: bật' : '🎵 Nhạc nền: tắt'}</button>` : ''}</div>
-  ${vdCanEdge() ? `<section class="card ruled be-edge" style="margin:8px 0"><p>🎙️ <b>Muốn nghe giọng đọc tự nhiên như người thật?</b> Trình duyệt Chrome trên máy tính này chỉ có giọng máy cứng. Mở video bằng <b>Microsoft Edge</b> (có sẵn trên Windows) để Cô Vẹt và Thầy Khủng Long đọc bằng giọng tự nhiên.</p><p><a class="btn pri" href="microsoft-edge:${esc(location.href)}">🌐 Mở video này bằng Microsoft Edge</a></p></section>` : ''}
-  ${coGiong && !vdDsVi().some(v => VD_NAM.test(v.name)) ? `<p class="small muted">🔈 Máy này chưa có <b>giọng nam</b> tiếng Việt, nên Thầy Khủng Long tạm đọc bằng giọng nữ hạ trầm. Trên máy tính Windows, mở web bằng <b>Microsoft Edge</b> để Thầy Khủng Long có giọng nam (Nam Minh), Cô Vẹt giọng nữ (Hoài My).</p>` : ''}
+    <button class="btn sm ghost" type="button" data-vd="tieng" aria-pressed="${VD.cam}">${VD.cam ? '🔇 Đang tắt tiếng' : '🔊 Có tiếng'}</button><button class="btn sm ghost" type="button" data-vd="to">⛶ Toàn màn hình</button></div>
+  ${vdCanEdge() ? `<section class="card ruled be-edge" style="margin:8px 0"><p>🎙️ <b>Muốn nghe đúng giọng: Cô Vẹt giọng nữ, Thầy Khủng Long giọng nam?</b> Trình duyệt Chrome trên máy này chưa có đủ giọng nam và giọng nữ tiếng Việt, nên một nhân vật phải đọc bằng giọng được chỉnh cao hoặc thấp. Mở video bằng <b>Microsoft Edge</b> (có sẵn trên Windows): Cô Vẹt đọc giọng nữ HoaiMy, Thầy Khủng Long đọc giọng nam NamMinh, tự nhiên như người thật.</p><p><a class="btn pri" href="microsoft-edge:${esc(location.href)}">🌐 Mở video này bằng Microsoft Edge</a></p></section>` : ''}
   ${coGiong ? '' : `<p class="small muted">🔈 Máy này chưa có giọng đọc tiếng Việt, video chạy với phụ đề. Trên máy tính, mở web bằng <b>Microsoft Edge</b> để nghe giọng đọc.</p>`}
-  <h3 style="margin:14px 0 4px">Các video của bài</h3><div class="vd-ds">${ds.map((v, j) => v ? `<a href="#vd-${t.id}-${j}"${j === i ? ' aria-current="page"' : ''}>🎬 Dạng ${j + 1}. ${((t.bai.dangBai || [])[j] || {}).ten || ''}${vdDaXem(t, j) ? ' ✓' : ''}</a>` : '').join('')}</div>
+  <h3 style="margin:14px 0 4px">Các video của bài</h3><div class="vd-ds">${ds.map((v, j) => v ? `<a href="#vd-${t.id}-${j}"${j === i ? ' aria-current="page"' : ''}>🎬 Dạng ${j + 1}. ${((t.bai.dangBai || [])[j] || {}).ten || ''}${S.vdXem && S.vdXem[t.id + '-' + j] ? ' ✓' : ''}</a>` : '').join('')}</div>
   <p style="margin-top:12px"><a class="btn" href="#bai-${t.id}">📖 Về bài học</a> <a class="btn pri" href="#bai-${t.id}" data-vd="luyen">✏️ Sang luyện tập</a></p>
   <p class="small muted">Kịch bản video do trợ lí AI (Claude) viết, chưa được giáo viên duyệt. Nhân vật Cô Vẹt và Thầy Khủng Long do nhóm biên soạn tự vẽ.</p></section></div>`;
   vdVe(-1);
 }
-// ===== 20/12/2026 — VIDEO ĐỒ HỌA ĐỘNG: cảnh có trường hinh thì vẽ tranh động thay cho bảng đen =====
-const HV_NEN = {
-  troi: `<svg class="nen" viewBox="0 0 160 66" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hvT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient></defs><rect width="160" height="66" fill="url(#hvT)"/><circle cx="138" cy="13" r="7" fill="#ffd75e"/><g class="hv-may" fill="#fff"><ellipse cx="30" cy="12" rx="10" ry="3.5"/><ellipse cx="38" cy="10" rx="7" ry="3"/><ellipse cx="96" cy="18" rx="9" ry="3"/></g><path d="M0 52 Q30 40 60 50 T120 48 T160 46 V66 H0Z" fill="#7cc576"/><path d="M0 58 Q40 50 80 58 T160 56 V66 H0Z" fill="#5fae5a"/><g fill="#fff8" font-size="6"><text x="10" y="30">✦</text><text x="70" y="28">✦</text><text x="148" y="34">✦</text></g></svg>`,
-  giay: `<svg class="nen" viewBox="0 0 160 66" preserveAspectRatio="xMidYMid slice"><rect width="160" height="66" fill="#fff8e6"/><g stroke="#cfe3ff" stroke-width=".4">${Array.from({ length: 12 }, (_, i) => `<line x1="0" x2="160" y1="${6 + i * 5.5}" y2="${6 + i * 5.5}"/>`).join('')}</g><line x1="14" x2="14" y1="0" y2="66" stroke="#ffb3b3" stroke-width=".6"/><g opacity=".5"><circle cx="150" cy="10" r="5" fill="#ffd2e1"/><circle cx="8" cy="58" r="6" fill="#d6f0ff"/><rect x="128" y="50" width="12" height="12" rx="2" fill="#e3dcff" transform="rotate(15 134 56)"/></g></svg>`,
-  san: `<svg class="nen" viewBox="0 0 160 66" preserveAspectRatio="xMidYMid slice"><rect width="160" height="66" fill="#59b55a"/><g fill="#66c267">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 20}" width="10" height="66"/>`).join('')}</g><g fill="none" stroke="#fff9" stroke-width=".8"><rect x="4" y="4" width="152" height="58"/><line x1="80" y1="4" x2="80" y2="62"/><circle cx="80" cy="33" r="10"/></g></svg>`,
-  bep: `<svg class="nen" viewBox="0 0 160 66" preserveAspectRatio="xMidYMid slice"><rect width="160" height="66" fill="#ffe9f0"/><g fill="#ffd2e1">${Array.from({ length: 40 }, (_, i) => `<rect x="${(i % 10) * 16 + ((i / 10 | 0) % 2) * 8}" y="${(i / 10 | 0) * 16}" width="8" height="8"/>`).join('')}</g><rect y="52" width="160" height="14" fill="#c98b5e"/><text x="140" y="50" font-size="10">🧁</text><text x="10" y="50" font-size="9">🎂</text></svg>`
-};
-const HV_HINH = {
-  svg: h => `${h.nhan ? `<span class="hv-nhan ${h.nhanKieu || ''}">${h.nhan}</span>` : ''}<div class="lop"><svg class="hv-svg${h.duoi ? (/frac/.test(h.duoi) ? ' co-duoi2' : ' co-duoi') : ''}" viewBox="${h.vb || '0 0 100 60'}">${h.ve}</svg>${h.duoi ? `<div class="hv-dong" style="font-size:3.3cqw;animation-delay:${h.tre ?? 1.4}s">${h.duoi}</div>` : ''}${h.dau ? `<div class="hv-dau ${h.dau}">${h.dau === 'dung' ? '✓' : '✗'}</div>` : ''}</div>`,
-  the: h => `<div class="lop">${h.tren ? `<p class="hv-nho">${h.tren}</p>` : ''}<div style="display:flex;gap:2cqw;flex-wrap:wrap;justify-content:center">${h.ds.map((d, i) => `<div class="hv-the" style="padding:1.2cqw 2.4cqw;animation-delay:${.2 + i * .45}s;text-align:center"><div style="font-family:Itim,sans-serif;font-size:4.6cqw;color:${d.mau || '#2f6fd6'}">${d.to}</div><div style="font-size:2.4cqw;font-weight:700;color:#5b6b8c">${d.nho || ''}</div></div>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.3cqw;animation-delay:${.4 + h.ds.length * .45}s">${h.duoi}</div>` : ''}</div>`,
-  venn: h => `<div class="lop"><svg class="hv-svg co-duoi" viewBox="0 0 100 52"><circle class="ve" pathLength="100" cx="38" cy="26" r="22" fill="#2f6fd61a" stroke="#2f6fd6" stroke-width=".9"/><circle class="ve" pathLength="100" cx="62" cy="26" r="22" fill="#e8453c1a" stroke="#e8453c" stroke-width=".9" style="animation-delay:.3s"/>
-    <text class="hien" x="24" y="5" font-size="4.5" font-weight="800" fill="#2f6fd6" text-anchor="middle" style="animation-delay:.6s">${h.trai.ten}</text><text class="hien" x="76" y="5" font-size="4.5" font-weight="800" fill="#e8453c" text-anchor="middle" style="animation-delay:.6s">${h.phai.ten}</text>
-    ${h.trai.pt.map((p, i) => `<text class="hien" x="${26 - (h.trai.pt.length > 1 ? 4 : 0) + i * 8}" y="${28 + (i % 2) * 6}" font-size="5" font-weight="800" fill="#1f2a44" text-anchor="middle" style="animation-delay:${.9 + i * .25}s">${p}</text>`).join('')}
-    ${h.giua.map((p, i) => `<text class="hien" x="50" y="${14 + i * (30 / Math.max(1, h.giua.length - 1 || 1))}" font-size="5" font-weight="800" fill="#7b2fd6" text-anchor="middle" style="animation-delay:${1.3 + i * .25}s">${p}</text>`).join('')}
-    ${h.phai.pt.map((p, i) => `<text class="hien" x="${74 - (h.phai.pt.length > 1 ? 4 : 0) + i * 8}" y="${28 + (i % 2) * 6}" font-size="5" font-weight="800" fill="#1f2a44" text-anchor="middle" style="animation-delay:${1.6 + i * .25}s">${p}</text>`).join('')}</svg>${h.duoi ? `<div class="hv-dong" style="font-size:3.3cqw;animation-delay:2.2s">${h.duoi}</div>` : ''}</div>`,
-  can: h => { const chu = (x, t, tre) => `<foreignObject x="${x - 4}" y="31" width="48" height="13.5"><div xmlns="http://www.w3.org/1999/xhtml" class="hv-dia-chu" style="animation-delay:${tre}s"><span style="background:#fff;border-radius:2px;padding:0 1.5px;box-shadow:0 .6px 0 #0002">${t}</span></div></foreignObject>`;
-    return `<span class="hv-nhan kt">⚖️ Hai vế luôn cân bằng</span><div class="lop"><svg class="hv-can${h.duoi ? ' co-duoi' : ''}" viewBox="0 0 100 62"><path d="M44 60h12l-6-29z" fill="#8a5a2b"/><g class="don"><rect x="8" y="28.6" width="84" height="2.8" rx="1.4" fill="#c98b5e"/><circle cx="50" cy="30" r="2.6" fill="#ffd75e" stroke="#8a5a2b"/>
-    <line x1="20" y1="30" x2="4" y2="44" stroke="#8a5a2b" stroke-width=".6"/><line x1="20" y1="30" x2="36" y2="44" stroke="#8a5a2b" stroke-width=".6"/><path d="M0 44h40q-2 6-20 6t-20-6z" fill="#7fb7ff"/>
-    <line x1="80" y1="30" x2="64" y2="44" stroke="#8a5a2b" stroke-width=".6"/><line x1="80" y1="30" x2="96" y2="44" stroke="#8a5a2b" stroke-width=".6"/><path d="M60 44h40q-2 6-20 6t-20-6z" fill="#ffb3c7"/>
-    ${chu(0, h.trai, .3)}${chu(60, h.phai, .6)}</g></svg>${h.duoi ? `<div class="hv-dong" style="font-size:3.2cqw;animation-delay:2s">${h.duoi}</div>` : ''}</div>`; },
-  rao: h => { const n = h.coc || 5, X = i => 8 + i * 84 / (n - 1);
-    return `<div class="lop"><svg class="hv-rao" viewBox="0 0 100 40"><line x1="6" y1="16" x2="94" y2="16" stroke="#c98b5e" stroke-width="1.4"/><line x1="6" y1="24" x2="94" y2="24" stroke="#c98b5e" stroke-width="1.4"/>
-      ${Array.from({ length: n }, (_, i) => `<g class="coc" style="animation-delay:${.2 + i * .3}s"><rect x="${X(i) - 2}" y="8" width="4" height="24" rx="1" fill="#8a5a2b"/><path d="M${X(i) - 2} 8l2-3 2 3z" fill="#8a5a2b"/><text x="${X(i)}" y="38" font-size="4" font-weight="800" fill="#2f6fd6" text-anchor="middle">${i + 1}</text></g>`).join('')}
-      ${Array.from({ length: n - 1 }, (_, i) => `<text class="kh" style="animation-delay:${.4 + n * .3 + i * .25}s" x="${(X(i) + X(i + 1)) / 2}" y="6" font-size="3.4" font-weight="800" fill="#e8453c" text-anchor="middle">↔${i + 1}</text>`).join('')}</svg>
-      ${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${1 + n * .55}s">${h.duoi}</div>` : ''}</div>`; },
-  cot: h => { const m = Math.max(...h.ds.map(d => d.gt));
-    return `<div class="lop"><div class="hv-cot">${h.ds.map((d, i) => `<div><i style="animation-delay:${.5 + i * .35}s">${d.nhan ?? d.gt}</i><b style="height:${Math.max(6, d.gt / m * 78)}%;animation-delay:${.2 + i * .35}s"></b><span>${d.ten}</span></div>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${.6 + h.ds.length * .4}s">${h.duoi}</div>` : ''}</div>`; },
-  phanTram: h => `<div class="lop">${h.ten ? `<p class="hv-nho">${h.ten}</p>` : ''}<div class="hv-pt100"><b style="width:${h.pt}%"></b><span>${h.pt}%</span></div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:1.8s">${h.duoi}</div>` : ''}</div>`,
-  luoi: h => { const n = h.n || 8; return `<div class="lop"><div class="hv-luoi" style="grid-template-columns:repeat(${n},1fr)">${Array.from({ length: n * n }, (_, i) => `<i style="background:${((i / n | 0) + i) % 2 ? '#5b3a1e' : '#f4dfb8'};animation-delay:${(i % n + (i / n | 0)) * .06}s"></i>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:1.2s">${h.duoi}</div>` : ''}</div>`; },
-  bang2: h => `${h.nhan ? `<span class="hv-nhan ${h.nhanKieu || ''}">${h.nhan}</span>` : ''}<div class="lop"><div class="hv-bang">${(h.dong || []).map(d => `<div class="hv-dong ${d.kieu || ''} ${d.moi ? 'moi' : 'cu'}">${d.t}</div>`).join('')}</div>${h.dau ? `<div class="hv-dau ${h.dau}">${h.dau === 'dung' ? '✓' : '✗'}</div>` : ''}</div>`,
-  trucSo: h => { // trục số: tu..den, diem [{x, ten?}], nhay {tu, den, nhan}
-    const a = h.tu, b = h.den, X = v => 6 + (v - a) / (b - a) * 88, so = []; for (let v = a; v <= b; v++) so.push(v);
-    const nh = h.nhay, cung = nh ? `<path class="cung" d="M${X(nh.tu)} 22 Q${(X(nh.tu) + X(nh.den)) / 2} ${22 - Math.min(18, Math.abs(X(nh.den) - X(nh.tu)) * .45)} ${X(nh.den)} 22"/><text x="${(X(nh.tu) + X(nh.den)) / 2}" y="${22 - Math.min(18, Math.abs(X(nh.den) - X(nh.tu)) * .45) - 1.5}" font-size="4" font-weight="800" fill="#e8453c" text-anchor="middle">${nh.nhan || ''}</text>` : '';
-    return `${h.nhan2 ? `<span class="hv-nhan">${h.nhan2}</span>` : ''}<div class="lop"><svg class="hv-truc" viewBox="0 0 100 34"><line class="duong" x1="2" y1="22" x2="98" y2="22"/><path d="M98 22l-2.5-1.5v3z" fill="#1f2a44"/>${so.map(v => `<line class="duong" x1="${X(v)}" y1="20.5" x2="${X(v)}" y2="23.5"/><text x="${X(v)}" y="29" font-size="${so.length > 14 ? 2.6 : 3.2}" text-anchor="middle" fill="${v < 0 ? '#c0392b' : v > 0 ? '#1f5fbf' : '#1f2a44'}" font-weight="700">${h.heSo ? (v * h.heSo).toLocaleString('vi-VN') : v < 0 ? '−' + (-v) : v}</text>`).join('')}${cung}${(h.diem || []).map((d, i) => `<g class="cham" style="animation-delay:${.3 + i * .35}s"><circle cx="${X(d.x)}" cy="22" r="1.8" fill="${d.mau || '#ff9a1f'}" stroke="#fff" stroke-width=".5"/>${d.ten ? `<text x="${X(d.x)}" y="${15 - (i % 2) * 4}" font-size="3.4" text-anchor="middle" font-weight="800" fill="#1f2a44">${d.ten}</text>` : ''}</g>`).join('')}</svg>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:1.2s">${h.duoi}</div>` : ''}</div>`;
-  },
-  banh: h => { // bánh tròn chia phần: ds [{tu, mau, ten}]
-    const mieng = (tu, mau, tre) => Array.from({ length: mau }, (_, i) => { const g0 = i / mau * 2 * Math.PI - Math.PI / 2, g1 = (i + 1) / mau * 2 * Math.PI - Math.PI / 2, lon = mau === 1 ? `<circle cx="50" cy="50" r="44"` : `<path d="M50 50 L${50 + 44 * Math.cos(g0)} ${50 + 44 * Math.sin(g0)} A44 44 0 ${(g1 - g0) > Math.PI ? 1 : 0} 1 ${50 + 44 * Math.cos(g1)} ${50 + 44 * Math.sin(g1)}Z"`; return `${lon} class="mieng" style="animation-delay:${tre + i * .18}s" fill="${i < tu ? '#ffb347' : '#fff3dc'}" stroke="#c98b5e" stroke-width="2"/>`; }).join('');
-    return `<div class="lop"><div class="hv-banh">${(h.ds || []).map((b, j) => `<figure><svg viewBox="0 0 100 100">${mieng(b.tu, b.mau, .2 + j * .8)}</svg><figcaption>${b.ten || ''}</figcaption></figure>`).join('')}</div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${.4 + (h.ds || []).length * .9}s">${h.duoi}</div>` : ''}</div>`;
-  },
-  tieuDe: h => `<div class="lop"><div class="hv-the"><p class="hv-bai">${h.bai}</p>${h.dang ? `<span class="hv-dang">${h.dang}</span>` : ''}</div></div>`,
-  chu: h => `<div class="lop">${h.tren ? `<p class="hv-nho">${h.tren}</p>` : ''}${(h.dong || []).map((d, i, A) => `<div class="hv-dong" style="animation-delay:${.15 + i * .45}s${A.length > 3 ? ';font-size:3.3cqw' : A.length > 2 ? ';font-size:3.9cqw' : ''}">${d}</div>`).join('')}${h.dau ? `<div class="hv-dau ${h.dau}">${h.dau === 'dung' ? '✓' : '✗'}</div>` : ''}</div>`,
-  tapHop: h => {
-    const n = (h.pt || []).length, h1 = n <= 4 ? n : Math.ceil(n / 2), pos = (h.pt || []).map((_, i) => { const hang = i < h1 ? 0 : 1, m = hang ? n - h1 : h1, j = hang ? i - h1 : i; const buoc = h1 > 1 ? Math.min(18, 52 / (h1 - 1)) : 0; return [50 + (j - (m - 1) / 2) * buoc, n <= 4 ? 52 : (hang ? 68 : 36)]; }); // xếp từ trái sang phải, tối đa 2 hàng
-    return `<div class="lop"><div class="hv-th"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse class="vien" cx="50" cy="52" rx="44" ry="42" vector-effect="non-scaling-stroke"/></svg><span class="hv-ten">${h.ten || 'A'}</span>
-      ${(h.pt || []).map((p, i) => `<span class="hv-pt" style="left:${pos[i][0]}%;top:${pos[i][1]}%;animation-delay:${.9 + i * .35}s">${h.icon ? `<i>${h.icon}</i>` : ''}${p}</span>`).join('')}
-      ${(h.ngoai || []).map((p, i) => `<span class="hv-pt ngoai" style="left:${108 + i * 12}%;top:${30 + i * 30}%;animation-delay:${1.2 + n * .35 + i * .3}s">${h.icon ? `<i>${h.icon}</i>` : ''}${p}</span>`).join('')}
-      </div>${h.duoi ? `<div class="hv-dong" style="font-size:3.4cqw;animation-delay:${1 + n * .35}s">${h.duoi}</div>` : ''}</div>`;
-  }
-};
-function vdHinh(san, k) {
-  const c = VD.d.canh, lop = $('.vd-hinh', san); if (!lop) return;
-  let j = -1; for (let i = VD.d.dong ? Math.max(k, 0) : k; i >= 0; i--) { if (c[i].hinh) { j = i; break; } if (c[i].xoa && c[i].bang) break; }
-  san.classList.toggle('co-hinh', j >= 0);
-  if (j < 0) { lop.dataset.k = ''; return; }
-  if (lop.dataset.k === String(j)) return; lop.dataset.k = j;
-  const h = Object.assign({}, c[j].hinh); if (h.k === 'tieuDe' && !h.dang) h.dang = 'Dạng ' + (VD.i + 1) + '. ' + (((VD.t.bai.dangBai || [])[VD.i] || {}).ten || ''); lop.innerHTML = (HV_NEN[h.nen] || HV_NEN.giay) + (HV_HINH[h.k] ? HV_HINH[h.k](h) : '');
-  if (h.k === 'svg' && !h.vb) { const g = $('.hv-svg', lop); try { const b = g.getBBox(); if (b.width > 4 && b.height > 4) { const p = 5, w = b.width + 2 * p, hh = Math.max(b.height + 2 * p, w / 3.2); g.setAttribute('viewBox', `${b.x - p} ${b.y + b.height / 2 - hh / 2} ${w} ${hh}`); } } catch (e) {} } // phóng hình cho vừa khung
-}
-// Nhạc nền nhẹ (tự tạo bằng Web Audio, không tải tệp; Má/con tắt được)
-const NHAC = { bat: (() => { try { return localStorage.getItem('lophoc-nhac') !== '0'; } catch (e) { return true; } })(), ctx: null, hen: 0, b: 0 };
-function nhacChay() {
-  if (!NHAC.bat || NHAC.hen || !VD.d || !VD.d.dong) return;
-  try { NHAC.ctx = NHAC.ctx || new (window.AudioContext || window.webkitAudioContext)(); NHAC.ctx.resume && NHAC.ctx.resume(); } catch (e) { return; }
-  const not = [523, 587, 659, 784, 880, 784, 659, 587], tram = [131, 147, 165, 147];
-  const go = (f, t, d, v, kieu) => { const o = NHAC.ctx.createOscillator(), g = NHAC.ctx.createGain(); o.type = kieu; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(NHAC.ctx.destination); o.start(t); o.stop(t + d + .05); };
-  NHAC.hen = setInterval(() => { const t = NHAC.ctx.currentTime + .05, b = NHAC.b++; if (b % 2 === 0) go(not[(b / 2) % 8], t, .35, .018, 'triangle'); if (b % 8 === 0) go(tram[(b / 8) % 4], t, 1.2, .025, 'sine'); }, 260);
-}
-function nhacDung() { clearInterval(NHAC.hen); NHAC.hen = 0; }
 function vdVe(k) {
   const san = $('#vdSan'); if (!san) return; const c = VD.d.canh, nd = $('.vd-nd', san);
   let tu = 0; for (let j = 0; j <= k; j++) if (c[j].xoa) tu = j;
   nd.innerHTML = c.slice(tu, k + 1).map((x, j) => x.bang ? `<div class="vd-dong${x.kieu ? ' ' + x.kieu : ''}${tu + j === k ? ' moi' : ''}">${x.bang}</div>` : '').join('');
   const bang = $('.vd-bang', san); let dd = $$('.vd-dong', nd); while (dd.length > 1 && bang.scrollHeight > bang.clientHeight + 2) { dd.shift().remove(); }
-  vdHinh(san, k);
   const x = c[k], loi = $('.vd-loi', san);
   $$('.vd-nv', san).forEach(n => n.classList.remove('noi', 'vui', 'nham', 'ngac'));
   if (x) { const n = $('.vd-' + x.ai, san); n.classList.add('noi'); if (x.cam) n.classList.add(x.cam); loi.className = 'vd-loi ' + (x.ai === 'vet' ? 'v' : 'k'); loi.innerHTML = `<b>${NV_TEN[x.ai]}:</b> ${esc(x.noi)}`; }
@@ -2899,28 +2769,18 @@ function vdNoi(x, xong) {
   if (VD.cam || !gi) { VD.hen = setTimeout(het, thoi); return; }
   try {
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(chu.replace(/GRÀOOO/g, 'Gràoo'));
-    u.voice = gi; u.lang = gi.lang || 'vi-VN'; u.rate = (tuNhien ? 1 : x.ai === 'vet' ? 1.05 : .95) * VD.toc;
-    u.pitch = (x.ai === 'vet' ? 1.15 : .9) * (vdGioi(x.ai) === 'nam' && !vdDungGioi(gi, x.ai) ? .75 : 1);
+    u.voice = gi; u.lang = gi.lang || 'vi-VN'; const dg = vdDungGioi(x.ai, gi); u.rate = (tuNhien && dg ? 1 : x.ai === 'vet' ? 1.05 : .95) * VD.toc; u.pitch = tuNhien && dg ? 1 : x.ai === 'vet' ? (dg ? 1.15 : 1.45) : (dg ? .9 : .7);
     u.onend = het; u.onerror = () => { VD.hen = setTimeout(het, 300); };
     speechSynthesis.speak(u); VD.hen = setTimeout(het, thoi * 2.2 + 3000);
   } catch (e) { VD.hen = setTimeout(het, thoi); }
 }
 function vdToi(k) {
   const c = VD.d.canh; if (k >= c.length) { vdHet(); return; }
-  VD.k = k; vdVe(k); if (VD.chay) nhacChay(); else nhacDung(); if (!VD.chay) { VD.lan++; try { speechSynthesis.cancel(); } catch (e) {} return; }
-  vdNoi(c[k], () => { if (!VD.chay) return; if (c[k].cho) vdDem(c[k].cho, VD.lan); else VD.hen = setTimeout(() => vdToi(VD.k + 1), 450 / VD.toc); });
+  VD.k = k; vdVe(k); if (!VD.chay) { VD.lan++; try { speechSynthesis.cancel(); } catch (e) {} return; }
+  vdNoi(c[k], () => { if (VD.chay) VD.hen = setTimeout(() => vdToi(VD.k + 1), 450 / VD.toc); });
 }
-function vdDem(n, lan) { // thử thách: dừng n giây cho con tự nghĩ, hiện đồng hồ đếm ngược
-  const san = $('#vdSan'); if (!san) return; let o = $('.vd-dem', san); if (!o) { o = document.createElement('div'); o.className = 'vd-dem'; san.appendChild(o); }
-  const buoc = m => { if (lan !== VD.lan || !VD.chay) { o.remove(); return; } if (m <= 0) { o.remove(); vdToi(VD.k + 1); return; } o.innerHTML = `<span>🤔 Con nghĩ đi…</span><b>${m}</b>`; VD.hen = setTimeout(() => buoc(m - 1), 1000); };
-  buoc(n);
-}
-const vdKhoa = (t, i) => t.id + '-' + i;
-const vdDaXem = (t, i) => !!((S.vdXem && S.vdXem[vdKhoa(t, i)]) || (S.att && S.att['vd|' + vdKhoa(t, i)]));
 function vdHet() {
-  nhacDung(); VD.chay = false; vdVe(VD.k); const t = VD.t; S.vdXem ??= {}; if (!S.vdXem[t.id + '-' + VD.i]) S.vdXem[t.id + '-' + VD.i] = Date.now();
-  // xem hết video = một lần học: ghi vào sổ (đồng bộ lên mạng, Má thấy, tính ngày học cho chuỗi 🔥)
-  { const k = 'vd|' + vdKhoa(t, VD.i), cu = S.att[k]; S.att[k] = { vd: { tid: t.id, i: VD.i, ten: ((t.bai.dangBai || [])[VD.i] || {}).ten || '' }, tries: ((cu && cu.tries) || []).concat({ t: Date.now(), ok: true }).slice(-20) }; } save();
+  VD.chay = false; vdVe(VD.k); const t = VD.t; S.vdXem ??= {}; if (!S.vdXem[t.id + '-' + VD.i]) { S.vdXem[t.id + '-' + VD.i] = Date.now(); saveSoon(); }
   const mo = $('.vd-mo'), sau = vdCo(t, VD.i + 1);
   if (mo) { mo.hidden = false; mo.innerHTML = `<div style="text-align:center"><p style="font-size:clamp(16px,3cqw,26px);margin:0 0 10px">🎉 Xem xong rồi! Giỏi lắm!</p><button class="btn" type="button" data-vd="lai">⟲ Xem lại</button> ${sau ? `<a class="btn pri" href="#vd-${t.id}-${VD.i + 1}">🎬 Video dạng tiếp theo</a>` : `<a class="btn pri" href="#bai-${t.id}" data-vd="luyen">✏️ Sang luyện tập</a>`}</div>`; }
 }
@@ -2934,7 +2794,6 @@ app.addEventListener('click', e => {
   if (l === 'toi' && VD.k >= VD.d.canh.length - 1) { vdDung(); vdHet(); return; }
   if (l === 'lui' || l === 'toi') { const mo = $('.vd-mo'); if (mo) mo.hidden = true; const k = Math.min(VD.d.canh.length - 1, Math.max(0, VD.k + (l === 'lui' ? -1 : 1))); VD.lan++; clearTimeout(VD.hen); try { speechSynthesis.cancel(); } catch (e) {} vdToi(k); return; }
   if (l === 'tieng') { VD.cam = !VD.cam; b.setAttribute('aria-pressed', VD.cam); b.textContent = VD.cam ? '🔇 Đang tắt tiếng' : '🔊 Có tiếng'; if (VD.chay) { VD.lan++; try { speechSynthesis.cancel(); } catch (e) {} vdToi(VD.k); } return; }
-  if (l === 'nhac') { NHAC.bat = !NHAC.bat; try { localStorage.setItem('lophoc-nhac', NHAC.bat ? '1' : '0'); } catch (e) {} b.setAttribute('aria-pressed', NHAC.bat); b.textContent = NHAC.bat ? '🎵 Nhạc nền: bật' : '🎵 Nhạc nền: tắt'; if (NHAC.bat && VD.chay) nhacChay(); else nhacDung(); return; }
   if (l === 'to') { const san = $('#vdSan'); try { document.fullscreenElement ? document.exitFullscreen() : san.requestFullscreen(); } catch (e) {} return; }
 });
 app.addEventListener('change', e => { if (e.target.matches('[data-vd="toc"]')) VD.toc = +e.target.value || 1; });
@@ -2978,7 +2837,7 @@ function viewCk(d) {
   if (!L) { app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
     <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề gồm <b>${d.phan.map(p => esc(p.ten)).join('; ')}</b>.</li><li>Thời gian: <b>${d.phut} phút</b>. Đồng hồ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>${cu.length ? 'Con đã nhận <b>30⭐</b> cho đề này; làm lại để luyện thêm (không cộng sao nữa).' : 'Làm xong đề này lần đầu (nộp và chấm xong): <b>+30⭐</b>.'}</li><li>Các câu chọn đáp án và câu nhập số: máy tự chấm. Các ý <b>tự luận</b> (chứng minh, trình bày): con làm ra giấy; nộp bài xong con xem <b>lời giải mẫu</b>, đối chiếu biểu điểm và <b>tự chọn điểm</b> cho mình thật trung thực nhé.</li><li>Điểm được gửi cho Má. Đạt từ <b>8 điểm</b> được <b>+8⭐</b>, đạt <b>10 điểm</b> được <b>+15⭐</b> (mỗi đề, mỗi ngày tính một lần).</li></ul>
     <button class="btn pri" data-ck="batDau">▶ Bắt đầu làm đề</button></div>
-    ${cu.length ? `<h2 style="margin-top:22px">Các lần con đã làm</h2><div class="card" style="padding:6px 16px">${cu.slice(0, 8).map(x => `<div class="giao-li"><span>${fmtTime(x.t)} · làm trong ${gioVN(x.giay)}</span><b class="tay">${ckDiem(x.diem)} điểm</b></div>`).join('')}</div>` : ''}${nguon}</div>`; return; }
+    ${cu.length ? `<h2 style="margin-top:22px">Các lần con đã làm</h2><div class="card" style="padding:6px 16px">${cu.slice(0, 8).map(x => `<div class="giao-li"><span>${fmtTime(x.t)} · làm trong ${gioVN(x.giay)}</span><b class="tay">${ckDiem(x.diem)} điểm${x.tam ? ' (chưa tự chấm xong)' : ''}</b></div>`).join('')}</div>` : ''}${nguon}</div>`; return; }
   if (L.kq) return ckKetQua(d, L, dau, nguon);
   if (L.nop) return ckTuCham(d, L, dau);
   const daLam = cs.filter(c => c.k !== 'tl' && !ckTrong(c, L.ans[c.ma])).length, canLam = cs.filter(c => c.k !== 'tl').length;
@@ -2992,8 +2851,10 @@ function ckNop(d, chacChan) {
   const L = S.ckLam[d.id]; ckDocDapAn(d);
   const trong = ckCau(d).filter(c => c.k !== 'tl' && ckTrong(c, L.ans[c.ma])).length;
   if (trong && !chacChan) { const c = $('#ckCanh'); if (c) { c.innerHTML = `<div class="card ruled" style="padding:12px 16px;margin:8px 0;border-color:var(--bad)">Còn <b>${trong}</b> câu chưa trả lời. Con kéo lên làm tiếp, hoặc <button class="btn sm" data-ck="nopLuon">Vẫn nộp bài</button></div>`; c.scrollIntoView({ block: 'center' }); } return; }
-  L.nop = { t: Date.now(), giay: Math.round((Date.now() - L.t0) / 1000) }; L.tu ??= {}; save();
-  if (!ckCau(d).some(c => c.k === 'tl')) return ckXong(d);
+  L.nop = { t: Date.now(), giay: Math.round((Date.now() - L.t0) / 1000) }; L.tu ??= {};
+  if (!ckCau(d).some(c => c.k === 'tl')) { save(); return ckXong(d); }
+  const truoc = saoCua(S.att, ROOT.current); ckGhiTam(d, L); save();
+  const sau = saoCua(S.att, ROOT.current); if (sau.tong > truoc.tong) setTimeout(() => bayeSao(sau.tong - truoc.tong, '🎉 Nộp đề ôn cuối kì! Con tự chấm phần tự luận nhé.'), 300);
   viewCk(d); scrollTo(0, 0);
 }
 function ckTuCham(d, L, dau) {
@@ -3006,6 +2867,17 @@ function ckTuCham(d, L, dau) {
     <details open><summary>📖 Lời giải mẫu</summary><div class="box">${c.giai}</div></details>${c.bd ? `<p class="small"><b>Biểu điểm:</b> ${esc(c.bd)}</p>` : ''}
     <div class="ck-tu" role="group" aria-label="Con tự chấm ${esc(c.nhan)}"><span class="small">Con tự chấm:</span>${ds.map(x => `<button class="btn sm${L.tu[c.ma] === x ? ' pri' : ''}" data-ck-tu="${esc(c.ma)}|${x}" aria-pressed="${L.tu[c.ma] === x}">${ckDiem(x)}</button>`).join('')}</div></article>`; }).join('')}
   <div class="qnav"><button class="btn pri" data-ck="xong" ${thieu ? 'disabled' : ''}>✅ Hoàn tất chấm${thieu ? ` (còn ${thieu} ý chưa chấm)` : ''}</button></div></div>`;
+}
+// 24/12/2026: nộp đề có tự luận → ghi ngay một kết quả tạm (phần máy chấm; tự luận chưa chấm) để được +30⭐ và tính ngày học,
+// Má cũng thấy đề đã nộp. Khi con tự chấm xong, kết quả tạm được thay bằng kết quả đầy đủ (cùng khoá).
+function ckGhiTam(d, L, SS = S) {
+  const cs = ckCau(d), t = L.nop.t, k = 'de|' + d.id + '|' + t; SS.att ??= {}; if (SS.att[k] && SS.att[k].de && !SS.att[k].de.tam) return;
+  const diem = Math.round(cs.filter(c => c.k !== 'tl').reduce((s2, c) => s2 + ckCham(c, L.ans[c.ma]).diem, 0) * 100) / 100;
+  SS.att[k] = { de: { id: d.id, ten: 'Đề ôn cuối kì I · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung: 0, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true, tam: true }, tries: [{ t, ok: false }] };
+}
+function ckGhiTamCu() { // đề đã nộp từ trước (chưa tự chấm xong) trên máy này: ghi bù cho từng con
+  let co = 0; MEMBERS.forEach(n => { const SS = ROOT.members[n]; if (!SS) return; Object.entries(SS.ckLam || {}).forEach(([id, L]) => { const d = CK[id]; if (d && L && L.nop && !L.kq && !(SS.att && SS.att['de|' + id + '|' + L.nop.t])) { ckGhiTam(d, L, SS); co++; } }); });
+  if (co) { if (ROOT.current && ROOT.members[ROOT.current] && !CLOUD.maXem) S = ROOT.members[ROOT.current]; saveLocal(); } return co;
 }
 function ckXong(d) {
   const L = S.ckLam[d.id], cs = ckCau(d), truoc = saoCua(S.att, ROOT.current);
@@ -3046,6 +2918,7 @@ app.addEventListener('click', e => {
 const ckCapNhat = e => { if (!e.target.closest('.ck-form')) return; const d = CK[V.ck]; if (!d) return; ckDocDapAn(d); const L = S.ckLam[d.id], el = $('#ckDaLam'); if (el && L) { const cs = ckCau(d).filter(c => c.k !== 'tl'); el.textContent = cs.filter(c => !ckTrong(c, L.ans[c.ma])).length + '/' + cs.length; } };
 app.addEventListener('input', ckCapNhat); app.addEventListener('change', ckCapNhat);
 setInterval(() => { const el = $('#ckGio'), d = CK[V.ck], L = d && S.ckLam && S.ckLam[d.id]; if (!el || !L || L.nop) return; const s = (Date.now() - L.t0) / 1000; el.textContent = gioVN(s); el.style.color = s > d.phut * 60 ? 'var(--bad)' : ''; }, 1000);
+window.__sao = { saoCua: (a, n) => saoCua(a, n), gopAtt: (a, b) => gopAtt(a, b), memberAtt: n => memberAtt(n), memberStats: a => memberStats(a), ghiNgayHoc: () => ghiNgayHoc(), dauNgay: t => dauNgay(t), get S() { return S; }, get ROOT() { return ROOT; } }; // cho kiểm thử tự động
 window.__ck = { CK, CK_DS, ckCham, ckCau, ckXong: d => ckXong(d), viewCk: d => viewCk(d), get S() { return S; } }; // cho kiểm thử tự động
 
 /* ---------- GIÁO VIÊN ---------- */
@@ -3239,7 +3112,7 @@ async function luuAnh(n, dataUrl) {
 /* ---------- THƯỞNG SAO, HUY HIỆU, QUÀ ĐỔI SAO ----------
    Sao được TÍNH LẠI từ kết quả làm bài (không lưu riêng), nên con không tự cộng được; mỗi câu chỉ tính một lần.
    Quà (qua) do Má đặt; con xin đổi (doiQua, trạng thái "cho"); Má đồng ý/từ chối. */
-const SAO_LUAT = [['+5⭐', 'Đề ôn chương đạt từ 8 điểm (10 điểm: +10⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['+30⭐', 'Làm xong (nộp và chấm xong) một đề ôn cuối kì — mỗi đề chỉ tính lần đầu'], ['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
+const SAO_LUAT = [['+5⭐', 'Đề ôn chương đạt từ 8 điểm (10 điểm: +10⭐; mỗi đề, mỗi ngày tính 1 lần)'], ['+30⭐', 'Nộp một đề ôn cuối kì — mỗi đề chỉ tính lần đầu'], ['+1⭐', 'Mỗi câu đúng trong đề ôn chương (mỗi đề, mỗi ngày tính lần đúng nhiều nhất)'], ['📅', 'Đọc bài học, xem video, làm bài của bé từ 1 phút trở lên cũng tính là một ngày học'], ['⭐⭐⭐', 'Đúng ngay lần đầu'], ['⭐', 'Sai rồi tự sửa đúng'], ['+⭐⭐', 'Câu nâng cao làm đúng'], ['+10⭐', 'Làm đúng hết một chủ đề'], ['⭐⭐', 'Mỗi lần ôn đúng câu đến hạn'], ['+5⭐', 'Ôn xong một lượt Má nhắc'], ['+2⭐', 'Mỗi ngày giữ chuỗi học liên tiếp 🔥']];
 function saoCua(att, n) {
   const ds = [], ngay = new Set(), st = { dungDau: 0, tuSua: 0, nc: 0, thuoc: 0, chuDe: 0, giaoXong: 0, thucTe: 0, tuLuan: 0, thuThach: 0, thang: 0, dung: 0, xongMon: 0 };
   const okT = r => { const k = (r.tries || []).find(x => x.ok); return k ? k.t || 0 : 0; };
@@ -3273,14 +3146,15 @@ function saoCua(att, n) {
     const ckDau = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || !r.de.ck) return; const o = ckDau[r.de.id]; if (!o || (r.de.t || 0) < (o.t || 0)) ckDau[r.de.id] = r.de; });
     st.ckXong = 0; Object.values(ckDau).forEach(x => { ds.push({ s: 30, t: x.t }); st.ckXong++; });
     const tot = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || r.de.ck || !(r.de.diem >= 8)) return; const kk = r.de.id + '|' + dauNgay(r.de.t); if (!tot[kk] || r.de.diem > tot[kk].diem) tot[kk] = r.de; });
-    st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; }); }
+    st.deGioi = 0; Object.values(tot).forEach(x => { ds.push({ s: x.diem >= 10 ? 10 : 5, t: x.t }); st.deGioi++; });
+    // 24/12/2026: đề ôn chương — mỗi câu đúng +1⭐ (mỗi đề, mỗi ngày tính lần đúng nhiều nhất), để làm đề nào cũng có sao
+    const cauDe = {}; Object.entries(att || {}).forEach(([k, r]) => { if (!k.startsWith('de|') || !r.de || r.de.ck) return; const kk = r.de.id + '|' + dauNgay(r.de.t); if (!cauDe[kk] || (r.de.dung || 0) > (cauDe[kk].dung || 0)) cauDe[kk] = r.de; });
+    st.cauDe = 0; Object.values(cauDe).forEach(x => { if (x.dung > 0) { ds.push({ s: x.dung, t: x.t }); st.cauDe += x.dung; } }); }
   // Lồng tiếng: gửi bài +1 ⭐, Má thưởng thêm 1–5 ⭐
   st.longTieng = 0; (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { st.longTieng++; ds.push({ s: 1, t: x.tao || x.luc || 0 }); if (+x.saoMa > 0) ds.push({ s: Math.min(5, +x.saoMa), t: x.chamLuc || x.luc || 0 }); });
   // 17/12/2026: làm đề (đề ôn chương, đề ôn cuối kì) và gửi bài lồng tiếng cũng tính là một ngày học cho chuỗi 🔥
-  Object.entries(att || {}).forEach(([k, r]) => { if (k.startsWith('de|') && r && r.de) { const t = r.de.t || lastT(r); if (t) ngay.add(dauNgay(t)); } });
+  Object.entries(att || {}).forEach(([k, r]) => { if ((k.startsWith('de|') && r && r.de) || k.startsWith('hoc|')) { const t = (r.de && r.de.t) || lastT(r); if (t) ngay.add(dauNgay(t)); } });
   (CLOUD.longTieng || []).filter(x => x.con === idCon(n)).forEach(x => { const t = x.tao || x.luc; if (t) ngay.add(dauNgay(t)); });
-  // 20/12/2026: xem hết video dạng bài cũng tính là ngày học
-  Object.entries(att || {}).forEach(([k, r]) => { if (k.startsWith('vd|') && r && r.tries) r.tries.forEach(x => { if (x.t) ngay.add(dauNgay(x.t)); }); });
   const days = [...ngay].sort((a, b) => a - b); let maxChuoi = 0, run = 0, prev = null;
   days.forEach(d => { if (prev !== null && Math.round((d - prev) / NGAY) === 1) { run++; ds.push({ s: 2, t: d }); } else run = 1; maxChuoi = Math.max(maxChuoi, run); prev = d; });
   let chuoi = 0; const hn = dauNgay(); let d = ngay.has(hn) ? hn : hn - NGAY;
@@ -3496,6 +3370,7 @@ function nhanMa(raw) {
 
 window.__lophoc = { grade, parseNum, checkOpen, strip, biKhoa, anDapSo, validate, inventory, ALLQ, state: () => S, root: () => ROOT, memberStats, memberAtt, gopAtt, gopSo, cloud: () => CLOUD, sao: () => saoCua(S.att, ROOT.current), statsHTML };
 route();
+try { ckGhiTamCu(); } catch (e) {}
 cloudInit();
 // Lúc mở web mà mất mạng thì phần đăng nhập chưa tải được: có mạng lại sẽ tự thử lại, để kết quả của con được gửi bù cho Má.
 function thuKetNoiLai() { if (CLOUD.fb || CLOUD.tt !== 'khong-ket-noi' || !navigator.onLine || CLOUD.dangThu) return; CLOUD.dangThu = true; CLOUD.thuLai = (CLOUD.thuLai || 0) + 1; CLOUD.tt = 'dang-tai'; updateSync(); cloudInit().finally(() => { CLOUD.dangThu = false; }); }

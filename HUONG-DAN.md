@@ -615,3 +615,11 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
   - Có lại phần chống web tự tải lại liên tục.
   - Giữ nguyên mọi thay đổi của bản 1.72 ngày 24/12 và bản sửa lỗi ngày 25/12.
 - Trước mỗi lần đăng bản mới: kiểm tra trên GitHub xem có bản mới hơn bản mình đang sửa không, để không ghi đè việc của cuộc trò chuyện khác.
+
+## Bản 1.79 (26/12/2026, web lophoc-v99) — bài mới cho bé Nhiên
+- Tiếng Việt: 12 bài học vần còn thiếu, theo thứ tự SGK Tiếng Việt 1 tập một (Kết nối tri thức), bài 31 → 79 (be-tv-25 … be-tv-36).
+- Toán 1: 10 bài luyện tập theo SGK (bài 6, 8, 9, 10, 11, 13, 16, 17, 18, 19–20), đặt ngay sau bài học cùng chủ đề (be-toan-41 … be-toan-50).
+- Tiếng Anh: 8 chủ đề mới (đồ dùng học tập, con vật dưới biển, con vật nhỏ, thêm con vật, rau củ, đồ ăn vặt, số 11–20, thể thao) và 2 bài mẫu câu (câu lệnh trong lớp, lời chào – xin lỗi).
+- Tiếng Trung: 10 bài mới (lời chào, con vật trong rừng, vật nuôi, màu sắc 2, rau củ, trường học, thiên nhiên, bàn ăn, hoạt động 2, cảm xúc).
+- Mỗi bài 10 câu, 3 lựa chọn, có hình và giọng đọc như bài cũ. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+- Mã nguồn: parts/them9-…-be5 (Tiếng Việt), -be6 (Toán), -be7 (Tiếng Anh), -be8 (Tiếng Trung).

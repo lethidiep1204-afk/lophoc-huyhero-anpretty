@@ -571,10 +571,31 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.67 — 20/12/2026
 - Video: ưu tiên giọng đọc tự nhiên của Microsoft Edge — Thầy Vẹt đọc giọng HoaiMy, Thầy Khủng Long đọc giọng NamMinh. Trên Chrome (Windows) trang video có nút "🌐 Mở video này bằng Microsoft Edge". Với giọng máy thường, giảm chỉnh cao/trầm để đỡ méo tiếng.
 
-## Bản 1.68 – 1.71 (20/12/2026)
-- Bảng vẽ hình (đo góc, độ dài, kí hiệu, vuông góc, song song, trung điểm, phân giác); máy chấm hình vẽ; bài luyện vẽ hình; video Cô Vẹt (giọng nữ) & Thầy Khủng Long (giọng nam).
+## Bản 1.68 (20/12/2026)
+- Bảng vẽ hình có thêm: 📐 Đo góc, 📏 Hiện độ dài, ∟ Góc vuông, 〃 Cạnh bằng nhau, ⟂ Kẻ vuông góc, ∥ Kẻ song song; bảng vẽ cho Đề ôn Toán 6, 7 và bài luyện hình học.
 
-## Bản 1.72 (24/12/2026)
+## Bản 1.69 (20/12/2026)
+- 🏅 Máy chấm hình vẽ theo tiêu chí (Đề Toán 7: 0,25 đ "Vẽ hình đúng"; Đề 6, 13 và Toán 6: nhận xét). Thêm 📍 Trung điểm, ↗ Phân giác.
+
+## Bản 1.70 (20/12/2026)
+- ✏️ Bài luyện vẽ hình có máy chấm: 6 chương hình học, mỗi chương 3 bài + câu tương tự.
+
+## Bản 1.71 (20/12/2026)
+- 🎬 Video: Cô Vẹt (giọng nữ, xưng "cô") và Thầy Khủng Long (giọng nam, xưng "thầy"); gọi học sinh là "các con".
+- Máy chọn giọng theo giới tính nhân vật; máy chưa có đủ giọng nam và nữ tiếng Việt thì hiện nút mở video bằng Microsoft Edge.
+
+## Bản 1.72 – 1.76 (20/12/2026)
+- 🎬 96 video đồ họa động cho mọi dạng bài Toán 6, 7 (Số và Đại số, Hình học, Thống kê – Xác suất): tranh mở đầu/kết thúc, nền theo nội dung, chữ bay, dấu ✓/✗, vòng tập hợp, trục số, bánh phân số, cân thăng bằng, biểu đồ, hình vẽ tự hiện nét; nhạc nền có nút tắt.
+- Mỗi video: mở màn → kiến thức → ví dụ → bẫy hay nhầm → thử thách (đếm ngược 3 giây) → ghi nhớ.
+- Xem hết video tính là một ngày học; Góc Má có ô "🎬 video đã xem".
+- Dữ liệu video ở `video.js`: video viết thẳng dùng `VM(...)`, video chuyển từ kịch bản bảng đen dùng `chuyen(...)`; thêm hình riêng cho một cảnh bằng `THEM(mã chủ đề, dạng, cảnh, hình)`.
+- Lưu ý khi đăng bản mới: tăng số phiên bản ở `sw.js` và `BAN_WEB` trong `index.html` cho khớp nhau (web chỉ tự tải lại 1 lần mỗi bản, không tự tải lại khi đang xem video).
+
+## Bản 1.77 (21/12/2026)
+- 📘 Đề ôn cuối kì I – Toán 6 – Đề 9 (Chuyên đề Tìm x và Tính biểu thức): 30 câu nhập đáp số, máy tự chấm (15 câu tính biểu thức, 15 câu tìm x; Chương I, II, III). Mã nguồn dễ đọc nằm ở cuối `hoc-lieu.js` (khối mã hoá cuối cùng).
+  - Từ bản 1.78, đề này là **Đề 14** Toán 6 (số 9–13 đã dùng cho các đề MathX).
+
+## Bản 1.72 (24/12/2026 — nhánh thứ hai, trùng số với bản 1.72 ngày 20/12)
 - Sửa sao và ngày học:
   - Nộp đề ôn cuối kì có tự luận là được +30⭐ và tính ngày học ngay (trước đây phải tự chấm xong mới được).
   - Đề ôn chương: mỗi câu đúng +1⭐ (trước đây dưới 8 điểm không có sao).
@@ -584,5 +605,13 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Bé Nhiên: 3 đề ôn cuối học kì 1 Toán 1 và 3 đề Tiếng Việt 1 (10 câu mỗi đề).
 - Đề ôn cuối kì tách sang tệp de-on.js (hoc-lieu.js gần chạm giới hạn 3,8 MB mỗi lần tải lên GitHub). Bản gốc dễ đọc: ma-nguon/de-on-goc.js.
 
-## Bản 1.72 — sửa lỗi (24/12/2026, web lophoc-v93)
+## Bản 1.72 — sửa lỗi (25/12/2026, web lophoc-v93)
 - Sửa lỗi Góc Má không mở được (khung đỏ "Trang gặp lỗi … reading 'map'"): bảng "Chi tiết từng câu" chưa biết loại câu vẽ hình (thêm từ bản 1.70). Nay bảng ghi "Vẽ hình (máy chấm)" và số tiêu chí máy chấm. Học liệu và đề không đổi.
+
+## Bản 1.78 (25/12/2026, web lophoc-v98) — gộp hai nhánh
+- Bản 1.72 ngày 24/12 đã ghi đè phần việc của các bản 1.73–1.77 (ngày 20–21/12). Bản 1.78 gộp lại để có đủ cả hai bên:
+  - 96 video đồ họa động có lại tranh động, nhạc nền và đồng hồ đếm ngược. Góc Má có lại ô "🎬 video đã xem".
+  - Đề "Tìm x và Tính biểu thức" trở lại, nay là Đề 14 Toán 6.
+  - Có lại phần chống web tự tải lại liên tục.
+  - Giữ nguyên mọi thay đổi của bản 1.72 ngày 24/12 và bản sửa lỗi ngày 25/12.
+- Trước mỗi lần đăng bản mới: kiểm tra trên GitHub xem có bản mới hơn bản mình đang sửa không, để không ghi đè việc của cuộc trò chuyện khác.

@@ -594,7 +594,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v92'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
+const BAN_WEB = 'lophoc-v93'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -3286,7 +3286,7 @@ function viewTeacher() {
 
   <h2 style="margin-top:28px">Chi tiết từng câu</h2>
   ${TOPICS.map(t => `<details><summary>${esc(t.ten)} — ${t.cauHoi.length} câu + ${t.cauHoi.filter(q => q.tuongTu).length} câu luyện lại</summary><div class="scroll"><table class="inv stack"><thead><tr><th>Mã</th><th>Mức</th><th>Lí do xếp mức</th><th>Dạng</th><th>Đáp án</th><th>Nguồn</th><th>Trạng thái</th></tr></thead><tbody>
-  ${t.cauHoi.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]).map(q => `<tr><td data-l="Mã"><b>${esc(q.id)}</b></td><td data-l="Mức">${MUC[q.muc]}</td><td data-l="Lí do xếp mức">${esc(q.liDoMuc)}</td><td data-l="Dạng">${{ so: 'Nhập số', chon1: 'Một đáp án', chonNhieu: 'Nhiều đáp án', chu: 'Nhập chữ', mo: 'Câu mở' }[q.loai]}</td><td data-l="Đáp án">${q.loai === 'so' ? esc(String(q.dapAn).replace('.', ',')) + ' ' + esc(q.donVi || '') : q.loai === 'chu' ? esc(q.chapNhan.slice(0, 3).join(' | ')) + (q.chapNhan.length > 3 ? ' …' : '') : q.loai === 'mo' ? 'Theo tiêu chí' : q.phuongAn.map((o, k) => o.dung ? 'ABCDE'[k] : '').join('')}</td><td data-l="Nguồn">Loại ${esc(q.nguon.loai)}${q.nguon.viTri ? '<br><span class="small muted">' + esc(q.nguon.viTri.split(' (')[0]) + '</span>' : ''}</td><td data-l="Trạng thái">${q.kiemTra.dapAn === 'da-kiem-tra' ? '✓ đáp án' : '—'} · ${q.kiemTra.doiChieuNguon === 'da-doi-chieu' ? '✓ nguồn' : '⏳ nguồn'}</td></tr>`).join('')}
+  ${t.cauHoi.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]).map(q => `<tr><td data-l="Mã"><b>${esc(q.id)}</b></td><td data-l="Mức">${MUC[q.muc]}</td><td data-l="Lí do xếp mức">${esc(q.liDoMuc)}</td><td data-l="Dạng">${({ so: 'Nhập số', chon1: 'Một đáp án', chonNhieu: 'Nhiều đáp án', chu: 'Nhập chữ', mo: 'Câu mở', ve: 'Vẽ hình (máy chấm)' }[q.loai] || esc(q.loai))}</td><td data-l="Đáp án">${q.loai === 'so' ? esc(String(q.dapAn).replace('.', ',')) + ' ' + esc(q.donVi || '') : q.loai === 'chu' ? esc(q.chapNhan.slice(0, 3).join(' | ')) + (q.chapNhan.length > 3 ? ' …' : '') : q.loai === 'mo' ? 'Theo tiêu chí' : q.loai === 've' ? 'Máy chấm hình: ' + ((q.veCham && q.veCham.tc) || []).length + ' tiêu chí' : (q.phuongAn || []).map((o, k) => o.dung ? 'ABCDE'[k] : '').join('')}</td><td data-l="Nguồn">Loại ${esc(q.nguon.loai)}${q.nguon.viTri ? '<br><span class="small muted">' + esc(q.nguon.viTri.split(' (')[0]) + '</span>' : ''}</td><td data-l="Trạng thái">${q.kiemTra.dapAn === 'da-kiem-tra' ? '✓ đáp án' : '—'} · ${q.kiemTra.doiChieuNguon === 'da-doi-chieu' ? '✓ nguồn' : '⏳ nguồn'}</td></tr>`).join('')}
   </tbody></table></div></details>`).join('')}
 
   <h2 style="margin-top:28px">Kiểm tra dữ liệu tự động</h2>

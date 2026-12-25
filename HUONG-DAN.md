@@ -583,3 +583,6 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Thêm 10 đề ôn cuối kì I: Toán 7 Đề 14–18 và Toán 6 Đề 9–13 (MathX — "Học toán cơ bản", chép đúng đề, có ghi nguồn).
 - Bé Nhiên: 3 đề ôn cuối học kì 1 Toán 1 và 3 đề Tiếng Việt 1 (10 câu mỗi đề).
 - Đề ôn cuối kì tách sang tệp de-on.js (hoc-lieu.js gần chạm giới hạn 3,8 MB mỗi lần tải lên GitHub). Bản gốc dễ đọc: ma-nguon/de-on-goc.js.
+
+## Bản 1.72 — sửa lỗi (24/12/2026, web lophoc-v93)
+- Sửa lỗi Góc Má không mở được (khung đỏ "Trang gặp lỗi … reading 'map'"): bảng "Chi tiết từng câu" chưa biết loại câu vẽ hình (thêm từ bản 1.70). Nay bảng ghi "Vẽ hình (máy chấm)" và số tiêu chí máy chấm. Học liệu và đề không đổi.

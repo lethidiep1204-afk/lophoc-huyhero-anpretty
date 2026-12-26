@@ -671,7 +671,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v99'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
+const BAN_WEB = 'lophoc-v100'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1223,10 +1223,14 @@ function chonGiong() {
   GIONG.xong = true;
 }
 if ('speechSynthesis' in window) { chonGiong(); try { speechSynthesis.addEventListener('voiceschanged', chonGiong); } catch (e) { speechSynthesis.onvoiceschanged = chonGiong; } }
+// 26/12/2026: âm đứng riêng (“ch”, “b”, “ngh”…) đọc theo cách đọc âm của SGK lớp 1 (chờ, bờ, ngờ kép…), không đánh vần tên chữ cái
+const TEN_AM = { ngh: 'ngờ kép', gh: 'gờ kép', ng: 'ngờ', ch: 'chờ', nh: 'nhờ', th: 'thờ', tr: 'trờ', kh: 'khờ', ph: 'phờ', gi: 'di', qu: 'quờ', b: 'bờ', c: 'cờ', d: 'dờ', 'đ': 'đờ', g: 'gờ', h: 'hờ', k: 'ca', l: 'lờ', m: 'mờ', n: 'nờ', p: 'pờ', q: 'quờ', r: 'rờ', s: 'sờ', t: 'tờ', v: 'vờ', x: 'xờ' };
+const RE_AM = /(^|[\s(“"'‘–+:,])(ngh|gh|ng|ch|nh|th|tr|kh|ph|gi|qu|[bcdđghklmnpqrstvx])(?=$|[\s,.!?)”"'’–+:])/giu;
+const docAm = s => String(s).normalize('NFC').replace(RE_AM, (m, a, b) => a + TEN_AM[b.toLowerCase()]);
 function beNoi(x, khongGs) {
   if (!('speechSynthesis' in window)) { toast('Máy này chưa đọc to được, con nhờ Má đọc giúp nhé.'); return; }
   if (!GIONG.xong) chonGiong();
-  const parts = typeof x === 'string' ? [['vi', x]] : x || [];
+  const parts = (typeof x === 'string' ? [['vi', x]] : x || []).map(p => p[0] === 'en' ? p : [p[0], docAm(p[1])]);
   { const vb = parts.map(p => p[1]).join(' ').trim(); if (!khongGs && parts.some(p => p[0] !== 'en') && gsCo(vb)) {
     try { speechSynthesis.cancel(); } catch (e) {} const lan = ++ttsLan; try { ttsNguon && ttsNguon.stop(); } catch (e) {}
     try { ttsCtx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ttsCtx.state === 'suspended') ttsCtx.resume(); } catch (e) {}
@@ -1363,11 +1367,11 @@ function gsNen(b64, rate) {
 }
 // Danh sách mọi câu bé cần nghe (tiếng Việt)
 function gsDanhSach(loc) { // loc: hàm lọc bài (vd. chỉ Tiếng Việt và Thơ truyện); bỏ trống = mọi bài
-  const ds = new Set(), them = t => { t = String(t || '').trim(); if (t && /\p{L}/u.test(t)) ds.add(t); };
+  const ds = new Set(), them = t => { t = docAm(String(t || '')).trim(); if (t && /\p{L}/u.test(t)) ds.add(t); };
   BE.filter(t => !loc || loc(t)).forEach(t => {
     if (t.doc) { t.doc.forEach(them); them(t.doc.join('. ')); }
     if (laAnhBe(t) || laTrungBe(t)) return; // bài Tiếng Anh, Tiếng Trung: danh sách riêng
-    t.cau.forEach(q => { const x = q.noi || q.de; if (typeof x === 'string' || x.some(p => p[0] !== 'en')) them(beTextNoi(q)); (q.goiY || []).forEach(g => them('Chưa đúng rồi. ' + g)); them(q.giai); q.lc.forEach(o => { if (beCoChu(o)) { const g = beGhep(o); if (typeof g === 'string') them(g); } }); });
+    t.cau.forEach(q => { const x = q.noi || q.de; if (typeof x === 'string' || x.some(p => p[0] !== 'en')) them(beTextNoi(q)); (q.goiY || []).forEach(g => them('Chưa đúng rồi. ' + g)); them(q.giai); q.lc.forEach(o => { if (beCoChu(o)) { const g = beGhep(o, true); if (typeof g === 'string') them(g); } }); });
   });
   KHEN.forEach(x => them(x.replace(/[^\p{L}\p{N}\s,!.]/gu, '')));
   ['Không sao đâu con. Mình xem đáp án nhé.', 'Hoan hô! Con học xong bài rồi.', 'Chào con! Mình cùng học thật vui nhé.', 'Chào con! Hôm nay mình cùng học thật vui nhé.', 'Chào con! Đây là giọng mới nè.'].forEach(them);
@@ -1426,7 +1430,7 @@ document.addEventListener('click', async e => {
 });
 // Văn bản máy sẽ đọc cho một câu hỏi (giống nút 🔊 Nghe)
 const beCoChu = o => /\s/.test(String(o).trim()) && !/^\[/.test(String(o)) && /\p{L}/u.test(String(o));
-const beGhep = o => { const t = String(o).replace(/[^\p{L}\p{N}\s,!.?'’]/gu, ' ').replace(/\s+/g, ' ').trim(); return /^[A-Za-z0-9\s,!.?'’]+$/.test(t) ? [['en', t]] : t; };
+const beGhep = (o, vi) => { const t = String(o).replace(/[^\p{L}\p{N}\s,!.?'’]/gu, ' ').replace(/\s+/g, ' ').trim(); return !vi && /^[A-Za-z0-9\s,!.?'’]+$/.test(t) ? [['en', t]] : t; }; // 26/12/2026: bài Tiếng Việt, Toán (vi = true) luôn đọc giọng Việt — trước đây ô “ch”, “ba”, “an” bị đọc giọng Anh
 const beTextNoi = q => { const x = q.noi || q.de; return typeof x === 'string' ? x : x.map(p => p[1]).join(' '); };
 // ===== Bài Tiếng Anh của bé: giọng đọc chỉ dùng tiếng Anh (chữ trên màn hình: tiếng Anh + nghĩa Việt nhỏ) =====
 const laAnhBe = t => !!t && t.mon === 'anh';
@@ -1554,7 +1558,7 @@ function beFbEn(t, q, b, hien, daDung, thu, sai, kh) {
 }
 function beChuanBi(t) {
   if (laAnhBe(t) || laTrungBe(t)) return; // bài Tiếng Anh chỉ dùng giọng tiếng Anh có sẵn trên máy // chuẩn bị trước giọng đọc: câu đang làm, câu kế tiếp, bài thơ/truyện
-  if (V.be && GS.ds) { const q = t.cau[V.be.i]; [beTextNoi(q), q.giai, ...(q.goiY || []).map(g => 'Chưa đúng rồi. ' + g), ...q.lc.filter(beCoChu).map(beGhep).filter(g => typeof g === 'string'), t.doc && t.doc.join('. '), ...(t.doc || [])].filter(Boolean).forEach(x => { if (gsCo(x)) gsLay(String(x).trim()).catch(() => {}); }); }
+  if (V.be && GS.ds) { const q = t.cau[V.be.i]; [beTextNoi(q), q.giai, ...(q.goiY || []).map(g => 'Chưa đúng rồi. ' + g), ...q.lc.filter(beCoChu).map(o => beGhep(o, !laAnhBe(t))).filter(g => typeof g === 'string').map(docAm), t.doc && t.doc.join('. '), ...(t.doc || [])].filter(Boolean).map(docAm).forEach(x => { if (gsCo(x)) gsLay(String(x).trim()).catch(() => {}); }); }
   if (!dungGemini() || !V.be) return; const i = V.be.i;
   ttsChuanBi([beTextNoi(t.cau[i]), t.cau[i].goiY && t.cau[i].goiY[0] && 'Chưa đúng rồi. ' + t.cau[i].goiY[0], t.doc && t.doc.join('. '), t.cau[i + 1] && beTextNoi(t.cau[i + 1])]);
 }
@@ -1582,7 +1586,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-be-gemvi]')) { CAI_GIONG.gemVi = !CAI_GIONG.gemVi; luuGiong(); viewBe(); const d = $('#beGiong'); if (d) d.open = true; beNoi(CAI_GIONG.gemVi ? 'Chào con! Từ giờ cô đọc tiếng Việt bằng giọng mới nhé.' : 'Chào con! Cô dùng lại giọng có sẵn trên máy nhé.'); return; }
   if (!V.be || !BT[V.be.tid] || !location.hash.startsWith('#be-')) return;
   const t = BT[V.be.tid], b = V.be, q = t.cau[b.i];
-  const nl = e.target.closest('[data-be-nghe-lc]'); if (nl) return laTrungBe(t) ? noiTrung(zhHan(q.lc[+nl.dataset.beNgheLc])) : beNoi(beGhep(q.lc[+nl.dataset.beNgheLc]));
+  const nl = e.target.closest('[data-be-nghe-lc]'); if (nl) return laTrungBe(t) ? noiTrung(zhHan(q.lc[+nl.dataset.beNgheLc])) : beNoi(beGhep(q.lc[+nl.dataset.beNgheLc], !laAnhBe(t)));
   const lc = e.target.closest('[data-be-lc]'); if (lc) return beChon(+lc.dataset.beLc);
   const go = e.target.closest('[data-be-go]'); if (go) { Object.assign(b, { i: +go.dataset.beGo, sai: 0, hien: null, lan: null, kh: null }); return viewBeBai(t); }
   const dg = e.target.closest('[data-be-dong]'); if (dg) return beNoi(t.doc[+dg.dataset.beDong]);

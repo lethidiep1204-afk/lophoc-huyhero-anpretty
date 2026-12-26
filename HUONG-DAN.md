@@ -623,3 +623,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Tiếng Trung: 10 bài mới (lời chào, con vật trong rừng, vật nuôi, màu sắc 2, rau củ, trường học, thiên nhiên, bàn ăn, hoạt động 2, cảm xúc).
 - Mỗi bài 10 câu, 3 lựa chọn, có hình và giọng đọc như bài cũ. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
 - Mã nguồn: parts/them9-…-be5 (Tiếng Việt), -be6 (Toán), -be7 (Tiếng Anh), -be8 (Tiếng Trung).
+
+## Bản 1.80 (26/12/2026, web lophoc-v100) — sửa cách đọc âm cho bé
+- Âm đứng riêng đọc theo cách đọc âm của SGK lớp 1: ch → "chờ", nh → "nhờ", b → "bờ", k → "ca", gh → "gờ kép", ngh → "ngờ kép", gi → "di", qu → "quờ"… (trước đây máy đánh vần tên chữ cái, vd. "ch" thành "xê hát").
+- Ô đáp án ở bài Tiếng Việt, Toán luôn đọc giọng Việt (trước đây ô chỉ có chữ không dấu như "a, o, u" bị đọc giọng Anh).
+- Câu đã thu sẵn giọng Leda có âm đứng riêng: Má vào Góc Má → "Giọng đọc thu sẵn cho bé" bấm thu tiếp để thu lại các câu này.

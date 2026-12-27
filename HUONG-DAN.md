@@ -628,3 +628,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Âm đứng riêng đọc theo cách đọc âm của SGK lớp 1: ch → "chờ", nh → "nhờ", b → "bờ", k → "ca", gh → "gờ kép", ngh → "ngờ kép", gi → "di", qu → "quờ"… (trước đây máy đánh vần tên chữ cái, vd. "ch" thành "xê hát").
 - Ô đáp án ở bài Tiếng Việt, Toán luôn đọc giọng Việt (trước đây ô chỉ có chữ không dấu như "a, o, u" bị đọc giọng Anh).
 - Câu đã thu sẵn giọng Leda có âm đứng riêng: Má vào Góc Má → "Giọng đọc thu sẵn cho bé" bấm thu tiếp để thu lại các câu này.
+
+## Bản 1.81 (27/12/2026, web lophoc-v101) — thêm đề luyện Tiếng Anh
+- Bé Nhiên: 3 đề ôn Tiếng Anh 1 (be-de-anh-1 … 3), mỗi đề 10 câu, mục "Đề ôn cuối học kì 1" trong môn Tiếng Anh của bé — từ vựng Unit 1–8 và mẫu câu đã học.
+- Tiếng Anh 6: Đề 6, 7, 8; Tiếng Anh 7: Đề 7, 8, 9 — đề rèn thêm Unit 1–6, 40 câu, cùng cấu trúc các đề đã có (phần viết lại câu con tự chấm).
+- Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt. Hai khối dữ liệu mới nối vào cuối hoc-lieu.js và de-on.js (mã nguồn chưa mã hóa: be-de-anh.js, ck-anh-67-dot3.js).

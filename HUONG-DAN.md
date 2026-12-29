@@ -657,3 +657,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.86 (30/12/2026, web lophoc-v106) — thay Toán 7 Đề 9 bằng đề tự soạn
 - Gỡ đề của Trường THCS & THPT Lê Quý Đôn, thay bằng đề tự biên soạn cùng thang điểm. Mã đề mới: ck-7toan-9m.
 - Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+
+## Bản 1.87 (30/12/2026, web lophoc-v107) — thay Toán 7 Đề 10 bằng đề tự soạn
+- Đề 10 cũ phỏng quá sát đề của Trường THCS & THPT Lê Quý Đôn; thay bằng đề tự biên soạn cùng thang điểm. Mã đề mới: ck-7toan-10m.
+- Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.

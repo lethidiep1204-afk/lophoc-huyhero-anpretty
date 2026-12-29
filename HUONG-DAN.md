@@ -644,3 +644,8 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Chương IX (Quan hệ giữa các yếu tố trong tam giác) và Chương X (Một số hình khối trong thực tiễn): mỗi chương thêm 18 câu, câu nào cũng có câu tương tự — 10 bài tính có hình (H7QH, H7HK), 5 bài từng bước (C7QH chứng minh, C7HK bài thực tế), 3 bài vẽ hình máy chấm (V7QH-04…06, V7HK-01…03). Bài cũ giữ nguyên.
 - 3 đề Chuyên đề Hình học học kì II, nằm ở mục mới "📗 Đề ôn học kì II" (đề có `ki: 2`, id ck-7toan-hk2-1…3). Khi đánh số đề cuối kì I tiếp theo, bỏ qua các đề có `ki: 2`.
 - Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+
+## Bản 1.84 (30/12/2026, web lophoc-v104) — thay 10 đề tham khảo bằng đề tự soạn
+- Toán 6 Đề 9–13 và Toán 7 Đề 14–18: gỡ đề chép từ tài liệu MathX, thay bằng đề tự biên soạn cùng cấu trúc (90 phút, 10 điểm). Mã đề mới: ck-6toan-9m … 13m, ck-7toan-14m … 18m.
+- Kết quả và sao các con đã có ở 10 đề cũ vẫn giữ trong sổ; các đề khác không đổi.
+- Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.

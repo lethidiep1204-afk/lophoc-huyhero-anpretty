@@ -649,3 +649,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Toán 6 Đề 9–13 và Toán 7 Đề 14–18: gỡ đề chép từ tài liệu MathX, thay bằng đề tự biên soạn cùng cấu trúc (90 phút, 10 điểm). Mã đề mới: ck-6toan-9m … 13m, ck-7toan-14m … 18m.
 - Kết quả và sao các con đã có ở 10 đề cũ vẫn giữ trong sổ; các đề khác không đổi.
 - Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+
+## Bản 1.85 (30/12/2026, web lophoc-v105) — thay 4 đề của các trường bằng đề tự soạn
+- Toán 6 Đề 8; Toán 7 Đề 11, 12 và Đề 13 (nâng cao, 120 phút): gỡ đề chép qua TOANMATH, thay bằng đề tự biên soạn cùng cấu trúc. Mã đề mới: ck-6toan-8m, ck-7toan-11m, 12m, 13m.
+- Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.

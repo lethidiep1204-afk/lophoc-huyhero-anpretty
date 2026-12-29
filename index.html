@@ -630,7 +630,7 @@ setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
 <script src="hoc-lieu.js?v=120d4d91"></script>
-<script src="de-on.js?v=ae9f224b"></script>
+<script src="de-on.js?v=8ec41eb4"></script>
 <script src="video.js?v=b221c950"></script>
 <script>
 {
@@ -672,7 +672,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v104'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
+const BAN_WEB = 'lophoc-v105'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;

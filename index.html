@@ -592,6 +592,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 .lt-rec{position:absolute;top:10px;right:12px;background:#d32f2f;color:#fff;border-radius:99px;padding:4px 10px;font-weight:700;font-size:13px;animation:lt-noi .6s infinite alternate}
 .lt-loi li{margin:8px 0}.lt-loi .en{font-weight:700}
 .lt-ma{display:flex;flex-direction:column;gap:10px}.lt-ma-dong{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.cm-gt{margin:6px 0;padding:8px 12px;border-left:4px solid #2f6fd6;background:rgba(47,111,214,.07);border-radius:8px}.cm-buoc{margin:0;padding-left:26px}.cm-buoc li{margin:0 0 10px;padding:8px 10px;line-height:1.9;border-radius:10px;border:1px solid transparent}.cm-buoc li.cm-ok{background:rgba(43,138,62,.09);border-color:rgba(43,138,62,.35)}.cm-buoc li.cm-bad{background:rgba(214,51,108,.08);border-color:rgba(214,51,108,.45)}.cm-sel{font:inherit;max-width:100%;padding:6px 8px;border-radius:8px;border:1.5px solid #2f6fd6;background:#fff;color:#1f2a44}
 .yeu-cau{margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#fff6d6;border-left:5px solid #f2b705;color:#4a3b00;font-size:15px;line-height:1.55}.yeu-cau .en-yc{display:inline-block;margin-top:4px;color:#1d3f73}.yeu-cau .dich{font-size:14px;color:#6b5a1a}
 .be-yc{margin:-4px 0 10px;font-size:18px;color:var(--ink-2,#555)}
 .be-vi{display:block;font-size:15px;font-weight:400;color:var(--ink-2,#666);margin:-6px 0 8px}.be-fb .be-vi,.be-yc .be-vi{display:inline;margin:0}
@@ -628,8 +629,8 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=49aa3061"></script>
-<script src="de-on.js?v=a1ac760e"></script>
+<script src="hoc-lieu.js?v=5a295ea2"></script>
+<script src="de-on.js?v=7971de28"></script>
 <script src="video.js?v=b221c950"></script>
 <script>
 {
@@ -671,7 +672,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v101'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
+const BAN_WEB = 'lophoc-v102'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -991,6 +992,12 @@ function grade(q, ans) {
     const kq = veChamTC(h, q.veCham), dat = kq.filter(x => x.ok).length; if (dat === kq.length) return { dung: true, veKq: kq };
     return { dung: false, veKq: kq, loi: { nhan: 'Hình chưa đạt ' + (kq.length - dat) + ' tiêu chí', phanHoi: 'Máy chấm: đạt <b>' + dat + '/' + kq.length + '</b> tiêu chí.<ul class="ve-tc">' + kq.map(x => `<li>${x.ok ? '✅' : '❌'} ${esc(x.ten)}${x.ghi ? ` <span class="small muted">(${esc(x.ghi)})</span>` : ''}</li>`).join('') + '</ul>Con sửa các tiêu chí ❌ ngay trên bảng rồi bấm Nộp lại.' } };
   }
+  if (q.loai === 'cm') { // 29/12/2026: chứng minh điền từng bước
+    const a = Array.isArray(ans) ? ans.map(Number) : [], b = q.buocCM, trong = b.map((x, i) => a[i] >= 0 ? 0 : i + 1).filter(Boolean);
+    if (trong.length) return { hopLe: false, msg: trong.length === b.length ? 'Con chọn cụm từ thích hợp cho từng bước rồi bấm Kiểm tra nhé.' : 'Con còn bỏ trống bước ' + trong.join(', ') + '.' };
+    const sai = b.map((x, i) => a[i] === x.d ? -1 : i).filter(i => i >= 0); if (!sai.length) return { dung: true };
+    return { dung: false, cmSai: sai, loi: { nhan: 'Sai ' + sai.length + '/' + b.length + ' bước', phanHoi: 'Các bước còn lại đã đúng. Con xem lại:<ul>' + sai.map(i => '<li><b>Bước ' + (i + 1) + ':</b> ' + b[i].g + '</li>').join('') + '</ul>' } };
+  }
   if (q.loai === 'chu') {
     const N = q.boDau ? normVN : norm, n = N(ans);
     if (!n) return { hopLe: false, msg: 'Em hãy viết câu trả lời vào ô.' };
@@ -1022,6 +1029,7 @@ function ansText(q, a) {
   if (a == null) return '';
   if (q.loai === 'be') return q.lc && q.lc[+a] != null ? String(q.lc[+a]).replace(/^\[(\w+)\]$/, (m, h) => ({ tron: 'hình tròn', vuong: 'hình vuông', tamgiac: 'hình tam giác', chunhat: 'hình chữ nhật', lapphuong: 'khối lập phương', hopcn: 'khối hộp chữ nhật' })[h] || h) : '';
   if (q.loai === 've') return 'hình vẽ' + (q.veCham && Array.isArray(a) ? ' (đạt ' + veChamTC(a, q.veCham).filter(x => x.ok).length + '/' + q.veCham.tc.length + ' tiêu chí)' : '');
+  if (q.loai === 'cm') return Array.isArray(a) ? 'đúng ' + q.buocCM.filter((b, i) => +a[i] === b.d).length + '/' + q.buocCM.length + ' bước' : '';
   if (q.loai === 'chon1') return q.phuongAn[+a] ? strip(q.phuongAn[+a].t) : '';
   if (q.loai === 'chonNhieu') return (a || []).map(i => strip(q.phuongAn[i]?.t)).join('; ');
   if (q.loai === 'mo') return (a.main || '').slice(0, 160) + ((a.main || '').length > 160 ? '…' : '');
@@ -2020,7 +2028,7 @@ app.addEventListener('click', e => {
 });
 
 /* ---------- hiển thị một câu ---------- */
-function curList(t) { const f = S.loc[t.id] || 'all'; return t.cauHoi.map((q, i) => ({ q, i })).filter(x => f === 'all' || (f === 'cu' ? x.q.muc !== 'thang' && !x.q.dot : f === 'moi' ? !!x.q.dot : x.q.muc === f)); }
+function curList(t) { const f = S.loc[t.id] || 'all'; return t.cauHoi.map((q, i) => ({ q, i })).filter(x => f === 'all' || (f === 'cu' ? x.q.muc !== 'thang' && !x.q.dot : f === 'moi' ? !!x.q.dot : f === 'cm' ? x.q.loai === 'cm' : x.q.muc === f)); }
 function renderQ(t, i, tt) {
   const goc = t.cauHoi[i] || t.cauHoi[0]; i = t.cauHoi.indexOf(goc);
   const q = tt && goc.tuongTu ? goc.tuongTu : goc; tt = q !== goc;
@@ -2037,7 +2045,7 @@ function renderQ(t, i, tt) {
   const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
   const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
-  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['cu', '📘 Bài cũ']] : [], t.cauHoi.some(x => x.dot) ? [['moi', '✨ Bài mới']] : [], [['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']], t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['cu', '📘 Bài cũ']] : [], t.cauHoi.some(x => x.dot) ? [['moi', '✨ Bài mới']] : [], t.cauHoi.some(x => x.loai === 'cm') ? [['cm', '🧩 Chứng minh']] : [], [['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']], t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
   <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}${x.muc === 'thang' && biKhoa(t, x) ? ', đang khoá' : ''}">${x.muc === 'thang' && biKhoa(t, x) ? '🔒' : k + 1}</button>`).join('')}</div>
   <article class="q${tt ? ' tt' : ''}" id="qcard" aria-labelledby="qn">
     <div class="qh"><span class="n" id="qn">${tt ? 'Câu luyện lại' : `Câu ${f === 'all' ? i + 1 : posInList + 1}/${f === 'all' ? t.cauHoi.length : list.length}`}</span>
@@ -2094,6 +2102,7 @@ function yeuCau(q, t) {
   if (q.loai === 'chon1') trong ? them('🔘 Bấm chọn <b>1</b> đáp án để điền vào chỗ trống.', 'Choose <b>one</b> answer to fill in the blank.') : them('🔘 Bấm chọn <b>1</b> đáp án đúng nhất, rồi bấm <b>Kiểm tra</b>.', 'Choose the <b>one</b> best answer, then press <b>Kiểm tra</b> (Check).');
   if (q.loai === 'chonNhieu') them('☑️ Chọn <b>TẤT CẢ</b> đáp án đúng (có thể nhiều hơn 1), rồi bấm <b>Kiểm tra</b>.', 'Choose <b>ALL</b> the correct answers (there may be more than one), then press <b>Kiểm tra</b> (Check).');
   if (q.loai === 've') them('✏️ <b>Vẽ hình</b> trên bảng bên dưới, đặt đúng tên các điểm như đề, rồi bấm <b>Kiểm tra</b> — máy chấm theo từng tiêu chí.');
+  if (q.loai === 'cm') them('🧩 <b>Hoàn thành bài chứng minh</b>: ở mỗi bước, con chọn cụm từ thích hợp cho chỗ trống, rồi bấm <b>Kiểm tra</b>. Làm đúng rồi, con chép lại cả bài vào vở để nhớ cách trình bày.');
   if (q.loai === 'so') { let x = '🔢 Chỉ nhập <b>số</b>'; x += q.donVi ? `, không gõ đơn vị (${esc(q.donVi)} đã có sẵn).` : ', không ghi đơn vị.';
     if (q.canPhanSo) x += ' Viết dạng <b>phân số</b>, ví dụ 2/3.'; else if (q.choPhanSo) x += ' Có thể viết phân số (ví dụ −1/4) hoặc số thập phân (−0,25).'; else if (!Number.isInteger(+q.dapAn)) x += ' Số thập phân dùng dấu phẩy, ví dụ 10,8.'; them(x, 'Type a <b>number</b> only.'); }
   if (q.loai === 'chu') { const a = (q.chapNhan || [])[0] || '', n = soTu(a), goiY = trong && /_{3,}\s*\(([^)]+)\)/.test(q.de || '');
@@ -2116,12 +2125,14 @@ function inputHTML(q, d) {
   if (q.loai === 'chon1') return `<div class="opts" role="radiogroup">${q.phuongAn.map((o, k) => `<label class="opt" data-k="${k}"><input type="radio" name="opt" value="${k}" ${String(d) === String(k) ? 'checked' : ''}><span class="k">${'ABCDE'[k]}.</span><span>${o.t}<span class="why"></span></span></label>`).join('')}</div>`;
   if (q.loai === 'chonNhieu') return `<div class="opts">${q.phuongAn.map((o, k) => `<label class="opt" data-k="${k}"><input type="checkbox" name="opt" value="${k}" ${(d || []).map(String).includes(String(k)) ? 'checked' : ''}><span class="k">${'ABCDE'[k]}.</span><span>${o.t}<span class="why"></span></span></label>`).join('')}</div>`;
   if (q.loai === 've') { if (!VE_LT[q.id] && Array.isArray(d) && d.length) VE_LT[q.id] = JSON.parse(JSON.stringify(d)); return veChamGoi(q) + veBangHTML(q.id, VE_LT[q.id] || [], false, 'lt'); }
+  if (q.loai === 'cm') return `<ol class="cm-buoc">${q.buocCM.map((b, i) => { const v = Array.isArray(d) && d[i] >= 0 ? +d[i] : -1; return `<li data-b="${i}">${b.t.replace('___', () => `<select class="cm-sel" aria-label="Chỗ trống bước ${i + 1}"><option value="">… chọn …</option>${b.lc.map((o, k) => `<option value="${k}"${v === k ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`)}</li>`; }).join('')}</ol>`;
   if (q.loai === 'chu') return `<label class="f" for="inp">Câu trả lời của em</label><textarea id="inp" rows="2" spellcheck="false" style="min-height:56px">${esc(d)}</textarea>`;
   if (q.loai === 'mo') return `<label class="f" for="inp">Bài viết của em</label><textarea id="inp" rows="7">${esc(d.main || '')}</textarea><div class="wc" id="wc">${countWords(d.main || '')} từ</div>${q.oPhu ? `<label class="f" for="inp2" style="margin-top:10px">${esc(q.oPhu.nhan)}</label><textarea id="inp2" rows="2" style="min-height:64px" placeholder="${esc(q.oPhu.goiY || '')}">${esc(d.phu || '')}</textarea>` : ''}`;
   return '';
 }
 function readAns(q) {
   if (q.loai === 've') return (VE_LT[q.id] || []).filter(n => n[0] !== 'p');
+  if (q.loai === 'cm') return $$('.cm-sel').map(x => x.value === '' ? -1 : +x.value);
   if (q.loai === 'chon1') return $('input[name=opt]:checked')?.value ?? '';
   if (q.loai === 'chonNhieu') return $$('input[name=opt]:checked').map(x => +x.value);
   if (q.loai === 'mo') return { main: $('#inp')?.value || '', phu: $('#inp2')?.value || '' };
@@ -2153,6 +2164,7 @@ function srcHTML(q, lesson) {
 function showFb(q, a, g, restoring) {
   const fb = $('#fb'); if (!fb) return;
   $$('.opt').forEach(o => { o.classList.remove('sel-bad', 'sel-ok'); $('.why', o).textContent = ''; });
+  $$('.cm-buoc li').forEach((li, i) => { li.classList.remove('cm-ok', 'cm-bad'); if (g.hopLe !== false) li.classList.add(!g.dung && (g.cmSai || []).includes(i) ? 'cm-bad' : 'cm-ok'); });
   if (g.hopLe === false) { fb.innerHTML = `<div class="fb warn"><div class="h"><span class="ico">!</span>Chưa có câu trả lời</div><p>${esc(g.msg || '')}</p></div>`; return; }
   const r = S.att[q.id] || { tries: [] };
   if (g.dung) {
@@ -2221,7 +2233,7 @@ app.addEventListener('click', e => {
       if (V.tutorOpen) renderTutor();
       break;
     }
-    case 'fix': { const inp = $('#inp') || $('input[name=opt]'); inp?.focus(); $('#qcard').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#checkBtn').textContent = 'Nộp lại'; toast('Em sửa ngay trong ô trả lời rồi bấm “Nộp lại”.'); break; }
+    case 'fix': { const inp = $('#inp') || $('.cm-bad .cm-sel') || $('.cm-sel') || $('input[name=opt]'); inp?.focus(); $('#qcard').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#checkBtn').textContent = 'Nộp lại'; toast('Em sửa ngay trong ô trả lời rồi bấm “Nộp lại”.'); break; }
     case 'hint': { const r = att(q.id); if (r.goiY < (q.goiY || []).length) { r.goiY++; save(); } else toast('Em đã xem hết gợi ý. Thử “Giảng lại cho em” hoặc “Hỏi gia sư”.'); $('#hints').innerHTML = hintsHTML(q); break; }
     case 'src': { const s = $('#src'); s.hidden = !s.hidden; b.setAttribute('aria-expanded', String(!s.hidden)); break; }
     case 'reteach': { $('#reBox').innerHTML = `<div class="box"><h4>🔁 Cô giảng lại theo cách khác</h4><p>${q.giangLai || ''}</p></div>`; break; }
@@ -2246,6 +2258,7 @@ app.addEventListener('click', e => {
 app.addEventListener('input', e => {
   const q = V.q; if (!q) return;
   if (e.target.matches('[data-rub]')) { const r = att(q.id); (r.tuCham ??= [])[+e.target.dataset.rub] = e.target.checked; save(); return; }
+  if (e.target.matches('.cm-sel')) e.target.closest('li').classList.remove('cm-ok', 'cm-bad');
   if (e.target.closest('.ans')) { S.draft[q.id] = readAns(q); saveSoon(); if (q.loai === 'mo' && $('#wc')) $('#wc').textContent = countWords($('#inp').value) + ' từ'; }
 });
 app.addEventListener('change', e => { if (e.target.name === 'opt' && V.q) { S.draft[V.q.id] = readAns(V.q); saveSoon(); } });
@@ -3106,6 +3119,7 @@ function validate() {
     if (q.loai === 'chu' && !(q.chapNhan || []).length) out.push(p + ': thiếu "chapNhan"');
     if (q.loai === 'mo' && !(q.tieuChi || []).length) out.push(p + ': câu mở cần "tieuChi"');
     if (q.loai === 've' && !(q.veCham && (q.veCham.tc || []).length)) out.push(p + ': câu vẽ hình cần "veCham.tc"');
+    if (q.loai === 'cm' && !(q.buocCM || []).every(b => b.t.includes('___') && b.lc[b.d])) out.push(p + ': câu chứng minh có bước thiếu chỗ trống hoặc đáp án');
     if (q.loai !== 'mo' && !q.loiGiai) out.push(p + ': thiếu "loiGiai"');
     if (!(q.goiY || []).length) out.push(p + ': nên có ít nhất 1 gợi ý');
     if (q.nguon && ['A', 'B'].includes(q.nguon.loai) && !(q.nguon.tenTaiLieu && q.nguon.viTri)) out.push(p + ': bài loại A/B phải có tenTaiLieu và viTri');
@@ -3452,7 +3466,7 @@ function viewTeacher() {
 
   <h2 style="margin-top:28px">Chi tiết từng câu</h2>
   ${TOPICS.map(t => `<details><summary>${esc(t.ten)} — ${t.cauHoi.length} câu + ${t.cauHoi.filter(q => q.tuongTu).length} câu luyện lại</summary><div class="scroll"><table class="inv stack"><thead><tr><th>Mã</th><th>Mức</th><th>Lí do xếp mức</th><th>Dạng</th><th>Đáp án</th><th>Nguồn</th><th>Trạng thái</th></tr></thead><tbody>
-  ${t.cauHoi.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]).map(q => `<tr><td data-l="Mã"><b>${esc(q.id)}</b></td><td data-l="Mức">${MUC[q.muc]}</td><td data-l="Lí do xếp mức">${esc(q.liDoMuc)}</td><td data-l="Dạng">${({ so: 'Nhập số', chon1: 'Một đáp án', chonNhieu: 'Nhiều đáp án', chu: 'Nhập chữ', mo: 'Câu mở', ve: 'Vẽ hình (máy chấm)' }[q.loai] || esc(q.loai))}</td><td data-l="Đáp án">${q.loai === 'so' ? esc(String(q.dapAn).replace('.', ',')) + ' ' + esc(q.donVi || '') : q.loai === 'chu' ? esc(q.chapNhan.slice(0, 3).join(' | ')) + (q.chapNhan.length > 3 ? ' …' : '') : q.loai === 'mo' ? 'Theo tiêu chí' : q.loai === 've' ? 'Máy chấm hình: ' + ((q.veCham && q.veCham.tc) || []).length + ' tiêu chí' : (q.phuongAn || []).map((o, k) => o.dung ? 'ABCDE'[k] : '').join('')}</td><td data-l="Nguồn">Loại ${esc(q.nguon.loai)}${q.nguon.viTri ? '<br><span class="small muted">' + esc(q.nguon.viTri.split(' (')[0]) + '</span>' : ''}</td><td data-l="Trạng thái">${q.kiemTra.dapAn === 'da-kiem-tra' ? '✓ đáp án' : '—'} · ${q.kiemTra.doiChieuNguon === 'da-doi-chieu' ? '✓ nguồn' : '⏳ nguồn'}</td></tr>`).join('')}
+  ${t.cauHoi.flatMap(q => q.tuongTu ? [q, q.tuongTu] : [q]).map(q => `<tr><td data-l="Mã"><b>${esc(q.id)}</b></td><td data-l="Mức">${MUC[q.muc]}</td><td data-l="Lí do xếp mức">${esc(q.liDoMuc)}</td><td data-l="Dạng">${({ so: 'Nhập số', chon1: 'Một đáp án', chonNhieu: 'Nhiều đáp án', chu: 'Nhập chữ', mo: 'Câu mở', ve: 'Vẽ hình (máy chấm)', cm: 'Chứng minh từng bước' }[q.loai] || esc(q.loai))}</td><td data-l="Đáp án">${q.loai === 'so' ? esc(String(q.dapAn).replace('.', ',')) + ' ' + esc(q.donVi || '') : q.loai === 'chu' ? esc(q.chapNhan.slice(0, 3).join(' | ')) + (q.chapNhan.length > 3 ? ' …' : '') : q.loai === 'mo' ? 'Theo tiêu chí' : q.loai === 'cm' ? esc(q.buocCM.map((b, i) => (i + 1) + '. ' + b.lc[b.d]).join(' | ')) : q.loai === 've' ? 'Máy chấm hình: ' + ((q.veCham && q.veCham.tc) || []).length + ' tiêu chí' : (q.phuongAn || []).map((o, k) => o.dung ? 'ABCDE'[k] : '').join('')}</td><td data-l="Nguồn">Loại ${esc(q.nguon.loai)}${q.nguon.viTri ? '<br><span class="small muted">' + esc(q.nguon.viTri.split(' (')[0]) + '</span>' : ''}</td><td data-l="Trạng thái">${q.kiemTra.dapAn === 'da-kiem-tra' ? '✓ đáp án' : '—'} · ${q.kiemTra.doiChieuNguon === 'da-doi-chieu' ? '✓ nguồn' : '⏳ nguồn'}</td></tr>`).join('')}
   </tbody></table></div></details>`).join('')}
 
   <h2 style="margin-top:28px">Kiểm tra dữ liệu tự động</h2>

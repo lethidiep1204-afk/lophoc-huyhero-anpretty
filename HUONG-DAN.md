@@ -633,3 +633,9 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 - Bé Nhiên: 3 đề ôn Tiếng Anh 1 (be-de-anh-1 … 3), mỗi đề 10 câu, mục "Đề ôn cuối học kì 1" trong môn Tiếng Anh của bé — từ vựng Unit 1–8 và mẫu câu đã học.
 - Tiếng Anh 6: Đề 6, 7, 8; Tiếng Anh 7: Đề 7, 8, 9 — đề rèn thêm Unit 1–6, 40 câu, cùng cấu trúc các đề đã có (phần viết lại câu con tự chấm).
 - Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt. Hai khối dữ liệu mới nối vào cuối hoc-lieu.js và de-on.js (mã nguồn chưa mã hóa: be-de-anh.js, ck-anh-67-dot3.js).
+
+## Bản 1.82 (29/12/2026, web lophoc-v102) — thêm Hình học 7
+- Chương III (Góc và đường thẳng song song) và Chương IV (Tam giác bằng nhau): mỗi chương thêm 18 câu, câu nào cũng có câu tương tự — 10 bài tính có hình vẽ đúng tỉ lệ (H7GS, H7TG), 5 bài chứng minh điền từng bước (C7GS, C7TG), 3 bài vẽ hình máy chấm (V7GS-04…06, V7TG-04…06). Bài cũ giữ nguyên.
+- Dạng câu mới `cm`: `buocCM: [{ t: 'câu có ___', lc: [lựa chọn], d: chỉ số đúng, g: gợi ý khi sai }]`. Nút lọc "🧩 Chứng minh" trong phần Luyện tập.
+- 3 đề Chuyên đề Hình học (Toán 7, Đề 19–21): 60 phút, 10 điểm.
+- Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt. Dữ liệu là khối mã hoá cuối cùng của hoc-lieu.js và de-on.js.

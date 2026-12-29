@@ -653,3 +653,7 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.85 (30/12/2026, web lophoc-v105) — thay 4 đề của các trường bằng đề tự soạn
 - Toán 6 Đề 8; Toán 7 Đề 11, 12 và Đề 13 (nâng cao, 120 phút): gỡ đề chép qua TOANMATH, thay bằng đề tự biên soạn cùng cấu trúc. Mã đề mới: ck-6toan-8m, ck-7toan-11m, 12m, 13m.
 - Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+
+## Bản 1.86 (30/12/2026, web lophoc-v106) — thay Toán 7 Đề 9 bằng đề tự soạn
+- Gỡ đề của Trường THCS & THPT Lê Quý Đôn, thay bằng đề tự biên soạn cùng thang điểm. Mã đề mới: ck-7toan-9m.
+- Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.

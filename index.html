@@ -629,8 +629,8 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=5a295ea2"></script>
-<script src="de-on.js?v=7971de28"></script>
+<script src="hoc-lieu.js?v=120d4d91"></script>
+<script src="de-on.js?v=d89bd90c"></script>
 <script src="video.js?v=b221c950"></script>
 <script>
 {
@@ -672,7 +672,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v102'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
+const BAN_WEB = 'lophoc-v103'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -2045,7 +2045,7 @@ function renderQ(t, i, tt) {
   const trong = q.loai === 'chonNhieu' ? [] : q.loai === 'mo' ? {} : '';
   const draft = S.draft[q.id] ?? (dangOn ? trong : r?.tries?.length ? r.tries[r.tries.length - 1].a : trong);
   $('#pane').innerHTML = `
-  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['cu', '📘 Bài cũ']] : [], t.cauHoi.some(x => x.dot) ? [['moi', '✨ Bài mới']] : [], t.cauHoi.some(x => x.loai === 'cm') ? [['cm', '🧩 Chứng minh']] : [], [['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']], t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
+  <div class="lv" role="group" aria-label="Chọn mức">${[['all', 'Học lần lượt']].concat(t.cauHoi.some(x => x.muc === 'thang') ? [['cu', '📘 Bài cũ']] : [], t.cauHoi.some(x => x.dot) ? [['moi', '✨ Bài mới']] : [], t.cauHoi.some(x => x.loai === 'cm') ? [['cm', t.cauHoi.some(x => x.thucTe) ? '🧩 Giải từng bước' : '🧩 Chứng minh']] : [], [['co-ban', 'Cơ bản'], ['van-dung', 'Vận dụng'], ['nang-cao', 'Nâng cao']], t.cauHoi.some(x => x.muc === 'thang') ? [['thang', '🪜 Thang leo']] : []).map(([k, l]) => `<button data-lv="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}</div>
   <div class="dots" aria-label="Các câu">${t.cauHoi.map((x, k) => `<button data-go="${k}" class="${k === i && !tt ? 'cur ' : ''}${status(x.id) === 'ok' ? 'd-ok' : status(x.id) === 'bad' ? 'd-bad' : ''}" aria-label="Câu ${k + 1}, ${MUC[x.muc]}${status(x.id) === 'ok' ? ', đã đúng' : status(x.id) === 'bad' ? ', cần sửa' : ''}${x.muc === 'thang' && biKhoa(t, x) ? ', đang khoá' : ''}">${x.muc === 'thang' && biKhoa(t, x) ? '🔒' : k + 1}</button>`).join('')}</div>
   <article class="q${tt ? ' tt' : ''}" id="qcard" aria-labelledby="qn">
     <div class="qh"><span class="n" id="qn">${tt ? 'Câu luyện lại' : `Câu ${f === 'all' ? i + 1 : posInList + 1}/${f === 'all' ? t.cauHoi.length : list.length}`}</span>
@@ -2102,7 +2102,7 @@ function yeuCau(q, t) {
   if (q.loai === 'chon1') trong ? them('🔘 Bấm chọn <b>1</b> đáp án để điền vào chỗ trống.', 'Choose <b>one</b> answer to fill in the blank.') : them('🔘 Bấm chọn <b>1</b> đáp án đúng nhất, rồi bấm <b>Kiểm tra</b>.', 'Choose the <b>one</b> best answer, then press <b>Kiểm tra</b> (Check).');
   if (q.loai === 'chonNhieu') them('☑️ Chọn <b>TẤT CẢ</b> đáp án đúng (có thể nhiều hơn 1), rồi bấm <b>Kiểm tra</b>.', 'Choose <b>ALL</b> the correct answers (there may be more than one), then press <b>Kiểm tra</b> (Check).');
   if (q.loai === 've') them('✏️ <b>Vẽ hình</b> trên bảng bên dưới, đặt đúng tên các điểm như đề, rồi bấm <b>Kiểm tra</b> — máy chấm theo từng tiêu chí.');
-  if (q.loai === 'cm') them('🧩 <b>Hoàn thành bài chứng minh</b>: ở mỗi bước, con chọn cụm từ thích hợp cho chỗ trống, rồi bấm <b>Kiểm tra</b>. Làm đúng rồi, con chép lại cả bài vào vở để nhớ cách trình bày.');
+  if (q.loai === 'cm') them((q.thucTe ? '🧩 <b>Giải bài toán từng bước</b>' : '🧩 <b>Hoàn thành bài chứng minh</b>') + ': ở mỗi bước, con chọn cụm từ thích hợp cho chỗ trống, rồi bấm <b>Kiểm tra</b>. Làm đúng rồi, con chép lại cả bài vào vở để nhớ cách trình bày.');
   if (q.loai === 'so') { let x = '🔢 Chỉ nhập <b>số</b>'; x += q.donVi ? `, không gõ đơn vị (${esc(q.donVi)} đã có sẵn).` : ', không ghi đơn vị.';
     if (q.canPhanSo) x += ' Viết dạng <b>phân số</b>, ví dụ 2/3.'; else if (q.choPhanSo) x += ' Có thể viết phân số (ví dụ −1/4) hoặc số thập phân (−0,25).'; else if (!Number.isInteger(+q.dapAn)) x += ' Số thập phân dùng dấu phẩy, ví dụ 10,8.'; them(x, 'Type a <b>number</b> only.'); }
   if (q.loai === 'chu') { const a = (q.chapNhan || [])[0] || '', n = soTu(a), goiY = trong && /_{3,}\s*\(([^)]+)\)/.test(q.de || '');
@@ -2578,6 +2578,7 @@ function deMaHTML(att) {
    Máy chấm: trắc nghiệm, Đúng/Sai, ý nhập số. Ý tự luận: nộp xong con đối chiếu lời giải mẫu và tự chọn điểm theo biểu điểm.
    Kết quả lưu "de|<mã đề>|<thời điểm>" (có ck: true) nên Góc Má thấy; lần đầu làm xong mỗi đề +30⭐ (làm lại không cộng thêm). */
 const CK = {}, CK_DS = window.DE_CUOI_KI || [];
+const ckLoai = d => d.ki === 2 ? 'Đề ôn học kì II' : 'Đề ôn cuối kì I'; // 30/12/2026: đề có ki: 2 xếp vào mục học kì II
 const CK_MON_TEN = { tv: 'Tiếng Việt', van: 'Ngữ văn', lsdl: 'Lịch sử và Địa lí', gdcd: 'Giáo dục công dân', tin: 'Tin học', cn: 'Công nghệ' };
 const CK_MON_IC = { van: '📖', lsdl: '🌏', gdcd: '🤝', tin: '💻', cn: '🌱' };
 const ckMonTen = m => (D.mon[m] && D.mon[m].ten) || CK_MON_TEN[m] || m;
@@ -2979,8 +2980,9 @@ function ckTheHTML(lop, mon, tatCa) {
   const ds = CK_DS.filter(d => d.lop === lop && (mon == null || d.mon === mon)), coLop = CK_DS.some(d => d.lop === lop);
   const linkTatCa = '';
   if (!ds.length) return linkTatCa ? `<h3 class="group-h">📘 Đề ôn cuối kì I</h3>${linkTatCa}` : '';
-  return `${tatCa ? '' : `<h3 class="group-h">📘 Đề ôn cuối kì I <span class="small muted">— ${ds.length} đề, thang điểm 10</span></h3>`}<div class="tlist">${ds.map(d => { const kq = deKqCua(S.att, d.id), tot = kq.length ? Math.max(...kq.map(x => x.diem)) : null, L = S.ckLam && S.ckLam[d.id], dang = L && !L.kq;
-    return `<a class="topic de-the ck-the" href="#${d.id}"><span class="row"><span class="badge">Đề ${d.so}</span>${dang ? `<span class="badge wait">${L.nop ? 'Chờ con tự chấm' : 'Đang làm dở'}</span>` : ''}${tot != null ? `<span class="badge ok">Cao nhất ${ckDiem(tot)} điểm</span>` : ''}${d.ghi ? `<span class="badge plain">${esc(d.ghi)}</span>` : ''}</span><b>${esc(ckMonTen(d.mon))} ${lop} · Đề ${d.so}</b><span class="small muted">${d.soCau} câu/ý · ${d.phut} phút · ${kq.length ? `đã làm ${kq.length} lần, gần nhất ${ckDiem(kq[0].diem)} điểm` : 'chưa làm lần nào'}</span></a>`; }).join('')}</div>${linkTatCa}`;
+  const nhom = (dsN, ten) => !dsN.length ? '' : `${tatCa ? '' : `<h3 class="group-h">${ten} <span class="small muted">— ${dsN.length} đề, thang điểm 10</span></h3>`}<div class="tlist">${dsN.map(d => { const kq = deKqCua(S.att, d.id), tot = kq.length ? Math.max(...kq.map(x => x.diem)) : null, L = S.ckLam && S.ckLam[d.id], dang = L && !L.kq;
+    return `<a class="topic de-the ck-the" href="#${d.id}"><span class="row"><span class="badge">Đề ${d.so}</span>${dang ? `<span class="badge wait">${L.nop ? 'Chờ con tự chấm' : 'Đang làm dở'}</span>` : ''}${tot != null ? `<span class="badge ok">Cao nhất ${ckDiem(tot)} điểm</span>` : ''}${d.ghi ? `<span class="badge plain">${esc(d.ghi)}</span>` : ''}</span><b>${esc(ckMonTen(d.mon))} ${lop} · Đề ${d.so}</b><span class="small muted">${d.soCau} câu/ý · ${d.phut} phút · ${kq.length ? `đã làm ${kq.length} lần, gần nhất ${ckDiem(kq[0].diem)} điểm` : 'chưa làm lần nào'}</span></a>`; }).join('')}</div>`;
+  return nhom(ds.filter(d => d.ki !== 2), '📘 Đề ôn cuối kì I') + nhom(ds.filter(d => d.ki === 2), '📗 Đề ôn học kì II') + linkTatCa;
 }
 function viewCkTatCa(lop) {
   V.q = null; V.de = null; V.ck = null;
@@ -3009,7 +3011,7 @@ function ckDocDapAn(d) {
 function viewCk(d) {
   V.q = null; V.de = null; V.ck = d.id; S.ckLam ??= {};
   const L = S.ckLam[d.id], cu = deKqCua(S.att, d.id), cs = ckCau(d), monTen = ckMonTen(d.mon);
-  const dau = `<p class="small">${ckVe(d)}</p><p class="washi">📘 Đề ôn cuối kì I · Lớp ${d.lop} · ${esc(monTen)}</p><h1>${esc(d.ten)}</h1>`;
+  const dau = `<p class="small">${ckVe(d)}</p><p class="washi">${d.ki === 2 ? '📗' : '📘'} ${ckLoai(d)} · Lớp ${d.lop} · ${esc(monTen)}</p><h1>${esc(d.ten)}</h1>`;
   const nguon = `<p class="small muted" style="margin-top:18px">📎 ${esc(d.nguon)}</p>`;
   if (!L) { app.innerHTML = `<div class="wrap m-${d.mon}">${dau}
     <div class="card ruled" style="padding:18px 20px"><ul class="de-luat"><li>Đề gồm <b>${d.phan.map(p => esc(p.ten)).join('; ')}</b>.</li><li>Thời gian: <b>${d.phut} phút</b>. Đồng hồ để con tự canh giờ, quá giờ vẫn làm tiếp được.</li><li>${cu.length ? 'Con đã nhận <b>30⭐</b> cho đề này; làm lại để luyện thêm (không cộng sao nữa).' : 'Làm xong đề này lần đầu (nộp và chấm xong): <b>+30⭐</b>.'}</li><li>Các câu chọn đáp án và câu nhập số: máy tự chấm. Các ý <b>tự luận</b> (chứng minh, trình bày): con làm ra giấy; nộp bài xong con xem <b>lời giải mẫu</b>, đối chiếu biểu điểm và <b>tự chọn điểm</b> cho mình thật trung thực nhé.</li><li>Điểm được gửi cho Má. Đạt từ <b>8 điểm</b> được <b>+8⭐</b>, đạt <b>10 điểm</b> được <b>+15⭐</b> (mỗi đề, mỗi ngày tính một lần).</li></ul>
@@ -3050,7 +3052,7 @@ function ckTuCham(d, L, dau) {
 function ckGhiTam(d, L, SS = S) {
   const cs = ckCau(d), t = L.nop.t, k = 'de|' + d.id + '|' + t; SS.att ??= {}; if (SS.att[k] && SS.att[k].de && !SS.att[k].de.tam) return;
   const diem = Math.round(cs.filter(c => c.k !== 'tl').reduce((s2, c) => s2 + ckCham(c, L.ans[c.ma]).diem, 0) * 100) / 100;
-  SS.att[k] = { de: { id: d.id, ten: 'Đề ôn cuối kì I · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung: 0, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true, tam: true }, tries: [{ t, ok: false }] };
+  SS.att[k] = { de: { id: d.id, ten: ckLoai(d) + ' · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung: 0, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true, tam: true }, tries: [{ t, ok: false }] };
 }
 function ckGhiTamCu() { // đề đã nộp từ trước (chưa tự chấm xong) trên máy này: ghi bù cho từng con
   let co = 0; MEMBERS.forEach(n => { const SS = ROOT.members[n]; if (!SS) return; Object.entries(SS.ckLam || {}).forEach(([id, L]) => { const d = CK[id]; if (d && L && L.nop && !L.kq && !(SS.att && SS.att['de|' + id + '|' + L.nop.t])) { ckGhiTam(d, L, SS); co++; } }); });
@@ -3061,7 +3063,7 @@ function ckXong(d) {
   const ct = cs.map(c => { const g = ckCham(c, L.ans[c.ma], L.tu[c.ma], L.ve && L.ve[c.ma]); return { ma: c.ma, diem: g.diem, boTrong: !!g.boTrong }; });
   const diem = Math.round(ct.reduce((s, c) => s + c.diem, 0) * 100) / 100, t = L.nop.t;
   const dung = cs.filter((c, i) => ct[i].diem >= c.diem - 1e-9).length;
-  const kq = { id: d.id, ten: 'Đề ôn cuối kì I · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true };
+  const kq = { id: d.id, ten: ckLoai(d) + ' · Đề ' + d.so, lop: d.lop, mon: d.mon, diem, dung, tong: cs.length, giay: L.nop.giay, t, sai: [], ck: true };
   const ve = {}; Object.entries(L.ve || {}).forEach(([m, h]) => { if (h && h.length) ve[m] = h; }); if (Object.keys(ve).length) kq.ve = ve; const veKq = {}; cs.forEach(c => { if (c.veCham) { const r = veCham(c, L.ve && L.ve[c.ma]); veKq[c.ma] = [r.dat, r.tong]; } }); if (Object.keys(veKq).length) kq.veKq = veKq;
   S.att['de|' + d.id + '|' + t] = { de: kq, tries: [{ t, ok: diem >= 8 }] };
   L.kq = kq; L.ct = ct; save();

@@ -154,6 +154,24 @@ details>div{padding-bottom:12px}
 .zh-the-lat{padding:22px;text-align:center;margin:10px 0}.zh-the-lat .mat{font-size:64px;line-height:1.2}
 .zh-luyen .opt{width:100%;text-align:left;display:flex;gap:8px}.zh-luyen .opt.ok{background:var(--ok-soft);border-color:var(--ok)}.zh-luyen .opt.bad{background:var(--bad-soft);border-color:var(--bad)}
 .tabs{flex-wrap:wrap}
+/* 🗣️ Phát âm – trọng âm, động từ bất quy tắc (31/12/2026) */
+.pa-loa{border:0;background:var(--blue-soft);color:var(--blue);border-radius:999px;min-width:38px;min-height:34px;padding:2px 10px;margin:2px;cursor:pointer;font:inherit}
+.pa-cau{font-size:1.05em}.pa-cau i{font-weight:700;text-decoration:underline dotted}
+.pa-ds{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.sec .pa-ds{padding:0}.pa-ds li{margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper)}
+.pa-ds li.da{border-color:var(--ok)}
+.pa-tu{flex:1;min-width:0;line-height:1.35}.pa-tu b.w{font-size:19px;font-weight:600}.pa-tu b.w u,.pa-tu b.w b{color:var(--blue);font-weight:800}
+.pa-nut{display:flex;flex:none}.pa-nut button{min-width:40px;min-height:44px;margin:0 1px;padding:2px 6px}
+.pa-nut .thu{background:var(--bad-soft);color:var(--bad)}.pa-nut .thu.dang{background:var(--bad);color:#fff}
+.ipa{font-family:'Noto Sans','Segoe UI','Lucida Sans Unicode','DejaVu Sans',sans-serif}
+.pa-to{font-size:34px;text-align:center;margin:12px 0 4px}
+.pa-am{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}.pa-am button{min-width:92px;min-height:60px;font-size:22px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:inherit;cursor:pointer;padding:6px 14px}
+.pa-am button.ok{background:var(--ok-soft);border-color:var(--ok)}.pa-am button.bad{background:var(--bad-soft);border-color:var(--bad)}
+.dt-ds{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:10px}
+.dt-the{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.dt-3{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center}.dt-3 span{line-height:1.3;overflow-wrap:anywhere}.dt-3 b{font-size:17px}.dt-3 small{display:block;color:var(--muted)}
+.dt-dien{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}.dt-dien label{display:grid;gap:4px;font-weight:600}.dt-dien input{font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:inherit;width:170px}
+.dt-dien input.ok{border-color:var(--ok);background:var(--ok-soft)}.dt-dien input.bad{border-color:var(--bad);background:var(--bad-soft)}
 .be-nhac{padding:12px 16px;margin:12px 0;border:2px solid var(--bad);background:var(--bad-soft)}.be-nhac p{margin:6px 0}
 .be-sync{font-size:14px;margin-top:6px}
 .ban-moi{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:var(--paper);border:2px solid var(--m,#2e7d32);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px #0003;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -629,7 +647,7 @@ body[data-con=annhien]{--blue:light-dark(#d9578a,#ff9fc2);--on-blue:light-dark(#
 setTimeout(function () { var a = document.getElementById('app'); if (a && /Đang mở sổ tay/.test(a.textContent)) a.innerHTML = '<div class="wrap loading"><p style="font-size:60px;margin:0" aria-hidden="true">🐢</p><h1>Sổ tay mở hơi lâu…</h1><p>Có thể mạng đang chập chờn. Con kiểm tra wifi rồi bấm <b>Thử lại</b> nha.</p><p><button class="btn pri" type="button" onclick="location.reload()">🔄 Thử lại</button></p><p class="small muted">Nếu vẫn chưa được, con nhờ Má xem giúp nhé. 💕</p></div>'; }, 8000);
 </script>
 <div id="toast" class="toast" hidden role="status"></div>
-<script src="hoc-lieu.js?v=120d4d91"></script>
+<script src="hoc-lieu.js?v=61c7c2a4"></script>
 <script src="de-on.js?v=d7659a9c"></script>
 <script src="video.js?v=b221c950"></script>
 <script>
@@ -672,7 +690,7 @@ function chuCaCau(q, n, N) {
 }
 const normVN = s => norm(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 const strip = html => { const d = document.createElement('div'); d.innerHTML = html || ''; $$('.frac', d).forEach(f => { const p = f.children; f.replaceWith('(' + (p[0]?.textContent || '') + '/' + (p[1]?.textContent || '') + ')'); }); return d.textContent.replace(/\s+/g, ' ').trim(); };
-const BAN_WEB = 'lophoc-v107'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
+const BAN_WEB = 'lophoc-v108'; // tăng cùng số phiên bản trong sw.js mỗi lần đăng bản mới (25/12/2026: gộp hai nhánh — v93 của em và v97 của nhánh video)
 let banMoi = false;
 async function xemBanMoi() { // web tự kiểm tra bản mới (mỗi 10 phút và khi con mở lại ứng dụng)
   if (banMoi || !navigator.onLine || location.protocol === 'file:') return;
@@ -1914,7 +1932,7 @@ function viewHome() {
 /* ---------- TRANG CHỦ ĐỀ ---------- */
 function viewTopic(t) {
   if (V.tid !== t.id) V = { tid: t.id, ui: {}, tutorOpen: V.tutorOpen || false, mode: V.mode || 'bai', logs: V.logs || {} };
-  let tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen'; if (['viet', 'the', 'nghe'].includes(tab) && !zhCo(t)) tab = 'hoc';
+  let tab = t.bai ? (S.tab[t.id] || 'hoc') : 'luyen'; if (['viet', 'the', 'nghe'].includes(tab) && !zhCo(t)) tab = 'hoc'; if (/^(pa|dt)-/.test(tab) && !paCoTab(t, tab)) tab = 'hoc';
   const pos = S.pos[t.id] || { i: 0, tt: false };
   S.mon = t.mon; if (t.mon !== 'trung' || ![6, 7, 8, 9].includes(S.lop)) S.lop = t.lop;
   app.innerHTML = `<div class="lay m-${t.mon}${V.tutorOpen && tab === 'luyen' ? ' tut' : ''}" id="lay">
@@ -1923,8 +1941,8 @@ function viewTopic(t) {
       <div class="row" style="margin-bottom:10px"><button class="btn sm pick" data-act="pick">☰ Chọn bài</button><a class="btn sm ghost" href="#trang-chu">← Trang chủ</a></div>
       <div class="paper">
         <div class="thead"><div class="ic">${ICONS[t.mon]()}</div><div><div class="crumb">${lopCh(t)}${esc(D.mon[t.mon].ten)} · ${esc(t.phanMon)}</div><h1 style="font-size:clamp(26px,3.6vw,38px)">${esc(t.ten)}</h1><span class="row" style="gap:6px">${srcBadge(t)}${t.sgk ? `<span class="badge plain">${esc(t.sgk)}</span>` : ''}</span></div></div>
-        <div class="tabs" role="tablist">${t.bai ? `<button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">📖 Học kiến thức</button>` : ''}<button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button>${zhTabs(t).map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
-        <div id="pane">${tab === 'hoc' ? learnHTML(t) : ['viet', 'the', 'nghe'].includes(tab) ? zhPaneHTML(t, tab) : ''}</div>
+        <div class="tabs" role="tablist">${t.bai ? `<button role="tab" data-tab="hoc" aria-selected="${tab === 'hoc'}">📖 Học kiến thức</button>` : ''}<button role="tab" data-tab="luyen" aria-selected="${tab === 'luyen'}">Luyện tập (${topicDone(t)}/${t.cauHoi.length})</button>${zhTabs(t).concat(paTabs(t)).map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+        <div id="pane">${tab === 'hoc' ? learnHTML(t) : ['viet', 'the', 'nghe'].includes(tab) ? zhPaneHTML(t, tab) : paCoTab(t, tab) ? paPaneHTML(t, tab) : ''}</div>
       </div>
     </section>
     <aside class="tutor" id="tutor" ${V.tutorOpen && tab === 'luyen' ? '' : 'hidden'} aria-label="Gia sư"></aside>
@@ -2025,6 +2043,101 @@ app.addEventListener('click', e => {
   if (b.dataset.znChon != null) { const z = V.zn; if (!z || z.chon != null) return; z.chon = +b.dataset.znChon; const c = z.ds[z.i]; if (z.chon === c.dung) z.dung++; $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); return; }
   if (b.dataset.zn === 'batDau') { V.zn = { tid: t.id, ds: zhNgheBoc(t), i: 0, dung: 0, chon: null }; $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); { const h = V.zn.ds[0].w.h; setTimeout(() => noiTrung(h), 300); } return; }
   if (b.dataset.zn === 'tiep') { const z = V.zn; z.i++; z.chon = null; if (z.i >= z.ds.length) { S.zhNghe[t.id] = Math.max(S.zhNghe[t.id] || 0, z.dung); save(); } $('#pane').innerHTML = zhPaneHTML(t, 'nghe'); if (z.i < z.ds.length) { const h = z.ds[z.i].w.h; setTimeout(() => noiTrung(h), 300); } }
+});
+
+/* ---------- TIẾNG ANH: PHÁT ÂM, TRỌNG ÂM, ĐỘNG TỪ BẤT QUY TẮC (31/12/2026) ----------
+   Dữ liệu: t.pa = { kieu: 'am' | 'nhan', cap, tu:[{ w, x, ipa, n, k, s }] }; t.dongTu = [{ a, ai, b, bi, c, ci, n, cau, nb, nc }].
+   Tiến độ lưu trên máy: S.paDoc (từ đã thu âm), S.paDiem (điểm cao nhất), S.dtNho (động từ đã nhớ). Bản thu chỉ nằm trong bộ nhớ trang, không lưu, không gửi đi. */
+const paTabs = t => t.pa ? [['pa-doc', '🔊 Nghe – đọc theo'], t.pa.kieu === 'nhan' ? ['pa-chon', '👏 Bấm âm nhấn'] : ['pa-chon', '🎧 Nghe – chọn âm']] : t.dongTu ? [['dt-bang', '📋 Bảng động từ'], ['dt-the', '🃏 Thẻ nhớ'], ['dt-dien', t.lop >= 7 ? '✍️ Tập viết V2, V3' : '✍️ Tập viết V2']] : [];
+const paCoTab = (t, tab) => paTabs(t).some(x => x[0] === tab);
+let PA_THU = {}, paRec = null, paAm = null;
+function noiAnh(ds, cham) { // ds: một từ hoặc nhiều từ đọc lần lượt
+  if (!('speechSynthesis' in window)) { toast('Máy này chưa đọc được tiếng Anh. Con thử mở bằng Chrome, Edge hoặc Safari nhé.'); return; }
+  if (!GIONG.xong) chonGiong();
+  try { paAm && paAm.pause(); } catch (e) {}
+  try { speechSynthesis.cancel(); ttsLan++; try { ttsNguon && ttsNguon.stop(); } catch (e) {}
+    const v = GIONG.enNu && /^en[-_]gb/i.test(GIONG.enNu.lang) ? GIONG.enNu : GIONG.en || GIONG.enNu;
+    [].concat(ds).forEach(x => { const u = new SpeechSynthesisUtterance(String(x)); u.lang = v ? String(v.lang).replace('_', '-') : 'en-GB'; if (v) u.voice = v; u.rate = cham ? .5 : .85; u.pitch = 1; speechSynthesis.speak(u); });
+  } catch (e) {}
+}
+const paGiongGhi = () => { if (!GIONG.xong) chonGiong(); const v = GIONG.en; return v && !/^en[-_]gb/i.test(v.lang) ? '<p class="small muted">Máy này chưa có giọng Anh – Anh nên đang dùng giọng tiếng Anh khác. Vài từ có thể nghe hơi khác phiên âm.</p>' : ''; };
+const paNhom = t => t.pa.kieu === 'nhan' ? [...new Set(t.pa.tu.map(w => w.k))].sort().map(k => [k, 'Nhấn âm tiết thứ ' + ['', 'nhất', 'hai', 'ba'][k]]) : t.pa.cap.flat().map(k => [k, 'Âm /' + k + '/']);
+function paDiemHTML(t, tab) { const d = (S.paDiem || {})[t.id + '|' + tab]; return d != null ? `<p class="small">Điểm cao nhất: <b>${d}/10</b></p>` : ''; }
+function paLuuDiem(t, tab, d) { S.paDiem ??= {}; const k = t.id + '|' + tab; S.paDiem[k] = Math.max(S.paDiem[k] || 0, d); save(); }
+const paXong = (z, tab) => `<div class="card ruled" style="padding:18px;text-align:center"><p class="big">${z.dung >= 8 ? '🌟' : '👍'}</p><p>Con làm đúng <b>${z.dung}/${z.ds.length}</b> câu.</p><button class="btn pri" data-pa="batdau" data-ptab="${tab}">🔁 Làm lượt mới</button></div>`;
+function paPaneHTML(t, tab) {
+  S.paDoc ??= {}; S.dtNho ??= {};
+  if (tab === 'pa-doc') { const da = new Set(S.paDoc[t.id] || []);
+    return `<div class="sec"><h3>🔊 Nghe và đọc theo</h3><p class="small muted">Bấm 🔊 nghe mẫu (🐢 nghe chậm), đọc to theo 2–3 lần. Bấm 🎤 để thu giọng con, nói xong bấm lại để dừng; máy phát mẫu rồi phát giọng con để con tự so sánh. Máy không chấm điểm giọng. Bản thu chỉ nằm trên trang này, tắt trang là mất.</p>${paGiongGhi()}
+      <p class="small">Đã thu âm <b id="paDem">${da.size}</b>/${t.pa.tu.length} từ</p>
+      ${paNhom(t).map(([k, ten]) => `<h4 class="ipa">${esc(ten)}</h4><ul class="pa-ds">${t.pa.tu.map((w, i) => w.k !== k ? '' : `<li data-i="${i}" class="${da.has(w.x) ? 'da' : ''}"><span class="pa-tu"><b class="w">${w.w}</b><br><span class="small muted"><span class="ipa">/${esc(w.ipa)}/</span> · ${esc(w.n)}</span></span><span class="pa-nut"><button type="button" class="pa-loa" data-pa-noi="${esc(w.x)}" aria-label="Nghe ${esc(w.x)}">🔊</button><button type="button" class="pa-loa" data-pa-noi="${esc(w.x)}" data-cham="1" aria-label="Nghe chậm ${esc(w.x)}">🐢</button><button type="button" class="pa-loa thu" data-pa="thu" data-i="${i}" aria-label="Thu âm từ ${esc(w.x)}">🎤</button>${PA_THU[t.id + i] ? `<button type="button" class="pa-loa" data-pa="so" data-i="${i}" aria-label="So với mẫu">▶</button>` : ''}</span></li>`).join('')}</ul>`).join('')}</div>`; }
+  if (tab === 'pa-chon') { const nhan = t.pa.kieu === 'nhan', z = V.pz && V.pz.tid === t.id ? V.pz : null;
+    if (!z) return `<div class="sec"><h3>${nhan ? '👏 Bấm vào âm tiết được nhấn' : '🎧 Nghe rồi chọn âm'}</h3><p class="small muted">${nhan ? 'Máy đọc một từ. Con nghe rồi bấm vào âm tiết được đọc to và rõ nhất.' : 'Máy đọc một từ, chưa hiện chữ. Con nghe rồi chọn âm có trong từ.'} Mỗi lượt 10 câu, nghe lại bao nhiêu lần cũng được.</p>${paGiongGhi()}${paDiemHTML(t, tab)}<button class="btn pri" data-pa="batdau" data-ptab="${tab}">▶ Bắt đầu</button></div>`;
+    if (z.i >= z.ds.length) return `<div class="sec">${paXong(z, tab)}</div>`;
+    const w = z.ds[z.i], xong = z.chon != null, lc = nhan ? w.s.map((s, i) => [i + 1, s]) : t.pa.cap.find(c => c.includes(w.k)).map(k => [k, '/' + k + '/']);
+    return `<div class="sec"><h3>Câu ${z.i + 1}/${z.ds.length}</h3><p class="row" style="justify-content:center;gap:8px"><button type="button" class="btn soft" data-pa-noi="${esc(w.x)}">🔊 Nghe</button><button type="button" class="btn soft" data-pa-noi="${esc(w.x)}" data-cham="1">🐢 Nghe chậm</button></p>
+      <div class="pa-am ipa">${lc.map(([k, l]) => `<button type="button" data-pa="chon" data-k="${esc(k)}" class="${xong ? (String(k) === String(w.k) ? 'ok' : String(k) === z.chon ? 'bad' : '') : ''}"${xong ? ' disabled' : ''}>${esc(l)}</button>`).join('')}</div>
+      <div role="status" style="text-align:center">${xong ? `<p>${z.chon === String(w.k) ? '✓ Đúng rồi!' : '✗ Chưa đúng.'}</p><p class="pa-tu"><b class="w">${w.w}</b> <span class="ipa">/${esc(w.ipa)}/</span> · ${esc(w.n)}</p><button class="btn pri" data-pa="tiep" data-ptab="${tab}">${z.i + 1 < z.ds.length ? 'Câu tiếp →' : 'Xem kết quả'}</button>` : ''}</div></div>`; }
+  const ds = t.dongTu, loa3 = v => `data-pa-noi="${esc([v.a, v.nb || v.b, v.nc || v.c].join('|'))}"`, cot = (l, w, i) => `<span><small>${l}</small><b>${esc(w)}</b><small class="ipa">/${esc(i)}/</small></span>`;
+  if (tab === 'dt-bang') return `<div class="sec"><h3>📋 ${ds.length} động từ bất quy tắc</h3><p class="small muted">V1: nguyên mẫu · V2: quá khứ đơn · V3: quá khứ phân từ.${t.lop === 6 ? ' Lớp 6 cần thuộc V1 và V2; V3 để con làm quen trước.' : ''} Mỗi ngày con học 5 từ: bấm 🔊 nghe, đọc to cả ba dạng rồi đọc câu ví dụ.</p>
+      <div class="dt-ds">${ds.map(v => `<div class="dt-the"><div class="dt-3">${cot('V1', v.a, v.ai)}${cot('V2', v.b, v.bi)}${cot('V3', v.c, v.ci)}<button type="button" class="pa-loa" ${loa3(v)} aria-label="Nghe ba dạng của ${esc(v.a)}">🔊</button></div><p class="small" style="margin:6px 0 0"><b>${esc(v.n)}</b><br><span lang="en">${esc(v.cau).replace('___', '<b>' + esc(v.a === 'be' ? 'was' : v.b) + '</b>')}</span></p></div>`).join('')}</div></div>`;
+  if (tab === 'dt-the') { const nho = new Set(S.dtNho[t.id] || []);
+    if (!V.pt || V.pt.tid !== t.id) V.pt = { tid: t.id, ds: tronDs(ds.map((_, i) => i).filter(i => !nho.has(ds[i].a))), lat: false };
+    const z = V.pt, v = ds[z.ds[0]];
+    return `<div class="sec"><h3>🃏 Thẻ nhớ động từ</h3><p class="small muted">Nhìn V1, tự nói to V2 và V3, rồi bấm <b>Lật thẻ</b>. Nhớ rồi bấm <b>Đã nhớ</b>; chưa nhớ, thẻ sẽ quay lại sau.</p><p class="small">Đã nhớ <b>${nho.size}/${ds.length}</b> động từ</p><span class="meter" aria-hidden="true"><i style="width:${nho.size / ds.length * 100}%"></i></span>
+      ${v ? `<div class="card ruled zh-the-lat"><div style="font-size:40px;font-weight:700">${esc(v.a)}</div><div class="muted"><span class="ipa">/${esc(v.ai)}/</span> · ${esc(v.n)}</div>${z.lat ? `<div style="font-size:24px;margin-top:8px"><b>${esc(v.b)}</b> – <b>${esc(v.c)}</b></div><div class="muted ipa">/${esc(v.bi)}/ – /${esc(v.ci)}/</div>` : ''}
+        <p class="row" style="justify-content:center;gap:8px;margin-top:12px"><button type="button" class="btn sm soft" ${z.lat ? loa3(v) : `data-pa-noi="${esc(v.a)}"`}>🔊 Nghe</button>${z.lat ? '<button class="btn sm pri" data-pa="nho">✓ Đã nhớ</button><button class="btn sm" data-pa="chua">↻ Chưa nhớ</button>' : '<button class="btn sm pri" data-pa="lat">🔄 Lật thẻ</button>'}</p></div><p class="small muted" style="text-align:center">Còn ${z.ds.length} thẻ trong lượt này</p>`
+        : `<div class="card ruled" style="padding:18px;text-align:center"><p class="big">🎉</p><p>Con đã nhớ hết ${ds.length} động từ!</p><button class="btn sm" data-pa="onlai">🔁 Ôn lại từ đầu</button></div>`}</div>`; }
+  if (tab === 'dt-dien') { const z = V.pd && V.pd.tid === t.id ? V.pd : null, coV3 = t.lop >= 7;
+    if (!z) return `<div class="sec"><h3>✍️ Tập viết ${coV3 ? 'V2 và V3' : 'V2'}</h3><p class="small muted">Máy cho V1, con gõ ${coV3 ? 'V2 (quá khứ đơn) và V3 (quá khứ phân từ)' : 'V2 (quá khứ đơn)'}. Mỗi lượt 10 động từ.</p>${paDiemHTML(t, tab)}<button class="btn pri" data-pa="batdau" data-ptab="${tab}">▶ Bắt đầu</button></div>`;
+    if (z.i >= z.ds.length) return `<div class="sec">${paXong(z, tab)}</div>`;
+    const v = z.ds[z.i], kq = z.kq, o = (l, ten) => `<label>${l}<input type="text" id="dt${ten}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" lang="en" value="${esc(z['g' + ten] || '')}" class="${kq ? (kq[ten] ? 'ok' : 'bad') : ''}"${kq ? ' disabled' : ''}></label>`;
+    return `<div class="sec"><h3>Câu ${z.i + 1}/${z.ds.length}</h3><p class="pa-to"><b>${esc(v.a)}</b></p><p style="text-align:center" class="muted"><span class="ipa">/${esc(v.ai)}/</span> · ${esc(v.n)}</p>
+      <form class="dt-dien" data-pform="1">${o('V2', 'b')}${coV3 ? o('V3', 'c') : ''}<button type="submit" hidden></button></form>
+      <div role="status" style="text-align:center">${kq ? `<p>${kq.dung ? '✓ Đúng rồi!' : '✗ Chưa đúng. Đáp án:'} <b>${esc(v.a)} – ${esc(v.b)} – ${esc(v.c)}</b> <button type="button" class="pa-loa" ${loa3(v)} aria-label="Nghe ba dạng">🔊</button></p><button class="btn pri" data-pa="tiep" data-ptab="${tab}">${z.i + 1 < z.ds.length ? 'Câu tiếp →' : 'Xem kết quả'}</button>` : `<p id="dtNhac" class="small"></p><button class="btn pri" data-pa="kiem">Kiểm tra</button>`}</div></div>`; }
+  return '';
+}
+const paVe = (t, tab) => { const p = $('#pane'); if (p) p.innerHTML = paPaneHTML(t, tab); };
+function paKiem(t) { const z = V.pd; if (!z || z.kq) return; const v = z.ds[z.i], g = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' '), b = $('#dtb'), c = $('#dtc');
+  if (!g(b.value) || (c && !g(c.value))) { $('#dtNhac').textContent = c ? 'Con điền đủ cả V2 và V3 rồi bấm Kiểm tra nhé.' : 'Con gõ V2 rồi bấm Kiểm tra nhé.'; return; }
+  const dungB = v.a === 'be' ? ['was', 'were', 'was / were', 'was/were', 'was were', 'was, were'].includes(g(b.value)) : g(b.value) === v.b, dungC = !c || g(c.value) === v.c;
+  z.gb = b.value; z.gc = c ? c.value : ''; z.kq = { b: dungB, c: dungC, dung: dungB && dungC }; if (z.kq.dung) z.dung++; paVe(t, 'dt-dien'); const n = $('[data-pa=tiep]'); n && n.focus(); }
+function paPhatThu(t, i) { const w = t.pa.tu[i], url = PA_THU[t.id + i]; if (!url) return; noiAnh(w.x); // mẫu trước, giọng con sau
+  const phat = () => { try { paAm && paAm.pause(); paAm = new Audio(url); paAm.play().catch(() => toast('Con bấm ▶ để nghe lại giọng của mình nhé.')); } catch (e) {} };
+  let n = 0; const cho = setInterval(() => { n++; if ((!('speechSynthesis' in window) || !speechSynthesis.speaking) && n > 3 || n > 30) { clearInterval(cho); phat(); } }, 150); }
+async function paThu(t, i, nut) {
+  if (paRec) { const cu = paRec; cu.dung(); if (cu.nut === nut) return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Máy này chưa thu âm được. Con thử trên điện thoại, máy tính bảng hoặc Chrome nhé.'); return; }
+  let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast('Con cần cho phép dùng micro (bấm "Cho phép" / "Allow") để thu âm nhé.'); return; }
+  try { speechSynthesis.cancel(); } catch (e) {} try { paAm && paAm.pause(); } catch (e) {}
+  const loai = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm'].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '', rec = new MediaRecorder(stream, loai ? { mimeType: loai } : {}), ch = [];
+  const phien = { nut, dung: () => { clearTimeout(phien.hen); if (paRec === phien) paRec = null; try { rec.state !== 'inactive' && rec.stop(); } catch (e) {} } };
+  rec.ondataavailable = e => e.data && e.data.size && ch.push(e.data);
+  rec.onstop = () => { stream.getTracks().forEach(x => x.stop()); nut.classList.remove('dang'); nut.textContent = '🎤'; if (!ch.length) return;
+    const k = t.id + i; if (PA_THU[k]) URL.revokeObjectURL(PA_THU[k]); PA_THU[k] = URL.createObjectURL(new Blob(ch, { type: rec.mimeType || loai || 'audio/webm' }));
+    S.paDoc ??= {}; S.paDoc[t.id] = [...new Set([...(S.paDoc[t.id] || []), t.pa.tu[i].x])]; save();
+    const li = nut.closest('li'); if (li && li.isConnected) { li.classList.add('da'); if (!li.querySelector('[data-pa=so]')) nut.insertAdjacentHTML('afterend', `<button type="button" class="pa-loa" data-pa="so" data-i="${i}" aria-label="So với mẫu">▶</button>`); const d = $('#paDem'); if (d) d.textContent = S.paDoc[t.id].length; paPhatThu(t, i); } };
+  paRec = phien; nut.classList.add('dang'); nut.textContent = '⏹'; rec.start(); phien.hen = setTimeout(phien.dung, 5000);
+}
+addEventListener('hashchange', () => { if (paRec) paRec.dung(); try { paAm && paAm.pause(); } catch (e) {} });
+document.addEventListener('click', e => { const b = e.target.closest('[data-pa-noi]'); if (!b) return; e.preventDefault(); noiAnh(b.dataset.paNoi.split('|'), !!b.dataset.cham); });
+app.addEventListener('submit', e => { if (!e.target.closest('[data-pform]')) return; e.preventDefault(); const t = T[V.tid]; if (t && t.dongTu) paKiem(t); });
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-pa]'), t = T[V.tid]; if (!b || !t || !(t.pa || t.dongTu)) return; const k = b.dataset.pa, tab = b.dataset.ptab;
+  if (k === 'thu') return paThu(t, +b.dataset.i, b);
+  if (k === 'so') return paPhatThu(t, +b.dataset.i);
+  if (k === 'batdau') { if (tab === 'pa-chon') { const ks = paNhom(t).map(x => x[0]), theo = {}; ks.forEach(x => theo[x] = tronDs(t.pa.tu.filter(w => w.k === x))); const ds = []; for (let i = 0; ds.length < 10; i++) { const w = theo[ks[i % ks.length]].pop(); if (w) ds.push(w); }
+      V.pz = { tid: t.id, ds: tronDs(ds), i: 0, dung: 0, chon: null }; noiAnh(V.pz.ds[0].x); } else V.pd = { tid: t.id, ds: tronDs(t.dongTu).slice(0, 10), i: 0, dung: 0 };
+    paVe(t, tab); const o = $('#dtb'); o && o.focus(); return; }
+  if (k === 'chon') { const z = V.pz; if (!z || z.chon != null) return; z.chon = b.dataset.k; if (z.chon === String(z.ds[z.i].k)) z.dung++; paVe(t, 'pa-chon'); return; }
+  if (k === 'kiem') return paKiem(t);
+  if (k === 'tiep') { const z = tab === 'pa-chon' ? V.pz : V.pd; z.i++; z.chon = null; z.kq = null; z.gb = z.gc = ''; if (z.i >= z.ds.length) paLuuDiem(t, tab, z.dung); else if (tab === 'pa-chon') noiAnh(z.ds[z.i].x); paVe(t, tab); const o = $('#dtb'); o && o.focus(); return; }
+  const z = V.pt; if (!z) return; const v = t.dongTu[z.ds[0]];
+  if (k === 'lat') { z.lat = true; noiAnh([v.a, v.nb || v.b, v.nc || v.c]); }
+  if (k === 'nho') { z.ds.shift(); S.dtNho[t.id] = [...new Set([...(S.dtNho[t.id] || []), v.a])]; save(); z.lat = false; }
+  if (k === 'chua') { z.ds.push(z.ds.shift()); z.lat = false; }
+  if (k === 'onlai') { S.dtNho[t.id] = []; save(); V.pt = null; }
+  paVe(t, 'dt-the');
 });
 
 /* ---------- hiển thị một câu ---------- */
@@ -2472,6 +2585,7 @@ const DE_CHUONG = [
   [6, 'anh', 'Ôn tập 3: Danh từ, động từ khuyết thiếu, câu', ['ta6-dem-duoc', 'ta6-must-should', 'ta6-mao-tu-dieu-kien', 'ta6-wh-lien-tu'], 'on3'], [6, 'anh', 'Ôn tập 4: Từ vựng, đọc – viết', ['ta6-tu-vung', 'ta6-doc-viet'], 'on4'],
   [7, 'anh', 'Ôn tập 1: Các thì', ['ta7-so-thich', 'ta7-qua-khu', 'ta7-tiep-dien-tuong-lai'], 'on1'], [7, 'anh', 'Ôn tập 2: So sánh, lượng từ, mạo từ', ['ta7-so-sanh-bang', 'ta7-luong-tu', 'ta7-mao-tu'], 'on2'],
   [7, 'anh', 'Ôn tập 3: Giới từ, khoảng cách', ['ta7-gioi-tu-at-on-in', 'ta7-it-khoang-cach'], 'on3'], [7, 'anh', 'Ôn tập 4: Liên từ, câu hỏi', ['ta7-although-however', 'ta7-cau-hoi-yes-no'], 'on4'],
+  [6, 'anh', 'Ôn tập 5: Phát âm, trọng âm', ['ta6-pa-nguyen-am-1', 'ta6-pa-nguyen-am-2', 'ta6-pa-phu-am-1', 'ta6-pa-phu-am-2', 'ta6-pa-duoi-s', 'ta6-pa-trong-am-2'], 'on5'], [7, 'anh', 'Ôn tập 5: Phát âm, trọng âm', ['ta7-pa-nguyen-am', 'ta7-pa-phu-am', 'ta7-pa-duoi-ed', 'ta7-pa-nguyen-am-doi', 'ta7-pa-trong-am-2', 'ta7-pa-trong-am-3'], 'on5'],
   [9, 'trung', 'HSK 5 · Ôn tập 1', ['zh5-hoc-tap', 'zh5-tinh-cam'], 'hsk5-on1'], [9, 'trung', 'HSK 5 · Ôn tập 2', ['zh5-suc-khoe', 'zh5-thien-nhien'], 'hsk5-on2'], [9, 'trung', 'HSK 5 · Ôn tập 3', ['zh5-nghe-nghiep', 'zh5-nghe-thuat'], 'hsk5-on3']
 ];
 const DE = {}, DE_DS = [];
@@ -3312,7 +3426,7 @@ function saoCua(att, n) {
   TOPICS.forEach(t => { const bt = t.cauHoi.filter(q => q.muc === 'thang'); if (bt.length && bt.every(q => att && att[q.id] && att[q.id].solved)) { ds.push({ s: 5, t: Math.max(...bt.map(q => okT(att[q.id]) || 0)) }); st.thang++; } });
   TOPICS.forEach(t => { const ts = t.cauHoi.filter(q => q.muc !== 'thang' && !q.dot).map(q => att && att[q.id]); if (ts.length && ts.every(r => r && r.solved)) { ds.push({ s: 10, t: Math.max(...ts.map(okT)) }); st.chuDe++; } });
   { // Xong trọn môn: mọi câu (trừ tự luận) của một môn trong một lớp đều đã làm đúng
-    const nhom = {}; TOPICS.concat(BE).forEach(t => { const k = t.lop + '|' + (t.docThem ? 'tv' : t.mon); (nhom[k] ??= []).push(...t.cauHoi.filter(q => q.loai !== 'mo')); });
+    const nhom = {}; TOPICS.concat(BE).forEach(t => { if (t.pa || t.dongTu) return; const k = t.lop + '|' + (t.docThem ? 'tv' : t.mon); (nhom[k] ??= []).push(...t.cauHoi.filter(q => q.loai !== 'mo')); });
     Object.values(nhom).forEach(qs => { if (qs.length && qs.every(q => att && att[q.id] && att[q.id].solved)) st.xongMon++; }); }
   (CLOUD.giao || []).filter(g => choCon(g, n)).forEach(g => {
     let xong = 0;

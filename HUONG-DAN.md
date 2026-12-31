@@ -661,3 +661,9 @@ Bảng từ được lấy tự động từ phần "Học kiến thức" của 
 ## Bản 1.87 (30/12/2026, web lophoc-v107) — thay Toán 7 Đề 10 bằng đề tự soạn
 - Đề 10 cũ phỏng quá sát đề của Trường THCS & THPT Lê Quý Đôn; thay bằng đề tự biên soạn cùng thang điểm. Mã đề mới: ck-7toan-10m.
 - Kết quả và sao ở đề cũ vẫn giữ; các đề khác không đổi. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
+
+## Bản 1.88 (31/12/2026, web lophoc-v108) — Tiếng Anh 6, 7: phát âm, trọng âm, động từ bất quy tắc
+- Mỗi lớp thêm 7 chủ đề (6 phát âm – trọng âm, 1 động từ bất quy tắc), mỗi chủ đề 10 câu + 10 câu tương tự. Mã câu: PA6A…F, PA7A…F, DT6, DT7.
+- Tab mới: 🔊 Nghe – đọc theo (thu âm, so với mẫu; không chấm giọng, không lưu, không gửi bản thu), 🎧 Nghe – chọn âm, 👏 Bấm âm nhấn, 📋 Bảng động từ, 🃏 Thẻ nhớ, ✍️ Tập viết V2.
+- Thêm đề ôn "Ôn tập 5: Phát âm, trọng âm" cho lớp 6 và lớp 7. Các chủ đề mới không tính vào huy hiệu "Xong trọn một môn" để không làm mất huy hiệu con đã có.
+- Phiên âm theo giọng Anh – Anh. Câu hỏi do trợ lí AI (Claude) soạn, chưa được giáo viên duyệt.
